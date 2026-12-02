@@ -1,0 +1,114 @@
+// Модель данных по разделу 8 ТЗ.
+// Даты хранятся строками ISO (YYYY-MM-DD) в локальном времени пользователя.
+
+/** День недели: 0 = понедельник … 6 = воскресенье */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+/** Дата этапа. Если точная дата не объявлена, start = null, а note объясняет, что известно. */
+export interface StageDate {
+  start: string | null
+  end: string | null
+  note: string
+}
+
+export type StageKey = 'municipal' | 'regional' | 'final'
+
+/** Занятое время: репетитор, школа, пробник ЕГЭ и т. п. */
+export interface BusySlot {
+  id: string
+  weekday: Weekday
+  from: string // "HH:MM"
+  to: string // "HH:MM"
+  label: string
+  /** Считать ли это в общую недельную нагрузку (репетитор по ЕГЭ — да, школа — обычно нет) */
+  countsAsLoad: boolean
+}
+
+export interface Profile {
+  id: 'me'
+  weeklyHours: number
+  /** Дни, когда можно заниматься олимпиадой */
+  studyDays: Weekday[]
+  restDays: Weekday[]
+  busySlots: BusySlot[]
+  quietHoursStart: string // "23:00"
+  quietHoursEnd: string // "08:00"
+  /** Лимит общей недельной нагрузки: олимпиада + ЕГЭ + репетиторы, часов */
+  loadLimitHours: number
+  stageDates: Record<StageKey, StageDate>
+}
+
+export type TopicLevel = 0 | 1 | 2 | 3 | 4
+export type BlockId = 'A' | 'B' | 'C' | 'D'
+
+export interface Topic {
+  id: string
+  blockId: BlockId
+  name: string
+  priority: 1 | 2 | 3 | 4 | 5
+  level: TopicLevel
+  parentId: string | null
+  resources: { title: string; url: string }[]
+}
+
+export interface Task {
+  id: string
+  source: string
+  year: number | null
+  stage: string
+  grade: number | null
+  topicIds: string[]
+  difficulty: 1 | 2 | 3 | 4 | 5
+  url: string
+  notes: string
+}
+
+export type AttemptResult = 'solved' | 'hint' | 'failed'
+export type ErrorType = 'theory' | 'bug' | 'careless' | 'time' | 'approach'
+
+export interface Attempt {
+  id: string
+  taskId: string
+  date: string
+  result: AttemptResult
+  minutes: number
+  errorType: ErrorType | null
+  note: string
+}
+
+export interface ErrorCard {
+  id: string
+  attemptId: string
+  topicId: string | null
+  errorType: ErrorType
+  lesson: string
+  box: 1 | 2 | 3 | 4 | 5
+  nextReviewDate: string
+}
+
+export interface Session {
+  id: string
+  type: 'mock' | 'practice'
+  taskIds: string[]
+  plannedMinutes: number
+  startedAt: string | null
+  endedAt: string | null
+  totalScore: number | null
+  notes: string
+}
+
+export interface PlanItem {
+  id: string
+  date: string
+  type: 'task' | 'review' | 'mock' | 'rest'
+  refId: string | null
+  plannedMinutes: number
+  status: 'planned' | 'done' | 'skipped'
+}
+
+export interface Settings {
+  id: 'settings'
+  notifications: boolean
+  theme: 'system' | 'light' | 'dark'
+  backupReminderDay: Weekday
+}

@@ -1,0 +1,47 @@
+import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
+import TodayScreen from './screens/TodayScreen'
+import ProfileScreen from './screens/ProfileScreen'
+
+// HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
+const NAV = [
+  { to: '/', label: 'Сегодня', icon: '☀️' },
+  { to: '/profile', label: 'Профиль', icon: '⚙️' },
+]
+
+export default function App() {
+  return (
+    <HashRouter>
+      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
+        <main className="flex-1 px-4 pt-4 pb-24">
+          <Routes>
+            <Route path="/" element={<TodayScreen />} />
+            <Route path="/profile" element={<ProfileScreen />} />
+          </Routes>
+        </main>
+        <nav
+          aria-label="Основная навигация"
+          className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95"
+        >
+          <ul className="mx-auto flex max-w-2xl justify-around">
+            {NAV.map((n) => (
+              <li key={n.to}>
+                <NavLink
+                  to={n.to}
+                  end
+                  className={({ isActive }) =>
+                    `flex flex-col items-center px-4 py-2 text-sm ${
+                      isActive ? 'font-semibold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-400'
+                    }`
+                  }
+                >
+                  <span aria-hidden="true" className="text-xl">{n.icon}</span>
+                  {n.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </HashRouter>
+  )
+}

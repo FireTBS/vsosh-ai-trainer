@@ -1,0 +1,69 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Link } from 'react-router-dom'
+import { db } from '../db/db'
+import Card from '../components/Card'
+import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/dates'
+import { effectiveOlympiadHours } from '../lib/load'
+
+function Countdown() {
+  const profile = useLiveQuery(() => db.profile.get('me'))
+  if (!profile) return null
+  const s = nextStage(profile)
+
+  let big: string
+  let small: string
+  if (s.kind === 'upcoming') {
+    big = s.days === 0 ? 'Сегодня!' : `через ${pluralDays(s.days)}`
+    small = `${STAGE_NAMES[s.stage]}, ${formatStageDate(s.date)}`
+  } else if (s.kind === 'ongoing') {
+    big = 'Идёт сейчас'
+    small = `${STAGE_NAMES[s.stage]}, ${formatStageDate(s.date)}. Удачи!`
+  } else if (s.kind === 'unknown') {
+    big = 'Дата не объявлена'
+    small = `${STAGE_NAMES[s.stage]}: ${s.date.note || 'введи дату в профиле, когда её опубликуют'}`
+  } else {
+    big = 'Все этапы позади'
+    small = 'Обнови даты в профиле, если начался новый сезон'
+  }
+
+  return (
+    <section
+      aria-label="Обратный отсчёт"
+      className="mb-4 rounded-2xl bg-blue-700 p-5 text-white shadow-md dark:bg-blue-800"
+    >
+      <p className="text-sm opacity-90">Ближайший этап</p>
+      <p className="text-3xl font-bold">{big}</p>
+      <p className="mt-1">{small}</p>
+      <p className="mt-3 text-sm opacity-90">
+        Бюджет на олимпиаду: {effectiveOlympiadHours(profile)} ч в неделю.{' '}
+        <Link to="/profile" className="underline">Изменить даты и часы</Link>
+      </p>
+    </section>
+  )
+}
+
+export default function TodayScreen() {
+  return (
+    <>
+      <h1 className="mb-4 text-2xl font-bold">Что делать сегодня</h1>
+      <Countdown />
+      <Card title="Повторения">
+        <p className="text-slate-600 dark:text-slate-400">
+          Здесь первыми будут сегодняшние повторения ошибок. Появятся на шаге 5 (дневник ошибок).
+        </p>
+      </Card>
+      <Card title="План на сегодня">
+        <p className="text-slate-600 dark:text-slate-400">
+          3–5 задач на сегодня. План появится на шаге 6 (планировщик), когда будут карта тем и банк задач.
+        </p>
+        <button
+          type="button"
+          disabled
+          className="mt-3 w-full rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40"
+        >
+          Начать
+        </button>
+      </Card>
+    </>
+  )
+}

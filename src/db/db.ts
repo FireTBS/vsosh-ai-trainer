@@ -1,0 +1,52 @@
+import Dexie, { type EntityTable } from 'dexie'
+import type {
+  Attempt,
+  ErrorCard,
+  PlanItem,
+  Profile,
+  Session,
+  Settings,
+  Task,
+  Topic,
+} from './types'
+import { defaultProfile, defaultSettings } from './defaults'
+
+// Все данные живут только в IndexedDB этого браузера (раздел 6 ТЗ).
+export class TrainerDB extends Dexie {
+  profile!: EntityTable<Profile, 'id'>
+  settings!: EntityTable<Settings, 'id'>
+  topics!: EntityTable<Topic, 'id'>
+  tasks!: EntityTable<Task, 'id'>
+  attempts!: EntityTable<Attempt, 'id'>
+  errorCards!: EntityTable<ErrorCard, 'id'>
+  sessions!: EntityTable<Session, 'id'>
+  planItems!: EntityTable<PlanItem, 'id'>
+
+  constructor(name = 'vsosh-ai-trainer') {
+    super(name)
+    this.version(1).stores({
+      profile: 'id',
+      settings: 'id',
+      topics: 'id, blockId, level, priority, parentId',
+      tasks: 'id, source, year, stage, difficulty, *topicIds',
+      attempts: 'id, taskId, date, result',
+      errorCards: 'id, attemptId, topicId, box, nextReviewDate',
+      sessions: 'id, type, startedAt',
+      planItems: 'id, date, type, status',
+    })
+  }
+}
+
+export const db = new TrainerDB()
+
+/** Создаёт профиль и настройки при первом запуске. */
+export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
+  await database.transaction('rw', database.profile, database.settings, async () => {
+    if (!(await database.profile.get('me'))) await database.profile.put(defaultProfile())
+    if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
+  })
+}
+
+export function newId(): string {
+  return crypto.randomUUID()
+}
