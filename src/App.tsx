@@ -1,10 +1,14 @@
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
 import TodayScreen from './screens/TodayScreen'
 import ProfileScreen from './screens/ProfileScreen'
+import TopicsScreen from './screens/TopicsScreen'
+import TasksScreen from './screens/TasksScreen'
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
   { to: '/', label: 'Сегодня', icon: '☀️' },
+  { to: '/topics', label: 'Темы', icon: '🗺️' },
+  { to: '/tasks', label: 'Задачи', icon: '📚' },
   { to: '/profile', label: 'Профиль', icon: '⚙️' },
 ]
 
@@ -15,6 +19,8 @@ export default function App() {
         <main className="flex-1 px-4 pt-4 pb-24">
           <Routes>
             <Route path="/" element={<TodayScreen />} />
+            <Route path="/topics" element={<TopicsScreen />} />
+            <Route path="/tasks" element={<TasksScreen />} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </main>
@@ -29,7 +35,7 @@ export default function App() {
                   to={n.to}
                   end
                   className={({ isActive }) =>
-                    `flex flex-col items-center px-4 py-2 text-sm ${
+                    `flex flex-col items-center px-2 py-2 text-sm ${
                       isActive ? 'font-semibold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-400'
                     }`
                   }
