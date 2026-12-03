@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
 import TodayScreen from './screens/TodayScreen'
 import ProfileScreen from './screens/ProfileScreen'
@@ -6,6 +7,9 @@ import TasksScreen from './screens/TasksScreen'
 import MockScreen from './screens/MockScreen'
 import DiagnosticScreen from './screens/DiagnosticScreen'
 import MoreScreen from './screens/MoreScreen'
+
+// песочница тяжёлая (редактор), грузим её отдельно, чтобы главный экран открывался быстро
+const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
@@ -28,6 +32,7 @@ export default function App() {
             <Route path="/mock" element={<MockScreen />} />
             <Route path="/diagnostic" element={<DiagnosticScreen />} />
             <Route path="/more" element={<MoreScreen />} />
+            <Route path="/python" element={<Suspense fallback={<p>Загрузка…</p>}><SandboxScreen /></Suspense>} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </main>
