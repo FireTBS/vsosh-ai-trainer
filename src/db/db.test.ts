@@ -14,4 +14,17 @@ describe('база данных', () => {
     expect((await db.profile.get('me'))?.weeklyHours).toBe(6)
     db.close()
   })
+
+  it('дописывает новые темы карты и сохраняет уровни старых', async () => {
+    const db = new TrainerDB('test-topics-migrate')
+    await ensureSeeded(db)
+    expect(await db.topics.count()).toBe(56)
+    await db.topics.update('a-comb', { level: 3 })
+    await db.topics.bulkDelete(['a-geom', 'd-rank'])
+    await ensureSeeded(db)
+    expect(await db.topics.count()).toBe(56)
+    expect((await db.topics.get('a-comb'))?.level).toBe(3)
+    expect((await db.topics.get('d-rank'))?.blockId).toBe('D')
+    db.close()
+  })
 })

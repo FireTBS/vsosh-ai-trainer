@@ -53,7 +53,8 @@ const STARTER: Starter[] = [
     "letter": "C",
     "title": "Среднее и медиана",
     "topics": [
-      "a-stat"
+      "a-stat",
+      "a-optim"
     ],
     "difficulty": 4,
     "kind": "ответ",
@@ -82,7 +83,8 @@ const STARTER: Starter[] = [
     "letter": "E",
     "title": "Прямая крутится",
     "topics": [
-      "d-m-class"
+      "d-m-class",
+      "a-geom"
     ],
     "difficulty": 4,
     "kind": "ответ",
@@ -127,7 +129,8 @@ const STARTER: Starter[] = [
     "title": "Одинокий круг",
     "topics": [
       "d-feat",
-      "d-setup"
+      "d-setup",
+      "a-geom"
     ],
     "difficulty": 3,
     "kind": "код",
@@ -143,7 +146,8 @@ const STARTER: Starter[] = [
     "topics": [
       "b-pd-io",
       "b-pd-group",
-      "c-graph"
+      "c-graph",
+      "d-rank"
     ],
     "difficulty": 2,
     "kind": "ответы и CSV",
@@ -249,7 +253,8 @@ const STARTER: Starter[] = [
     "title": "Лазер",
     "topics": [
       "a-comb",
-      "a-mat"
+      "a-mat",
+      "a-geom"
     ],
     "difficulty": 5,
     "kind": "ответ",
@@ -295,7 +300,8 @@ const STARTER: Starter[] = [
     "topics": [
       "b-pd-io",
       "b-pd-group",
-      "b-basics"
+      "b-basics",
+      "d-rank"
     ],
     "difficulty": 3,
     "kind": "CSV по правилам",
@@ -311,7 +317,8 @@ const STARTER: Starter[] = [
     "topics": [
       "d-cluster",
       "b-numpy",
-      "b-missing"
+      "b-missing",
+      "d-ts"
     ],
     "difficulty": 4,
     "kind": "CSV + ноутбук, метрика ARI",
@@ -341,7 +348,8 @@ const STARTER: Starter[] = [
     "letter": "D",
     "title": "Наследие Человечества",
     "topics": [
-      "d-knn"
+      "d-knn",
+      "d-nlp"
     ],
     "difficulty": 4,
     "kind": "CSV + ноутбук, accuracy",
@@ -355,7 +363,8 @@ const STARTER: Starter[] = [
     "letter": "E",
     "title": "Подозрительные пирожные",
     "topics": [
-      "d-nn"
+      "d-nn",
+      "d-cv"
     ],
     "difficulty": 4,
     "kind": "CSV + ноутбук, Recall@1000",

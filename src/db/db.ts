@@ -49,12 +49,14 @@ export class TrainerDB extends Dexie {
 
 export const db = new TrainerDB()
 
-/** Создаёт профиль и настройки при первом запуске. */
+/** Создаёт профиль, настройки и карту тем при первом запуске; дописывает новые темы из обновлений, не трогая уровни существующих. */
 export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
   await database.transaction('rw', database.profile, database.settings, database.topics, async () => {
     if (!(await database.profile.get('me'))) await database.profile.put(defaultProfile())
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
-    if ((await database.topics.count()) === 0) await database.topics.bulkPut(seedTopics())
+    const existing = new Set(await database.topics.toCollection().primaryKeys())
+    const missing = seedTopics().filter((t) => !existing.has(t.id))
+    if (missing.length) await database.topics.bulkAdd(missing)
   })
 }
 
