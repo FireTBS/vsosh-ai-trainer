@@ -1,5 +1,6 @@
 import { db, newId, type TrainerDB } from './db'
-import type { Attempt, AttemptResult, ErrorCard, ErrorType } from './types'
+import type { Attempt, AttemptResult, ErrorCard, ErrorType, PlanItem } from './types'
+import { dailyPlan, daysToNextStage, scheduleWeeks, weekStart } from '../lib/planner'
 import { newCardSchedule, review } from '../lib/leitner'
 import { levelAfterAttempt } from '../lib/topics'
 import { todayISO } from '../lib/dates'
@@ -18,7 +19,8 @@ export async function recordAttempt(
     errorType: null,
     note: input.note ?? '',
   }
-  await database.transaction('rw', database.attempts, database.tasks, database.topics, async () => {
+  await database.transaction('rw', [database.attempts, database.tasks, database.topics, database.activity], async () => {
+    await markActivity('practiced', database, attempt.date)
     const task = await database.tasks.get(input.taskId)
     if (!task) throw new Error('Задача не найдена')
     await database.attempts.add(attempt)
@@ -58,4 +60,58 @@ export async function reviewCard(id: string, correct: boolean, database: Trainer
   const card = await database.errorCards.get(id)
   if (!card) return
   await database.errorCards.put(review(card, correct, today))
+  await markActivity('practiced', database, today)
+}
+
+/** Отмечает заход или занятие в этот день. */
+export async function markActivity(kind: 'visited' | 'practiced', database: TrainerDB = db, date: string = todayISO()) {
+  const cur = (await database.activity.get(date)) ?? { date, visited: false, practiced: false }
+  if (cur[kind]) return
+  await database.activity.put({ ...cur, [kind]: true })
+}
+
+/** Расписание недели и день с учётом прошедших туров. */
+export async function loadSchedule(database: TrainerDB, monday: string, weeks = 1) {
+  const profile = (await database.profile.get('me'))!
+  const mocks = await database.sessions.where('type').equals('mock').toArray()
+  const dates = mocks.map((s) => s.startedAt?.slice(0, 10)).filter((d): d is string => !!d && d < monday).sort()
+  return { profile, weeks: scheduleWeeks(profile, monday, weeks, { lastMockDate: dates.at(-1) ?? null, mockMinutes: 180 }) }
+}
+
+/** Создаёт план на сегодня, если его ещё нет. force — пересобрать невыполненные пункты. */
+export async function ensureTodayPlan(database: TrainerDB = db, today: string = todayISO(), force = false): Promise<void> {
+  const existing = await database.planItems.where('date').equals(today).toArray()
+  if (existing.length > 0 && !force) return
+  const { profile, weeks } = await loadSchedule(database, weekStart(today))
+  const day = weeks[0].find((d) => d.date === today)!
+  // тур на этой неделе уже был → не ставим второй, просто учебный день
+  const mocksThisWeek = (await database.sessions.where('type').equals('mock').toArray()).filter((s) => (s.startedAt ?? '') >= weekStart(today) && (s.startedAt ?? '').slice(0, 10) < today)
+  if (day.kind === 'mock' && mocksThisWeek.length > 0) day.kind = 'study'
+  const [topics, tasks, attempts, cards] = await Promise.all([
+    database.topics.toArray(), database.tasks.toArray(), database.attempts.toArray(), database.errorCards.toArray(),
+  ])
+  const keep = existing.filter((i) => i.status !== 'planned')
+  const kept = new Set(keep.map((i) => i.refId))
+  const items = dailyPlan({ day, topics, tasks, attempts, cards, daysToStage: daysToNextStage(profile, today) })
+    .filter((i) => !('refId' in i) || !kept.has(i.refId))
+    .map((i, n): PlanItem => ({
+      id: newId(),
+      order: keep.length + n,
+      date: today,
+      type: i.type === 'topic' ? 'task' : i.type,
+      refId: 'refId' in i ? i.refId : null,
+      plannedMinutes: i.minutes,
+      status: 'planned',
+      ...('topicId' in i ? { topicId: i.topicId } : {}),
+    }))
+  await database.transaction('rw', database.planItems, async () => {
+    await database.planItems.bulkDelete(existing.filter((i) => i.status === 'planned').map((i) => i.id))
+    await database.planItems.bulkAdd(items)
+  })
+}
+
+/** Пункты плана на дату в правильном порядке. */
+export async function planFor(date: string, database: TrainerDB = db): Promise<PlanItem[]> {
+  const items = await database.planItems.where('date').equals(date).toArray()
+  return items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
 }

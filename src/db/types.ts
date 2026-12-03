@@ -107,6 +107,17 @@ export interface PlanItem {
   refId: string | null
   plannedMinutes: number
   status: 'planned' | 'done' | 'skipped'
+  /** Порядок в плане дня: повторения первыми */
+  order?: number
+  /** Тема, к которой относится пункт (для пункта «найди задачи по теме» refId = null) */
+  topicId?: string
+}
+
+/** Активность по дням: заходы (метрика «5 дней в неделю») и занятия (стрик) */
+export interface Activity {
+  date: string
+  visited: boolean
+  practiced: boolean
 }
 
 export interface Settings {

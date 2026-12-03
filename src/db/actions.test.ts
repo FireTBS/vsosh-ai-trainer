@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { TrainerDB, ensureSeeded } from './db'
-import { addErrorCard, recordAttempt, reviewCard } from './actions'
+import { addErrorCard, ensureTodayPlan, planFor, recordAttempt, reviewCard } from './actions'
 
 describe('recordAttempt', () => {
   it('сохраняет попытку и поднимает уровень темы', async () => {
@@ -27,6 +27,25 @@ describe('дневник ошибок', () => {
     expect(await db.errorCards.get(c.id)).toMatchObject({ box: 2, nextReviewDate: '2026-12-07' })
     await reviewCard(c.id, false, db, '2026-12-07')
     expect(await db.errorCards.get(c.id)).toMatchObject({ box: 1, nextReviewDate: '2026-12-08' })
+    db.close()
+  })
+})
+
+describe('план на сегодня', () => {
+  it('создаётся один раз, повторения первыми, в выходной — отдых', async () => {
+    const db = new TrainerDB('test-plan')
+    await ensureSeeded(db)
+    await db.tasks.bulkAdd([1, 2, 3].map((i) => ({ id: `t${i}`, source: '', year: null, stage: '', grade: null, topicIds: ['d-linreg'], difficulty: 1 as const, url: 'https://x.ru', notes: '' })))
+    await db.errorCards.add({ id: 'c', attemptId: 'a', topicId: null, errorType: 'bug', lesson: '', box: 1, nextReviewDate: '2026-12-01' })
+    await ensureTodayPlan(db, '2026-12-03') // четверг
+    const items = await planFor('2026-12-03', db)
+    expect(items[0].type).toBe('review')
+    expect(items.filter((i) => i.type === 'task').length).toBeGreaterThan(0)
+    await ensureTodayPlan(db, '2026-12-03')
+    expect(await db.planItems.where('date').equals('2026-12-03').count()).toBe(items.length)
+    await ensureTodayPlan(db, '2026-12-06') // воскресенье
+    expect((await db.planItems.where('date').equals('2026-12-06').toArray()).map((i) => i.type)).toEqual(['rest'])
+    expect((await db.activity.toArray()).length).toBe(0)
     db.close()
   })
 })

@@ -8,16 +8,18 @@ import MockScreen from './screens/MockScreen'
 import DiagnosticScreen from './screens/DiagnosticScreen'
 import MoreScreen from './screens/MoreScreen'
 import ErrorsScreen from './screens/ErrorsScreen'
+import PlanScreen from './screens/PlanScreen'
 
 // песочница тяжёлая (редактор), грузим её отдельно, чтобы главный экран открывался быстро
 const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
+const StatsScreen = lazy(() => import('./screens/StatsScreen'))
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
   { to: '/', label: 'Сегодня', icon: '☀️' },
+  { to: '/plan', label: 'План', icon: '📅' },
   { to: '/topics', label: 'Темы', icon: '🗺️' },
   { to: '/tasks', label: 'Задачи', icon: '📚' },
-  { to: '/mock', label: 'Тур', icon: '⏱️' },
   { to: '/more', label: 'Ещё', icon: '☰' },
 ]
 
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/diagnostic" element={<DiagnosticScreen />} />
             <Route path="/more" element={<MoreScreen />} />
             <Route path="/errors" element={<ErrorsScreen />} />
+            <Route path="/plan" element={<PlanScreen />} />
+            <Route path="/stats" element={<Suspense fallback={<p>Загрузка…</p>}><StatsScreen /></Suspense>} />
             <Route path="/python" element={<Suspense fallback={<p>Загрузка…</p>}><SandboxScreen /></Suspense>} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
