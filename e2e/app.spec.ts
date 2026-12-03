@@ -94,3 +94,10 @@ test('F6: Python работает в воркере, бесконечный ци
   await page.getByRole('button', { name: '■ Стоп' }).click()
   await expect(page.getByText(/^Готово/)).toBeVisible({ timeout: 60_000 })
 })
+
+test('Стартовый набор задач 2025/26 добавляется одной кнопкой', async ({ page }) => {
+  await page.goto('#/tasks')
+  await page.getByRole('button', { name: 'Добавить задачи 2025/26' }).click()
+  await expect(page.getByText('Показано 23 из 23')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Добавить задачи 2025/26' })).toHaveCount(0)
+})
