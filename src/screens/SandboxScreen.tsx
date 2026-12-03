@@ -29,7 +29,7 @@ export default function SandboxScreen() {
   const scripts = useLiveQuery(() => db.scripts.orderBy('updatedAt').reverse().toArray())
 
   useEffect(() => {
-    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const dark = document.documentElement.classList.contains('dark')
     view.current = new EditorView({
       parent: host.current!,
       state: EditorState.create({

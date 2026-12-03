@@ -9,6 +9,7 @@ import { useActiveMock, useNow } from './MockScreen'
 import { formatDuration, isRunning, remainingMs } from '../lib/session'
 import { ERROR_TYPES, dueCards } from '../lib/leitner'
 import { todayISO } from '../lib/dates'
+import { isBackupDue } from '../lib/backup'
 
 /** Сегодняшние повторения всегда первыми в плане дня (F7). */
 function Reviews() {
@@ -40,6 +41,19 @@ function ActiveMockBanner() {
   return (
     <Link to="/mock" className="mb-4 block rounded-2xl bg-amber-100 p-4 font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-50">
       {isRunning(s) ? `⏱ Идёт тур, осталось ${formatDuration(remainingMs(s, now))}. Вернуться →` : 'Тур завершён: введи результаты →'}
+    </Link>
+  )
+}
+
+function BackupHint() {
+  const due = useLiveQuery(async () => {
+    const s = await db.settings.get('settings')
+    return s ? isBackupDue(s, todayISO()) : false
+  })
+  if (!due) return null
+  return (
+    <Link to="/settings" className="mb-4 block rounded-2xl bg-slate-200 p-4 dark:bg-slate-800">
+      💾 Пора сделать резервную копию данных →
     </Link>
   )
 }
@@ -102,6 +116,7 @@ export default function TodayScreen() {
       <StartHint />
       <Reviews />
       <TodayPlan />
+      <BackupHint />
     </>
   )
 }

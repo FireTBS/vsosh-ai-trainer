@@ -125,6 +125,14 @@ export interface Settings {
   notifications: boolean
   theme: 'system' | 'light' | 'dark'
   backupReminderDay: Weekday
+  /** Когда последний раз делали экспорт (ISO) */
+  lastBackupAt?: string | null
+}
+
+/** Показанное напоминание, чтобы не дублировать */
+export interface SentReminder {
+  tag: string
+  at: string
 }
 
 /** Сохранённый скрипт песочницы (F6) */
