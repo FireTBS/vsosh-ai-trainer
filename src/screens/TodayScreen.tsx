@@ -4,6 +4,31 @@ import { db } from '../db/db'
 import Card from '../components/Card'
 import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/dates'
 import { effectiveOlympiadHours } from '../lib/load'
+import { useActiveMock, useNow } from './MockScreen'
+import { formatDuration, isRunning, remainingMs } from '../lib/session'
+
+function ActiveMockBanner() {
+  const s = useActiveMock()
+  const now = useNow(!!s && isRunning(s))
+  if (!s) return null
+  return (
+    <Link to="/mock" className="mb-4 block rounded-2xl bg-amber-100 p-4 font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-50">
+      {isRunning(s) ? `⏱ Идёт тур, осталось ${formatDuration(remainingMs(s, now))}. Вернуться →` : 'Тур завершён: введи результаты →'}
+    </Link>
+  )
+}
+
+function StartHint() {
+  const started = useLiveQuery(async () =>
+    (await db.topics.filter((t) => t.level > 0).count()) > 0 || (await db.sessions.where('type').equals('diagnostic').count()) > 0)
+  if (started !== false) return null
+  return (
+    <Card title="С чего начать">
+      <p>Пройди входную диагностику или хотя бы оцени себя по блокам: от этого зависят слабые темы и план.</p>
+      <Link to="/diagnostic" className="mt-3 block w-full rounded-xl bg-blue-700 px-4 py-3 text-center font-semibold text-white">Перейти к диагностике</Link>
+    </Card>
+  )
+}
 
 function Countdown() {
   const profile = useLiveQuery(() => db.profile.get('me'))
@@ -46,7 +71,9 @@ export default function TodayScreen() {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Что делать сегодня</h1>
+      <ActiveMockBanner />
       <Countdown />
+      <StartHint />
       <Card title="Повторения">
         <p className="text-slate-600 dark:text-slate-400">
           Здесь первыми будут сегодняшние повторения ошибок. Появятся на шаге 5 (дневник ошибок).
