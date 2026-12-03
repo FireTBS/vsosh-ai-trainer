@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "predev": "node scripts/copy-pyodide.mjs",
     "prebuild": "node scripts/copy-pyodide.mjs",
-    "pretest": "node scripts/copy-pyodide.mjs"
+    "pretest": "node scripts/copy-pyodide.mjs",
+    "e2e": "playwright test --trace off"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",
@@ -28,6 +29,7 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
