@@ -1,0 +1,27 @@
+import { describe, expect, it } from 'vitest'
+import { defaultProfile, defaultSettings } from '../db/defaults'
+import type { ErrorCard } from '../db/types'
+import { nativeSchedule } from './nativeSchedule'
+
+const settings = { ...defaultSettings(), notifications: true, lastBackupAt: '2026-12-03T10:00:00Z' }
+const card: ErrorCard = { id: 'c', attemptId: 'a', topicId: null, errorType: 'bug', lesson: '', box: 1, nextReviewDate: '2026-12-04' }
+
+describe('расписание уведомлений в APK', () => {
+  it('план каждый учебный день в 08:00, без воскресений и прошедшего времени', () => {
+    const n = nativeSchedule({ profile: defaultProfile(), settings, cards: [], today: '2026-12-03', now: new Date(2026, 11, 3, 10, 0) })
+    const plans = n.filter((x) => x.title === 'План на сегодня')
+    expect(plans[0].at).toEqual(new Date(2026, 11, 4, 8, 0)) // сегодня 08:00 уже прошло
+    expect(plans.some((x) => x.at.getDay() === 0)).toBe(false)
+    expect(plans).toHaveLength(11) // 13 будущих дней, из них 2 воскресенья
+  })
+  it('повторения вечером, этапы и выключение', () => {
+    const p = defaultProfile()
+    p.stageDates.municipal = { start: '2026-12-10', end: null, note: '' }
+    const n = nativeSchedule({ profile: p, settings, cards: [card], today: '2026-12-03', now: new Date(2026, 11, 3, 10, 0) })
+    expect(n.find((x) => x.title === 'Повторения ждут')?.at).toEqual(new Date(2026, 11, 4, 19, 0))
+    expect(n.find((x) => x.title.startsWith('Муниципальный этап: через 3'))?.at).toEqual(new Date(2026, 11, 7, 10, 0))
+    expect(n.find((x) => x.title === 'Муниципальный этап: завтра')).toBeTruthy()
+    expect(new Set(n.map((x) => x.id)).size).toBe(n.length)
+    expect(nativeSchedule({ profile: p, settings: { ...settings, notifications: false }, cards: [], today: '2026-12-03', now: new Date() })).toEqual([])
+  })
+})

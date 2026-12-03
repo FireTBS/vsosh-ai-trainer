@@ -1,0 +1,55 @@
+name: Android APK
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Ключ подписи из секретов
+        if: env.HAS_KEY == 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_B64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=vsoshai" >> "$GITHUB_ENV"
+      - name: Сборка APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          if [ "$HAS_KEY" = "true" ]; then ./gradlew assembleRelease; cp app/build/outputs/apk/release/app-release.apk ../vsosh-ai-trainer.apk
+          else ./gradlew assembleDebug; cp app/build/outputs/apk/debug/app-debug.apk ../vsosh-ai-trainer.apk; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsosh-ai-trainer-apk
+          path: vsosh-ai-trainer.apk
+      - name: Публикация в Releases
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: APK ${{ github.run_number }}
+          make_latest: true
+          files: vsosh-ai-trainer.apk
+          body: |
+            Android-приложение «ВсОШ-ИИ Тренер». Скачай vsosh-ai-trainer.apk на телефон и установи (разреши установку из этого источника).
+            ${{ env.HAS_KEY == 'true' && 'Подписано постоянным ключом: обновления ставятся поверх, данные сохраняются.' || 'Тестовая подпись: перед установкой следующей версии сделай экспорт данных, удали приложение и поставь заново.' }}

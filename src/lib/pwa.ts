@@ -1,11 +1,14 @@
 import { registerSW } from 'virtual:pwa-register'
 import { db } from '../db/db'
 import { checkReminders } from './notify'
+import { isNative, startNative } from './native'
 
 const CHECK_EVERY_MS = 5 * 60_000
 
 /** Регистрирует service worker и запускает проверку напоминаний, пока приложение открыто. */
 export function startPwa() {
+  // в Android-приложении файлы уже внутри APK, а напоминания — системные
+  if (isNative()) return startNative()
   if (!('serviceWorker' in navigator)) return
   registerSW({ immediate: true })
   const check = async () => {

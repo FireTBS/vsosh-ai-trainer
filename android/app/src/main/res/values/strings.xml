@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ВсОШ-ИИ Тренер</string>
+    <string name="title_activity_main">ВсОШ-ИИ Тренер</string>
+    <string name="package_name">io.github.firetbs.vsoshai</string>
+    <string name="custom_url_scheme">io.github.firetbs.vsoshai</string>
+</resources>

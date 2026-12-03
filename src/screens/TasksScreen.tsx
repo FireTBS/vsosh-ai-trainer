@@ -5,6 +5,7 @@ import { db, newId } from '../db/db'
 import { recordAttempt } from '../db/actions'
 import type { AttemptResult, Task, Topic } from '../db/types'
 import Card from '../components/Card'
+import { saveFile } from '../lib/native'
 import { BLOCKS } from '../data/topics'
 import {
   CSV_TEMPLATE,
@@ -26,13 +27,6 @@ const STATUS: Record<TaskStatus, { label: string; cls: string }> = {
   failed: { label: 'не решил', cls: 'bg-red-100 text-red-900 dark:bg-red-900/60 dark:text-red-100' },
 }
 
-function download(name: string, text: string) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }))
-  a.download = name
-  a.click()
-  URL.revokeObjectURL(a.href)
-}
 
 function ResultForm({ task, onDone }: { task: Task; onDone: () => void }) {
   const [result, setResult] = useState<AttemptResult>('solved')
@@ -180,7 +174,7 @@ export default function TasksScreen() {
           onChange={(e) => { const f = e.target.files?.[0]; if (f) onImport(f); e.target.value = '' }} />
       </div>
       <p className="mb-4 text-sm">
-        <button type="button" className="text-blue-700 underline dark:text-blue-400" onClick={() => download('shablon-zadach.csv', CSV_TEMPLATE)}>
+        <button type="button" className="text-blue-700 underline dark:text-blue-400" onClick={() => saveFile('shablon-zadach.csv', '\uFEFF' + CSV_TEMPLATE, 'text/csv;charset=utf-8')}>
           Скачать шаблон CSV
         </button>
       </p>
