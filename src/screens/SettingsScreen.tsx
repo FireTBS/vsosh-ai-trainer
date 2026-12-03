@@ -6,6 +6,7 @@ import Card from '../components/Card'
 import { exportAll, importAll } from '../lib/backup'
 import { applyTheme, enableBackgroundReminders } from '../lib/pwa'
 import { checkReminders } from '../lib/notify'
+import { isNative, requestNativeNotifications, rescheduleNative, saveFile, testNativeNotification } from '../lib/native'
 import { todayISO } from '../lib/dates'
 
 const WEEKDAYS = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
@@ -20,9 +21,17 @@ function save(patch: Partial<Settings>) {
 
 function Notifications({ s }: { s: Settings }) {
   const [msg, setMsg] = useState('')
-  const supported = typeof Notification !== 'undefined' && 'serviceWorker' in navigator
+  const native = isNative()
+  const supported = native || (typeof Notification !== 'undefined' && 'serviceWorker' in navigator)
   const toggle = async (on: boolean) => {
-    if (!on) { await save({ notifications: false }); setMsg(''); return }
+    if (!on) { await save({ notifications: false }); await rescheduleNative(); setMsg(''); return }
+    if (native) {
+      if (!(await requestNativeNotifications())) { setMsg('Android не разрешил уведомления. Разреши их в настройках приложения.'); return }
+      await save({ notifications: true })
+      const n = await rescheduleNative()
+      setMsg(`Включено. Запланировано напоминаний на 2 недели: ${n}. Они придут по расписанию, даже если приложение закрыто.`)
+      return
+    }
     const perm = await Notification.requestPermission()
     if (perm !== 'granted') { setMsg('Браузер не разрешил уведомления. Разреши их в настройках сайта.'); return }
     await save({ notifications: true })
@@ -33,6 +42,7 @@ function Notifications({ s }: { s: Settings }) {
   }
   const test = async () => {
     try {
+      if (native) { await testNativeNotification(); setMsg('Уведомление придёт через 5 секунд.'); return }
       const reg = await navigator.serviceWorker.ready
       await reg.showNotification('Проверка напоминаний', { body: 'Если ты это видишь, уведомления работают.', icon: 'pwa-192.png', tag: 'test' })
       await checkReminders(db, reg)
@@ -62,12 +72,9 @@ function Backup({ s }: { s: Settings }) {
   const [msg, setMsg] = useState('')
   const doExport = async () => {
     const data = await exportAll(db)
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }))
-    a.download = `vsosh-ai-trainer-${todayISO()}.json`
-    a.click()
-    URL.revokeObjectURL(a.href)
+    await saveFile(`vsosh-ai-trainer-${todayISO()}.json`, JSON.stringify(data), 'application/json')
     await save({ lastBackupAt: new Date().toISOString() })
+    await rescheduleNative()
     const total = Object.values(data.data).reduce((n, rows) => n + rows.length, 0)
     setMsg(`Сохранено записей: ${total}. Храни файл в облаке или на компьютере.`)
   }
@@ -105,7 +112,7 @@ function Backup({ s }: { s: Settings }) {
 
 function Install() {
   const [evt, setEvt] = useState<BeforeInstallPromptEvent | null>(null)
-  const installed = window.matchMedia('(display-mode: standalone)').matches
+  const installed = isNative() || window.matchMedia('(display-mode: standalone)').matches
   useEffect(() => {
     const h = (e: Event) => { e.preventDefault(); setEvt(e as BeforeInstallPromptEvent) }
     window.addEventListener('beforeinstallprompt', h)
