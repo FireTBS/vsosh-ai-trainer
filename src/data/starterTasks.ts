@@ -1,0 +1,382 @@
+// Стартовый набор банка задач: ВсОШ, профиль «Искусственный интеллект», сезон 2025/26.
+// Только метаданные и ссылки на официальные PDF условий и разборы (тексты задач не копируются).
+// Источники: https://vsosh.yandex.ru/ai/archive/regional-final и https://contest.yandex.ru/roiarchive/
+// Темы и сложность (1–5) — оценка по условиям и разборам, их можно менять в приложении.
+import type { Task } from '../db/types'
+
+interface Starter {
+  stage: string
+  tour: number
+  letter: string
+  title: string
+  topics: string[]
+  difficulty: Task['difficulty']
+  kind: string
+  url: string
+  editorial: string
+  edLabel: string
+}
+
+const STARTER: Starter[] = [
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "A",
+    "title": "Натуральные числа",
+    "topics": [
+      "a-nt"
+    ],
+    "difficulty": 2,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "B",
+    "title": "Матрицы и забытые активации",
+    "topics": [
+      "a-mat",
+      "a-vec"
+    ],
+    "difficulty": 2,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "C",
+    "title": "Среднее и медиана",
+    "topics": [
+      "a-stat"
+    ],
+    "difficulty": 4,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "D",
+    "title": "MAE",
+    "topics": [
+      "d-linreg",
+      "d-m-reg"
+    ],
+    "difficulty": 3,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "E",
+    "title": "Прямая крутится",
+    "topics": [
+      "d-m-class"
+    ],
+    "difficulty": 4,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "F",
+    "title": "NLP",
+    "topics": [
+      "a-prob",
+      "a-expvar"
+    ],
+    "difficulty": 3,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "G",
+    "title": "Отрезки",
+    "topics": [
+      "a-comb",
+      "c-dp"
+    ],
+    "difficulty": 4,
+    "kind": "ответ",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 1,
+    "letter": "H",
+    "title": "Одинокий круг",
+    "topics": [
+      "d-feat",
+      "d-setup"
+    ],
+    "difficulty": 3,
+    "kind": "код",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day1/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day1/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 2,
+    "letter": "A",
+    "title": "Острова рекомендаций",
+    "topics": [
+      "b-pd-io",
+      "b-pd-group",
+      "c-graph"
+    ],
+    "difficulty": 2,
+    "kind": "ответы и CSV",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day2/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day2/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 2,
+    "letter": "B",
+    "title": "Кластеризация",
+    "topics": [
+      "d-cluster",
+      "d-feat"
+    ],
+    "difficulty": 3,
+    "kind": "CSV, метрика ARI",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day2/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day2/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 2,
+    "letter": "C",
+    "title": "Стоимость аренды квартир",
+    "topics": [
+      "b-clean",
+      "b-missing",
+      "d-boost"
+    ],
+    "difficulty": 3,
+    "kind": "CSV, метрика RMSE",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day2/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day2/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "региональный",
+    "tour": 2,
+    "letter": "D",
+    "title": "Марсианский Архивариус",
+    "topics": [
+      "d-setup",
+      "d-knn"
+    ],
+    "difficulty": 4,
+    "kind": "CSV, метрика accuracy",
+    "url": "https://yastatic.net/s3/contest/roi/2026/ml/day2/statements.pdf",
+    "editorial": "https://yastatic.net/s3/contest/roi/2026/ml/day2/editorial.html",
+    "edLabel": "разбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "A",
+    "title": "Прямая снова крутится",
+    "topics": [
+      "a-vec",
+      "a-logic"
+    ],
+    "difficulty": 2,
+    "kind": "ответ",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "B",
+    "title": "Генератор случайности",
+    "topics": [
+      "a-prob",
+      "a-distr"
+    ],
+    "difficulty": 2,
+    "kind": "ответ",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "C",
+    "title": "Градиентный спуск на листочке",
+    "topics": [
+      "d-gd",
+      "a-grad"
+    ],
+    "difficulty": 5,
+    "kind": "доказательство",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "D",
+    "title": "Лазер",
+    "topics": [
+      "a-comb",
+      "a-mat"
+    ],
+    "difficulty": 5,
+    "kind": "ответ",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "E",
+    "title": "Новая выборка",
+    "topics": [
+      "d-linreg",
+      "d-m-reg"
+    ],
+    "difficulty": 3,
+    "kind": "формула",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 1,
+    "letter": "F",
+    "title": "Вымышленная ситуация",
+    "topics": [
+      "a-comb",
+      "a-logic"
+    ],
+    "difficulty": 5,
+    "kind": "ответ и доказательство",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur1-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240169",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 2,
+    "letter": "A",
+    "title": "Что посмотреть?",
+    "topics": [
+      "b-pd-io",
+      "b-pd-group",
+      "b-basics"
+    ],
+    "difficulty": 3,
+    "kind": "CSV по правилам",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur2-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240167",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 2,
+    "letter": "B",
+    "title": "Сейсмоактивный остров",
+    "topics": [
+      "d-cluster",
+      "b-numpy",
+      "b-missing"
+    ],
+    "difficulty": 4,
+    "kind": "CSV + ноутбук, метрика ARI",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur2-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240167",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 2,
+    "letter": "C",
+    "title": "Ошибка новичка",
+    "topics": [
+      "d-m-class",
+      "d-valid",
+      "d-feat"
+    ],
+    "difficulty": 3,
+    "kind": "CSV + ноутбук, метрика F1",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur2-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240167",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 2,
+    "letter": "D",
+    "title": "Наследие Человечества",
+    "topics": [
+      "d-knn"
+    ],
+    "difficulty": 4,
+    "kind": "CSV + ноутбук, accuracy",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur2-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240167",
+    "edLabel": "видеоразбор"
+  },
+  {
+    "stage": "заключительный",
+    "tour": 2,
+    "letter": "E",
+    "title": "Подозрительные пирожные",
+    "topics": [
+      "d-nn"
+    ],
+    "difficulty": 4,
+    "kind": "CSV + ноутбук, Recall@1000",
+    "url": "https://vos.olimpiada.ru/upload/files/Arhive_tasks/2025-26/final/ai/tasks-ai-9-11-tur2-final-25-26.pdf",
+    "editorial": "https://vkvideo.ru/video-220652761_456240167",
+    "edLabel": "видеоразбор"
+  }
+]
+
+export const STARTER_SOURCE = 'ВсОШ ИИ'
+
+export function starterTasks(): Task[] {
+  return STARTER.map((s) => ({
+    id: `vsosh-ai-2026-${s.stage === 'региональный' ? 'reg' : 'final'}-${s.tour}${s.letter}`,
+    source: STARTER_SOURCE,
+    year: 2026,
+    stage: `${s.stage}, тур ${s.tour}, задача ${s.letter}`,
+    grade: 11,
+    topicIds: s.topics,
+    difficulty: s.difficulty,
+    url: s.url,
+    notes: `«${s.title}». Тип: ${s.kind}. Условие в PDF тура, задача ${s.letter}. ${s.edLabel === 'разбор' ? 'Разбор' : 'Видеоразбор тура'}: ${s.editorial}`,
+  }))
+}

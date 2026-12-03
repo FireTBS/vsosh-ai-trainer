@@ -6,6 +6,7 @@ import { recordAttempt } from '../db/actions'
 import type { AttemptResult, Task, Topic } from '../db/types'
 import Card from '../components/Card'
 import { saveFile } from '../lib/native'
+import { STARTER_SOURCE, starterTasks } from '../data/starterTasks'
 import { BLOCKS } from '../data/topics'
 import {
   CSV_TEMPLATE,
@@ -178,6 +179,18 @@ export default function TasksScreen() {
           Скачать шаблон CSV
         </button>
       </p>
+
+      {!tasks.some((t) => t.source === STARTER_SOURCE) && (
+        <Card title="Стартовый набор">
+          <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+            23 задачи регионального и заключительного этапов ВсОШ по ИИ 2025/26: ссылки на официальные условия и разборы, темы и сложность.
+          </p>
+          <button type="button" className={`${btn} w-full bg-blue-700 text-white`}
+            onClick={async () => { await db.tasks.bulkPut(starterTasks()); setImportMsg({ text: 'Добавлено задач: 23 (ВсОШ ИИ 2025/26).', errors: [] }) }}>
+            Добавить задачи 2025/26
+          </button>
+        </Card>
+      )}
 
       {importMsg && (
         <Card>
