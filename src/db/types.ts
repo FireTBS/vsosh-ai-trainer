@@ -88,13 +88,16 @@ export interface ErrorCard {
 
 export interface Session {
   id: string
-  type: 'mock' | 'practice'
+  /** diagnostic — входная диагностика (F3), расширение модели из раздела 8 */
+  type: 'mock' | 'practice' | 'diagnostic'
   taskIds: string[]
   plannedMinutes: number
   startedAt: string | null
   endedAt: string | null
   totalScore: number | null
   notes: string
+  /** Результаты по задачам уже записаны */
+  resultsSaved?: boolean
 }
 
 export interface PlanItem {

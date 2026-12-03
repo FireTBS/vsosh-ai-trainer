@@ -3,13 +3,17 @@ import TodayScreen from './screens/TodayScreen'
 import ProfileScreen from './screens/ProfileScreen'
 import TopicsScreen from './screens/TopicsScreen'
 import TasksScreen from './screens/TasksScreen'
+import MockScreen from './screens/MockScreen'
+import DiagnosticScreen from './screens/DiagnosticScreen'
+import MoreScreen from './screens/MoreScreen'
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
   { to: '/', label: 'Сегодня', icon: '☀️' },
   { to: '/topics', label: 'Темы', icon: '🗺️' },
   { to: '/tasks', label: 'Задачи', icon: '📚' },
-  { to: '/profile', label: 'Профиль', icon: '⚙️' },
+  { to: '/mock', label: 'Тур', icon: '⏱️' },
+  { to: '/more', label: 'Ещё', icon: '☰' },
 ]
 
 export default function App() {
@@ -21,6 +25,9 @@ export default function App() {
             <Route path="/" element={<TodayScreen />} />
             <Route path="/topics" element={<TopicsScreen />} />
             <Route path="/tasks" element={<TasksScreen />} />
+            <Route path="/mock" element={<MockScreen />} />
+            <Route path="/diagnostic" element={<DiagnosticScreen />} />
+            <Route path="/more" element={<MoreScreen />} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </main>
@@ -35,7 +42,7 @@ export default function App() {
                   to={n.to}
                   end
                   className={({ isActive }) =>
-                    `flex flex-col items-center px-2 py-2 text-sm ${
+                    `flex flex-col items-center px-1 py-2 text-xs sm:px-3 sm:text-sm ${
                       isActive ? 'font-semibold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-400'
                     }`
                   }

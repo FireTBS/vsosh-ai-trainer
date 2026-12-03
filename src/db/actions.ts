@@ -5,7 +5,7 @@ import { todayISO } from '../lib/dates'
 
 /** Записывает попытку и автоматически меняет уровень тем задачи (F2). */
 export async function recordAttempt(
-  input: { taskId: string; result: AttemptResult; minutes: number; note?: string; date?: string },
+  input: { taskId: string; result: AttemptResult; minutes: number; note?: string; date?: string; applyLevel?: boolean },
   database: TrainerDB = db,
 ): Promise<Attempt> {
   const attempt: Attempt = {
@@ -21,6 +21,7 @@ export async function recordAttempt(
     const task = await database.tasks.get(input.taskId)
     if (!task) throw new Error('Задача не найдена')
     await database.attempts.add(attempt)
+    if (input.applyLevel === false) return
     for (const topicId of task.topicIds) {
       const topic = await database.topics.get(topicId)
       if (!topic) continue
