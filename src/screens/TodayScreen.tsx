@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db } from '../db/db'
 import Card from '../components/Card'
+import TodayPlan from '../components/TodayPlan'
 import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/dates'
 import { effectiveOlympiadHours } from '../lib/load'
 import { useActiveMock, useNow } from './MockScreen'
@@ -100,18 +101,7 @@ export default function TodayScreen() {
       <Countdown />
       <StartHint />
       <Reviews />
-      <Card title="2. План на сегодня">
-        <p className="text-slate-600 dark:text-slate-400">
-          3–5 задач на сегодня. План появится на шаге 6 (планировщик), когда будут карта тем и банк задач.
-        </p>
-        <button
-          type="button"
-          disabled
-          className="mt-3 w-full rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40"
-        >
-          Начать
-        </button>
-      </Card>
+      <TodayPlan />
     </>
   )
 }

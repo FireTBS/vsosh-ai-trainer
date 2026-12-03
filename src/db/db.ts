@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type {
+  Activity,
   Attempt,
   ErrorCard,
   PlanItem,
@@ -24,6 +25,7 @@ export class TrainerDB extends Dexie {
   sessions!: EntityTable<Session, 'id'>
   planItems!: EntityTable<PlanItem, 'id'>
   scripts!: EntityTable<Script, 'id'>
+  activity!: EntityTable<Activity, 'date'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -38,6 +40,7 @@ export class TrainerDB extends Dexie {
       planItems: 'id, date, type, status',
     })
     this.version(2).stores({ scripts: 'id, name, updatedAt' })
+    this.version(3).stores({ activity: 'date' })
   }
 }
 

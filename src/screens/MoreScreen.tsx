@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 
 const ITEMS = [
+  { to: '/mock', icon: '⏱️', title: 'Тренировочный тур', text: 'Вариант на время с таймером' },
+  { to: '/stats', icon: '📊', title: 'Статистика', text: 'Покрытие, точность, туры, готовность' },
   { to: '/errors', icon: '🔁', title: 'Ошибки и повторения', text: 'Дневник ошибок, ящики Лайтнера' },
   { to: '/python', icon: '🐍', title: 'Песочница Python', text: 'numpy, pandas, scikit-learn прямо в браузере' },
   { to: '/diagnostic', icon: '🧭', title: 'Входная диагностика', text: 'Стартовые уровни по темам' },
