@@ -6,6 +6,31 @@ import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/date
 import { effectiveOlympiadHours } from '../lib/load'
 import { useActiveMock, useNow } from './MockScreen'
 import { formatDuration, isRunning, remainingMs } from '../lib/session'
+import { ERROR_TYPES, dueCards } from '../lib/leitner'
+import { todayISO } from '../lib/dates'
+
+/** Сегодняшние повторения всегда первыми в плане дня (F7). */
+function Reviews() {
+  const cards = useLiveQuery(() => db.errorCards.toArray())
+  if (!cards) return null
+  const due = dueCards(cards, todayISO())
+  return (
+    <Card title={due.length ? `1. Повторения: ${due.length}` : '1. Повторения'}>
+      {due.length === 0 ? (
+        <p className="text-slate-600 dark:text-slate-400">На сегодня повторений нет.</p>
+      ) : (
+        <>
+          <ul className="mb-3 space-y-1">
+            {due.slice(0, 3).map((c) => (
+              <li key={c.id} className="truncate">• {c.lesson} <span className="text-sm text-slate-500">({ERROR_TYPES[c.errorType]})</span></li>
+            ))}
+          </ul>
+          <Link to="/errors" className="block w-full rounded-xl bg-blue-700 px-4 py-3 text-center font-semibold text-white">Повторить</Link>
+        </>
+      )}
+    </Card>
+  )
+}
 
 function ActiveMockBanner() {
   const s = useActiveMock()
@@ -74,12 +99,8 @@ export default function TodayScreen() {
       <ActiveMockBanner />
       <Countdown />
       <StartHint />
-      <Card title="Повторения">
-        <p className="text-slate-600 dark:text-slate-400">
-          Здесь первыми будут сегодняшние повторения ошибок. Появятся на шаге 5 (дневник ошибок).
-        </p>
-      </Card>
-      <Card title="План на сегодня">
+      <Reviews />
+      <Card title="2. План на сегодня">
         <p className="text-slate-600 dark:text-slate-400">
           3–5 задач на сегодня. План появится на шаге 6 (планировщик), когда будут карта тем и банк задач.
         </p>

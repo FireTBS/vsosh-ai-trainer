@@ -7,6 +7,7 @@ import TasksScreen from './screens/TasksScreen'
 import MockScreen from './screens/MockScreen'
 import DiagnosticScreen from './screens/DiagnosticScreen'
 import MoreScreen from './screens/MoreScreen'
+import ErrorsScreen from './screens/ErrorsScreen'
 
 // песочница тяжёлая (редактор), грузим её отдельно, чтобы главный экран открывался быстро
 const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/mock" element={<MockScreen />} />
             <Route path="/diagnostic" element={<DiagnosticScreen />} />
             <Route path="/more" element={<MoreScreen />} />
+            <Route path="/errors" element={<ErrorsScreen />} />
             <Route path="/python" element={<Suspense fallback={<p>Загрузка…</p>}><SandboxScreen /></Suspense>} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
