@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const ITEMS = [
+  { to: '/errors', icon: '🔁', title: 'Ошибки и повторения', text: 'Дневник ошибок, ящики Лайтнера' },
   { to: '/python', icon: '🐍', title: 'Песочница Python', text: 'numpy, pandas, scikit-learn прямо в браузере' },
   { to: '/diagnostic', icon: '🧭', title: 'Входная диагностика', text: 'Стартовые уровни по темам' },
   { to: '/profile', icon: '⚙️', title: 'Профиль и календарь', text: 'Даты этапов, часы, дни отдыха' },

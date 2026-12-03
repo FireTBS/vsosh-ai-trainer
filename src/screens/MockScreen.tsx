@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { db, newId } from '../db/db'
 import { recordAttempt } from '../db/actions'
 import type { Session, Task } from '../db/types'
@@ -103,14 +104,20 @@ function Results({ session, tasks }: { session: Session; tasks: Task[] }) {
   const [res, setRes] = useState<Record<string, TaskResult>>({})
   const [score, setScore] = useState('')
   const [notes, setNotes] = useState('')
+  const navigate = useNavigate()
   const ready = tasks.every((t) => res[t.id]?.result)
-  const save = async () => {
+  const hasErrors = tasks.some((t) => res[t.id]?.result && res[t.id].result !== 'solved')
+  const save = async (toDiary: boolean) => {
     const date = (session.startedAt ?? new Date().toISOString()).slice(0, 10)
+    const errorAttempts: string[] = []
     for (const t of tasks) {
       const r = res[t.id]
-      if (r?.result) await recordAttempt({ taskId: t.id, result: r.result, minutes: r.minutes, note: 'тур', date })
+      if (!r?.result) continue
+      const a = await recordAttempt({ taskId: t.id, result: r.result, minutes: r.minutes, note: 'тур', date })
+      if (a.result !== 'solved') errorAttempts.push(a.id)
     }
     await db.sessions.update(session.id, { resultsSaved: true, totalScore: score === '' ? null : Number(score), notes })
+    if (toDiary && errorAttempts.length > 0) navigate(`/errors?attempts=${errorAttempts.join(',')}`)
   }
   return (
     <>
@@ -124,11 +131,11 @@ function Results({ session, tasks }: { session: Session; tasks: Task[] }) {
         <textarea id="notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)}
           className="w-full rounded-lg border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
       </Card>
-      <button type="button" disabled={!ready} onClick={save} className={`${btn} mb-2 bg-blue-700 text-white disabled:opacity-40`}>
-        Сохранить результаты
+      <button type="button" disabled={!ready || !hasErrors} onClick={() => save(true)} className={`${btn} mb-2 bg-blue-700 text-white disabled:opacity-40`}>
+        Сохранить и записать ошибки в дневник
       </button>
-      <button type="button" disabled className={`${btn} bg-slate-200 disabled:opacity-50 dark:bg-slate-800`} title="Появится на шаге 5">
-        Записать ошибки в дневник (шаг 5)
+      <button type="button" disabled={!ready} onClick={() => save(false)} className={`${btn} bg-slate-200 disabled:opacity-40 dark:bg-slate-800`}>
+        Сохранить результаты
       </button>
     </>
   )
