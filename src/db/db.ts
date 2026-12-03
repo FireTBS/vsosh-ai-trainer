@@ -6,6 +6,7 @@ import type {
   PlanItem,
   Profile,
   Script,
+  SentReminder,
   Session,
   Settings,
   Task,
@@ -26,6 +27,7 @@ export class TrainerDB extends Dexie {
   planItems!: EntityTable<PlanItem, 'id'>
   scripts!: EntityTable<Script, 'id'>
   activity!: EntityTable<Activity, 'date'>
+  reminders!: EntityTable<SentReminder, 'tag'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -41,6 +43,7 @@ export class TrainerDB extends Dexie {
     })
     this.version(2).stores({ scripts: 'id, name, updatedAt' })
     this.version(3).stores({ activity: 'date' })
+    this.version(4).stores({ reminders: 'tag, at' })
   }
 }
 

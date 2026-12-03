@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
+/* тёмная тема по классу .dark на <html> (выбирается в настройках или по системе) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
   font-size: 17px; /* крупный базовый текст для телефона */
 }
 
@@ -15,3 +17,6 @@ body {
   outline: 3px solid #2563eb;
   outline-offset: 2px;
 }
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
