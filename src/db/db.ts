@@ -10,6 +10,7 @@ import type {
   Topic,
 } from './types'
 import { defaultProfile, defaultSettings } from './defaults'
+import { seedTopics } from '../data/topics'
 
 // Все данные живут только в IndexedDB этого браузера (раздел 6 ТЗ).
 export class TrainerDB extends Dexie {
@@ -41,9 +42,10 @@ export const db = new TrainerDB()
 
 /** Создаёт профиль и настройки при первом запуске. */
 export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
-  await database.transaction('rw', database.profile, database.settings, async () => {
+  await database.transaction('rw', database.profile, database.settings, database.topics, async () => {
     if (!(await database.profile.get('me'))) await database.profile.put(defaultProfile())
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
+    if ((await database.topics.count()) === 0) await database.topics.bulkPut(seedTopics())
   })
 }
 
