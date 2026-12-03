@@ -115,3 +115,11 @@ export interface Settings {
   theme: 'system' | 'light' | 'dark'
   backupReminderDay: Weekday
 }
+
+/** Сохранённый скрипт песочницы (F6) */
+export interface Script {
+  id: string
+  name: string
+  code: string
+  updatedAt: string
+}

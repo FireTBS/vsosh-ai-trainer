@@ -4,6 +4,7 @@ import type {
   ErrorCard,
   PlanItem,
   Profile,
+  Script,
   Session,
   Settings,
   Task,
@@ -22,6 +23,7 @@ export class TrainerDB extends Dexie {
   errorCards!: EntityTable<ErrorCard, 'id'>
   sessions!: EntityTable<Session, 'id'>
   planItems!: EntityTable<PlanItem, 'id'>
+  scripts!: EntityTable<Script, 'id'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -35,6 +37,7 @@ export class TrainerDB extends Dexie {
       sessions: 'id, type, startedAt',
       planItems: 'id, date, type, status',
     })
+    this.version(2).stores({ scripts: 'id, name, updatedAt' })
   }
 }
 
