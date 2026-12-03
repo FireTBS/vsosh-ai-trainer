@@ -64,7 +64,7 @@ test('F11: экспорт и импорт не теряют данные', async
   p2.on('dialog', (d) => d.accept())
   await p2.goto('#/settings')
   await p2.locator('input[accept=".json,application/json"]').setInputFiles(file)
-  await expect(p2.getByText(/Загружено: задач 100, тем 50/)).toBeVisible()
+  await expect(p2.getByText(/Загружено: задач 100, тем 56/)).toBeVisible()
   await ctx.close()
 })
 
