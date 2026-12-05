@@ -2,6 +2,9 @@ import Dexie, { type EntityTable } from 'dexie'
 import type {
   Activity,
   Attempt,
+  EgeGoal,
+  EgeMock,
+  EgePractice,
   ErrorCard,
   PlanItem,
   Profile,
@@ -12,7 +15,8 @@ import type {
   Task,
   Topic,
 } from './types'
-import { defaultProfile, defaultSettings } from './defaults'
+import { MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
+import { todayISO } from '../lib/dates'
 import { seedTopics } from '../data/topics'
 
 // Все данные живут только в IndexedDB этого браузера (раздел 6 ТЗ).
@@ -28,6 +32,9 @@ export class TrainerDB extends Dexie {
   scripts!: EntityTable<Script, 'id'>
   activity!: EntityTable<Activity, 'date'>
   reminders!: EntityTable<SentReminder, 'tag'>
+  egeMocks!: EntityTable<EgeMock, 'id'>
+  egePractice!: EntityTable<EgePractice, 'id'>
+  egeGoals!: EntityTable<EgeGoal, 'id'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -44,6 +51,7 @@ export class TrainerDB extends Dexie {
     this.version(2).stores({ scripts: 'id, name, updatedAt' })
     this.version(3).stores({ activity: 'date' })
     this.version(4).stores({ reminders: 'tag, at' })
+    this.version(5).stores({ egeMocks: 'id, subject, date', egePractice: 'id, subject, task, date', egeGoals: 'id' })
   }
 }
 
@@ -51,8 +59,14 @@ export const db = new TrainerDB()
 
 /** Создаёт профиль, настройки и карту тем при первом запуске; дописывает новые темы из обновлений, не трогая уровни существующих. */
 export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
-  await database.transaction('rw', database.profile, database.settings, database.topics, async () => {
-    if (!(await database.profile.get('me'))) await database.profile.put(defaultProfile())
+  await database.transaction('rw', [database.profile, database.settings, database.topics, database.egeGoals], async () => {
+    const profile = await database.profile.get('me')
+    if (!profile) await database.profile.put(defaultProfile())
+    else if (!profile.stageDates.municipal.start && todayISO() <= MUNICIPAL_2026.start!) {
+      // дата районного этапа в СПб стала известна (проверено 03.12.2026)
+      await database.profile.update('me', { 'stageDates.municipal': MUNICIPAL_2026 })
+    }
+    for (const g of defaultEgeGoals()) if (!(await database.egeGoals.get(g.id))) await database.egeGoals.put(g)
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
     const existing = new Set(await database.topics.toCollection().primaryKeys())
     const missing = seedTopics().filter((t) => !existing.has(t.id))

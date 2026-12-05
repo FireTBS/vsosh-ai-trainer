@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { db } from '../db/db'
 import Card from '../components/Card'
 import TodayPlan from '../components/TodayPlan'
+import EgeTodayCard from '../components/EgeTodayCard'
 import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/dates'
 import { effectiveOlympiadHours } from '../lib/load'
 import { useActiveMock, useNow } from './MockScreen'
@@ -116,6 +117,7 @@ export default function TodayScreen() {
       <StartHint />
       <Reviews />
       <TodayPlan />
+      <EgeTodayCard />
       <BackupHint />
     </>
   )

@@ -6,10 +6,10 @@ test.beforeEach(async ({ page }) => {
 
 test('F1: отсчёт до этапа и изменение даты в профиле', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByLabel('Обратный отсчёт')).toContainText('через 51 день')
+  await expect(page.getByLabel('Обратный отсчёт')).toContainText('через 6 дней')
   await page.goto('#/profile')
-  await page.locator('#regional-start').fill('2026-12-13')
-  await page.locator('#regional-end').fill('2026-12-13')
+  await page.locator('#municipal-start').fill('2026-12-13')
+  await page.locator('#municipal-end').fill('2026-12-13')
   await page.goto('#/')
   await expect(page.getByLabel('Обратный отсчёт')).toContainText('через 10 дней')
 })
@@ -100,4 +100,15 @@ test('Стартовый набор задач 2025/26 добавляется о
   await page.getByRole('button', { name: 'Добавить задачи 2025/26' }).click()
   await expect(page.getByText('Показано 23 из 23')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Добавить задачи 2025/26' })).toHaveCount(0)
+})
+
+test('ЕГЭ: пробник по номерам даёт тестовый балл и задание на сегодня', async ({ page }) => {
+  await page.goto('#/ege/inf')
+  await page.getByRole('button', { name: 'Внести пробник' }).click()
+  for (let n = 1; n <= 19; n++) await page.getByRole('button', { name: `Задание ${n}`, exact: true }).click()
+  await expect(page.getByText(/Итого: 19 первичных → 75 тестовых/)).toBeVisible()
+  await page.getByRole('button', { name: 'Сохранить' }).click()
+  await page.goto('#/')
+  await expect(page.getByText('3. ЕГЭ сегодня', { exact: false })).toBeVisible()
+  await expect(page.getByText(/№26\. Сортировка/)).toBeVisible()
 })
