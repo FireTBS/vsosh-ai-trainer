@@ -180,17 +180,25 @@ export default function TasksScreen() {
         </button>
       </p>
 
-      {!tasks.some((t) => t.source === STARTER_SOURCE) && (
-        <Card title="Стартовый набор">
-          <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">
-            23 задачи регионального и заключительного этапов ВсОШ по ИИ 2025/26: ссылки на официальные условия и разборы, темы и сложность.
-          </p>
-          <button type="button" className={`${btn} w-full bg-blue-700 text-white`}
-            onClick={async () => { await db.tasks.bulkPut(starterTasks()); setImportMsg({ text: 'Добавлено задач: 23 (ВсОШ ИИ 2025/26).', errors: [] }) }}>
-            Добавить задачи 2025/26
-          </button>
-        </Card>
-      )}
+      {(() => {
+        const have = new Set(tasks.map((t) => t.id))
+        const missing = starterTasks().filter((t) => !have.has(t.id))
+        if (missing.length === 0) return null
+        const fresh = !tasks.some((t) => t.source === STARTER_SOURCE)
+        return (
+          <Card title={fresh ? 'Стартовый набор' : 'Новые задачи в стартовом наборе'}>
+            <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">
+              {fresh
+                ? `${missing.length} задач ВсОШ по ИИ: районный этап СПб 2025/26, региональный и заключительный 2025/26. Ссылки на официальные условия и разборы, темы и сложность.`
+                : `Ещё ${missing.length} задач (районный этап СПб 2025/26 — тот же формат, что 9 декабря).`}
+            </p>
+            <button type="button" className={`${btn} w-full bg-blue-700 text-white`}
+              onClick={async () => { await db.tasks.bulkAdd(missing); setImportMsg({ text: `Добавлено задач: ${missing.length}.`, errors: [] }) }}>
+              Добавить {missing.length} задач
+            </button>
+          </Card>
+        )
+      })()}
 
       {importMsg && (
         <Card>

@@ -97,9 +97,9 @@ test('F6: Python работает в воркере, бесконечный ци
 
 test('Стартовый набор задач 2025/26 добавляется одной кнопкой', async ({ page }) => {
   await page.goto('#/tasks')
-  await page.getByRole('button', { name: 'Добавить задачи 2025/26' }).click()
-  await expect(page.getByText('Показано 23 из 23')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Добавить задачи 2025/26' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Добавить 31 задач' }).click()
+  await expect(page.getByText('Показано 31 из 31')).toBeVisible()
+  await expect(page.getByRole('button', { name: /Добавить \d+ задач/ })).toHaveCount(0)
 })
 
 test('ЕГЭ: пробник по номерам даёт тестовый балл и задание на сегодня', async ({ page }) => {
@@ -111,4 +111,14 @@ test('ЕГЭ: пробник по номерам даёт тестовый ба�
   await page.goto('#/')
   await expect(page.getByText('3. ЕГЭ сегодня', { exact: false })).toBeVisible()
   await expect(page.getByText(/№26\. Сортировка/)).toBeVisible()
+})
+
+test('ВсОШ: спринт до района и тур из архива в одно нажатие', async ({ page }) => {
+  await page.goto('#/')
+  await expect(page.getByText('Спринт к ВсОШ · сегодня')).toBeVisible()
+  await page.goto('#/vsosh')
+  await expect(page.getByText(/Спринт до этапа: 7/)).toBeVisible()
+  await page.getByRole('button', { name: 'Начать' }).first().click()
+  await expect(page).toHaveURL(/#\/mock/)
+  await expect(page.getByText('Род слов', { exact: false }).first()).toBeVisible()
 })
