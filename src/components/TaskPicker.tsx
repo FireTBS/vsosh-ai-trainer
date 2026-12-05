@@ -4,7 +4,9 @@ import type { Task, Topic } from '../db/types'
 const input = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-slate-700 dark:bg-slate-800'
 
 export function taskTitle(t: Task): string {
-  return [t.source, t.year, t.stage, t.grade ? `${t.grade} кл.` : ''].filter(Boolean).join(' · ') || t.url
+  // у задач стартового набора название лежит в начале заметки: «Род слов». …
+  const name = t.notes.match(/^«([^»]+)»/)?.[1]
+  return [name, t.source, t.year, t.stage, name ? '' : t.grade ? `${t.grade} кл.` : ''].filter(Boolean).join(' · ') || t.url
 }
 
 /** Выбор набора задач из банка с поиском (например, «2025 региональный» — вариант прошлого года). */

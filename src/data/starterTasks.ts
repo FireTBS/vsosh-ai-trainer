@@ -374,18 +374,33 @@ const STARTER: Starter[] = [
   }
 ]
 
+
+// Районный этап СПб, 4.12.2025 (тот же формат, что у района 2026/27): архив Центра олимпиад СПб.
+const SPB_DISTRICT: Starter[] = [
+  { stage: 'районный СПб', tour: 1, letter: 'A', title: 'Род слов', topics: ['b-basics', 'c-str'], difficulty: 2, kind: 'код', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'B', title: 'Род слов — обучаем ИИ', topics: ['b-basics', 'd-setup'], difficulty: 3, kind: 'файл .txt', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'C', title: 'Обновление базы данных', topics: ['a-prob', 'c-tree'], difficulty: 3, kind: 'ответ', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'D', title: 'Обновление базы данных — часть 2', topics: ['a-prob', 'a-comb', 'c-dp'], difficulty: 4, kind: 'ответ', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'E', title: '1-HOT кодирование', topics: ['b-basics', 'b-cat'], difficulty: 1, kind: 'код', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'F', title: 'Квадратный корень', topics: ['a-mat'], difficulty: 3, kind: 'код', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'G', title: 'Ограничение скорости', topics: ['c-str', 'b-func'], difficulty: 3, kind: 'код', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+  { stage: 'районный СПб', tour: 1, letter: 'H', title: 'Высокий спрос', topics: ['c-bs', 'a-nt'], difficulty: 4, kind: 'код', url: 'https://olymp.academtalant.ru/archivedistrictvseros', editorial: 'https://olymp.academtalant.ru/vseros_district_razbor', edLabel: 'видеоразбор' },
+]
+
 export const STARTER_SOURCE = 'ВсОШ ИИ'
 
 export function starterTasks(): Task[] {
-  return STARTER.map((s) => ({
-    id: `vsosh-ai-2026-${s.stage === 'региональный' ? 'reg' : 'final'}-${s.tour}${s.letter}`,
+  const id = (s: Starter) =>
+    s.stage === 'районный СПб' ? `vsosh-ai-2025-spb-dist-${s.letter}` : `vsosh-ai-2026-${s.stage === 'региональный' ? 'reg' : 'final'}-${s.tour}${s.letter}`
+  return [...SPB_DISTRICT, ...STARTER].map((s) => ({
+    id: id(s),
     source: STARTER_SOURCE,
-    year: 2026,
-    stage: `${s.stage}, тур ${s.tour}, задача ${s.letter}`,
+    year: s.stage === 'районный СПб' ? 2025 : 2026,
+    stage: s.stage === 'районный СПб' ? `районный СПб, задача ${s.letter}` : `${s.stage}, тур ${s.tour}, задача ${s.letter}`,
     grade: 11,
     topicIds: s.topics,
     difficulty: s.difficulty,
     url: s.url,
-    notes: `«${s.title}». Тип: ${s.kind}. Условие в PDF тура, задача ${s.letter}. ${s.edLabel === 'разбор' ? 'Разбор' : 'Видеоразбор тура'}: ${s.editorial}`,
+    notes: `«${s.title}». Тип: ${s.kind}. ${s.stage === 'районный СПб' ? 'Условия: архив районного этапа → Информатика → 2025-2026 → Искусственный интеллект' : 'Условие в PDF тура'}, задача ${s.letter}. ${s.edLabel === 'разбор' ? 'Разбор' : 'Видеоразбор тура'}: ${s.editorial}`,
   }))
 }
