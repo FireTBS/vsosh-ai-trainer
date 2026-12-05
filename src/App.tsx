@@ -10,6 +10,8 @@ import MoreScreen from './screens/MoreScreen'
 import ErrorsScreen from './screens/ErrorsScreen'
 import PlanScreen from './screens/PlanScreen'
 import SettingsScreen from './screens/SettingsScreen'
+import EgeScreen from './screens/EgeScreen'
+import EgeSubjectScreen from './screens/EgeSubjectScreen'
 
 // песочница тяжёлая (редактор), грузим её отдельно, чтобы главный экран открывался быстро
 const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
@@ -21,6 +23,7 @@ const NAV = [
   { to: '/plan', label: 'План', icon: '📅' },
   { to: '/topics', label: 'Темы', icon: '🗺️' },
   { to: '/tasks', label: 'Задачи', icon: '📚' },
+  { to: '/ege', label: 'ЕГЭ', icon: '🎯' },
   { to: '/more', label: 'Ещё', icon: '☰' },
 ]
 
@@ -41,6 +44,8 @@ export default function App() {
             <Route path="/settings" element={<SettingsScreen />} />
             <Route path="/stats" element={<Suspense fallback={<p>Загрузка…</p>}><StatsScreen /></Suspense>} />
             <Route path="/python" element={<Suspense fallback={<p>Загрузка…</p>}><SandboxScreen /></Suspense>} />
+            <Route path="/ege" element={<EgeScreen />} />
+            <Route path="/ege/:id" element={<EgeSubjectScreen />} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </main>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { defaultProfile } from '../db/defaults'
+import { defaultProfile as baseProfile } from '../db/defaults'
+// логика проверяется без районного этапа: его дату (9.12.2026) проверяет отдельный тест
+const defaultProfile = () => { const p = baseProfile(); p.stageDates.municipal = { start: null, end: null, note: '' }; return p }
 import { seedTopics } from '../data/topics'
 import type { ErrorCard, Task } from '../db/types'
 import { dailyPlan, scheduleWeeks, weekSchedule, weekStart, type DaySchedule } from './planner'

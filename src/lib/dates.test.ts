@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { defaultProfile } from '../db/defaults'
+import { defaultProfile as baseProfile } from '../db/defaults'
+// логика проверяется без районного этапа: его дату (9.12.2026) проверяет отдельный тест
+const defaultProfile = () => { const p = baseProfile(); p.stageDates.municipal = { start: null, end: null, note: '' }; return p }
 import { daysBetween, formatStageDate, nextStage, pluralDays } from './dates'
 
 describe('daysBetween', () => {
@@ -45,5 +47,11 @@ describe('форматирование', () => {
   it('пишет диапазон дат', () => {
     expect(formatStageDate({ start: '2027-01-23', end: '2027-01-25', note: '' })).toBe('23–25 января 2027')
     expect(formatStageDate({ start: null, end: null, note: 'Март 2027' })).toBe('Март 2027')
+  })
+})
+
+describe('районный этап 2026', () => {
+  it('по умолчанию ближайший этап — районный 9 декабря', () => {
+    expect(nextStage(baseProfile(), '2026-12-05')).toMatchObject({ kind: 'upcoming', stage: 'municipal', days: 4 })
   })
 })

@@ -1,7 +1,9 @@
-import type { Profile, Settings } from './types'
+import type { EgeGoal, Profile, Settings, StageDate } from './types'
 
 // Значения по умолчанию из ТЗ (раздел 2, F1, раздел 3).
-// Даты муниципального этапа в СПб не проверены, поэтому поле пустое: пользователь вводит сам.
+// Районный (муниципальный) этап ВсОШ ИИ в СПб: 9.12.2026 в 10:00 (сайты ИМЦ районов, распоряжение КО №1234-р от 09.10.2026).
+export const MUNICIPAL_2026: StageDate = { start: '2026-12-09', end: '2026-12-09', note: 'СПб, 10:00. Площадку смотри на сайте ИМЦ своего района' }
+
 export function defaultProfile(): Profile {
   return {
     id: 'me',
@@ -13,11 +15,7 @@ export function defaultProfile(): Profile {
     quietHoursEnd: '08:00',
     loadLimitHours: 20,
     stageDates: {
-      municipal: {
-        start: null,
-        end: null,
-        note: 'Окно 2 ноября – 25 декабря 2026, точная дата в СПб не уточнена',
-      },
+      municipal: { ...MUNICIPAL_2026 },
       regional: {
         start: '2027-01-23',
         end: '2027-01-25',
@@ -39,4 +37,9 @@ export function defaultSettings(): Settings {
     theme: 'system',
     backupReminderDay: 6,
   }
+}
+
+/** Цели по ЕГЭ: 100 баллов; даты экзаменов 2027 ещё не опубликованы */
+export function defaultEgeGoals(): EgeGoal[] {
+  return (['math', 'inf', 'rus'] as const).map((id) => ({ id, target: 100, examDate: null }))
 }

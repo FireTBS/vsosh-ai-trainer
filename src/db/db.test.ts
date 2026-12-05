@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { TrainerDB, ensureSeeded } from './db'
 
 describe('база данных', () => {
@@ -26,5 +26,18 @@ describe('база данных', () => {
     expect((await db.topics.get('a-comb'))?.level).toBe(3)
     expect((await db.topics.get('d-rank'))?.blockId).toBe('D')
     db.close()
+  })
+
+  it('создаёт цели ЕГЭ и дописывает дату районного этапа в старый профиль', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 5, 12))
+    const db = new TrainerDB('test-ege-seed')
+    await ensureSeeded(db)
+    expect((await db.egeGoals.toArray()).map((g) => g.id).sort()).toEqual(['inf', 'math', 'rus'])
+    await db.profile.update('me', { 'stageDates.municipal': { start: null, end: null, note: '' } })
+    await ensureSeeded(db)
+    expect((await db.profile.get('me'))?.stageDates.municipal.start).toBe('2026-12-09')
+    db.close()
+    vi.useRealTimers()
   })
 })

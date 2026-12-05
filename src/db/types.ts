@@ -142,3 +142,30 @@ export interface Script {
   code: string
   updatedAt: string
 }
+
+/** ЕГЭ: результат пробника, баллы по номерам заданий */
+export interface EgeMock {
+  id: string
+  subject: 'math' | 'inf' | 'rus'
+  date: string
+  /** номер задания → набранные баллы */
+  scores: Record<number, number>
+  note: string
+}
+
+/** ЕГЭ: отработка одного номера (решил total, верно correct) */
+export interface EgePractice {
+  id: string
+  subject: 'math' | 'inf' | 'rus'
+  task: number
+  date: string
+  total: number
+  correct: number
+}
+
+/** ЕГЭ: цель и дата экзамена по предмету */
+export interface EgeGoal {
+  id: 'math' | 'inf' | 'rus'
+  target: number
+  examDate: string | null
+}
