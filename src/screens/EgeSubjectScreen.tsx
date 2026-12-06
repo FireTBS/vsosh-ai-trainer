@@ -7,6 +7,7 @@ import { EGE, type EgeSubjectId } from '../data/ege'
 import { maxPrimary, primaryFor, primaryScore, taskStats, testScore, weakTasks } from '../lib/ege'
 import { todayISO } from '../lib/dates'
 import { markActivity } from '../db/actions'
+import { useBankAvailable } from '../lib/egeBank'
 
 const input = 'rounded-lg border border-slate-300 px-2 py-2 dark:border-slate-700 dark:bg-slate-800'
 const btn = 'rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40'
@@ -27,6 +28,7 @@ export default function EgeSubjectScreen() {
   const goal = useLiveQuery(() => db.egeGoals.get(id), [id])
   const [task, setTask] = useState<number>(Number(params.get('task')) || 0)
   const [mockOpen, setMockOpen] = useState(false)
+  const bank = useBankAvailable(id)
   if (!s) return <p>Нет такого предмета.</p>
   if (!mocks || !practice || !goal) return null
   const today = todayISO()
@@ -39,6 +41,13 @@ export default function EgeSubjectScreen() {
     <>
       <Link to="/ege" className="text-sm text-blue-700 underline dark:text-blue-400">← ЕГЭ</Link>
       <h1 className="mb-3 text-2xl font-bold">{s.name}</h1>
+
+      {bank && (
+        <Link to={`/ege/${id}/drill${weak[0] ? `?n=${weak[0].n}` : ''}`} className="mb-4 block rounded-2xl bg-blue-700 p-4 text-white shadow-md">
+          <span className="block text-lg font-bold">✍️ Решать задания</span>
+          <span className="block text-sm opacity-90">Банк по номерам с проверкой и решениями. Начнём со слабого номера{weak[0] ? ` №${weak[0].n}` : ''}.</span>
+        </Link>
+      )}
 
       {task > 0 && <PracticeForm subject={id} task={task} onDone={() => setTask(0)} />}
 
@@ -65,7 +74,9 @@ export default function EgeSubjectScreen() {
               <li key={w.n} className="flex items-center justify-between gap-2">
                 <span className="w-12 shrink-0 text-sm font-semibold text-slate-500">{w.rate === null ? '—' : `${Math.round(w.rate * 100)}%`}</span>
                 <span className="min-w-0 flex-1 truncate">№{w.n}. {w.title}</span>
-                <button type="button" className="shrink-0 text-blue-700 underline dark:text-blue-400" onClick={() => { setTask(w.n); window.scrollTo(0, 0) }}>Отработать</button>
+                {bank
+                  ? <Link to={`/ege/${id}/drill?n=${w.n}`} className="shrink-0 font-semibold text-blue-700 underline dark:text-blue-400">Решать</Link>
+                  : <button type="button" className="shrink-0 text-blue-700 underline dark:text-blue-400" onClick={() => { setTask(w.n); window.scrollTo(0, 0) }}>Отработать</button>}
               </li>
             ))}
           </ul>

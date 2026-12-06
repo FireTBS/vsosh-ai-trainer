@@ -20,3 +20,31 @@ body {
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
+
+/* Банк заданий ЕГЭ: html заданий из банка */
+.bank-html { line-height: 1.5; overflow-wrap: anywhere; }
+.bank-html p { margin: 0 0 8px; }
+.bank-html img { max-width: 100%; height: auto; }
+.bank-html img:not(.tex) { display: block; margin: 8px auto; background: #fff; border-radius: 8px; float: none !important; }
+.bank-html img.tex { display: inline; vertical-align: middle; }
+.bank-html .tvs > .tv { display: none; }
+.bank-html .tvs > .tv.on { display: inline; }
+.bank-html table { border-collapse: collapse; margin: 8px auto; font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+.bank-html td, .bank-html th { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: center; overflow-wrap: normal; }
+.bank-html .source_code { font-family: ui-monospace, monospace; font-size: 13px; overflow-x: auto; background: #f1f5f9; border-radius: 8px; padding: 8px; }
+.bank-html .source_code p { margin: 0; white-space: pre; }
+.bank-html a[download] { color: #1d4ed8; font-weight: 700; }
+.bank-html span.root { text-decoration: underline; text-underline-offset: 3px; }
+.bank-html span.prefix { border-top: 2px solid currentColor; }
+.bank-html span.suffix { border-top: 2px solid currentColor; border-radius: 50% 50% 0 0; }
+.bank-html span.base { border-bottom: 2px solid currentColor; }
+.bank-html span.rus_single { text-decoration: underline; }
+.bank-html span.rus_double { text-decoration: underline double; }
+.bank-html span.rus_wave { text-decoration: underline wavy; text-underline-offset: 3px; }
+.bank-html span.rus_dashed { text-decoration: underline dashed; text-underline-offset: 3px; }
+.bank-html span.rus_dotteddash { text-decoration: underline dotted; text-underline-offset: 3px; }
+.dark .bank-html img.tex { filter: invert(1) hue-rotate(180deg); }
+.dark .bank-html td, .dark .bank-html th { border-color: #334155; }
+.dark .bank-html .source_code { background: #1e293b; }
+/* KaTeX тоже использует классы base и root: не подчёркиваем формулы */
+.bank-html .katex span { border: 0; text-decoration: none; }
