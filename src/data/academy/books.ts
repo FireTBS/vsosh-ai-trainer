@@ -28,6 +28,7 @@ export const BOOKS: Book[] = [
       { id: '04-regional', title: 'Региональный этап', min: 7, topic: 'val' },
       { id: '05-final', title: 'Заключительный этап и БВИ', min: 6, topic: 'math' },
       { id: '06-past-solutions', title: 'Разборы прошлых туров: задача за задачей', min: 15, topic: 'algo' },
+      { id: '07-cheatsheet', title: 'Шпаргалка на этап и план последнего дня', min: 8, topic: 'algo' },
     ],
   },
   {

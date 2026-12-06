@@ -9,6 +9,7 @@ import { checkReminders } from '../lib/notify'
 import { isNative, requestNativeNotifications, rescheduleNative, saveFile, testNativeNotification } from '../lib/native'
 import { todayISO } from '../lib/dates'
 import { goalsOf } from '../lib/timeLog'
+import { AI_MODEL, getAiKey, setAiKey } from '../lib/ai'
 
 const WEEKDAYS = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
 const btn = 'w-full rounded-xl px-4 py-3 font-semibold disabled:opacity-40'
@@ -159,6 +160,20 @@ function Install() {
   )
 }
 
+function AiKey() {
+  const [k, setK] = useState(getAiKey)
+  const [saved, setSaved] = useState(false)
+  return (
+    <Card title="🤖 ИИ-наставник">
+      <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Подсказки к задачам с кодом, подробные разборы вопросов и проверка сочинений. Работает на твоём ключе Claude API (модель {AI_MODEL}). Ключ хранится только на этом телефоне и уходит только в API Anthropic. Запросы платные по тарифу API.</p>
+      <input type="password" value={k} onChange={(e) => { setK(e.target.value); setSaved(false) }} placeholder="sk-ant-…" autoComplete="off" aria-label="Ключ Claude API"
+        className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm dark:border-slate-700 dark:bg-slate-800" />
+      <button type="button" onClick={() => { setAiKey(k); setSaved(true) }} className={`${btn} mt-2 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900`}>{saved ? '✓ Сохранено' : 'Сохранить ключ'}</button>
+      <p className="mt-2 text-xs text-slate-500">Ключ создаётся в консоли Anthropic: platform.claude.com → API keys. Поставь там лимит трат, чтобы не уйти в минус.</p>
+    </Card>
+  )
+}
+
 export default function SettingsScreen() {
   const s = useLiveQuery(() => db.settings.get('settings'))
   if (!s) return null
@@ -168,6 +183,7 @@ export default function SettingsScreen() {
       <DailyGoals s={s} />
       <Notifications s={s} />
       <Backup s={s} />
+      <AiKey />
       <Card title="Тема">
         <div className="grid grid-cols-3 gap-1" role="group" aria-label="Тема">
           {([['system', 'Как в системе'], ['light', 'Светлая'], ['dark', 'Тёмная']] as const).map(([v, label]) => (

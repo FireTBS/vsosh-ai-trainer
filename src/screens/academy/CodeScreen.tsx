@@ -15,6 +15,9 @@ import { PythonRunner, type RunnerState } from '../../lib/python'
 import { buildHarness, parseResult, type TestResult } from '../../lib/codeJudge'
 import Md, { Code } from '../../components/Md'
 import { markActivity } from '../../db/actions'
+import { TourBanner } from './TourScreen'
+import AiHelp from '../../components/AiHelp'
+import { recordTourCode, tourHas } from '../../lib/tour'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
 
@@ -107,6 +110,7 @@ function CodeTaskScreen({ id }: { id: string }) {
     const ok = passed === t.tests.length
     const old = await db.codeSolutions.get(t.id)
     await db.codeSolutions.put({ id: t.id, code, solved: ok || !!old?.solved, passed, attempts: (old?.attempts ?? 0) + 1, date: todayISO() })
+    recordTourCode(t.id, passed, t.tests.length)
     if (ok) setSolved(true)
     await markActivity('practiced')
   }
@@ -116,9 +120,11 @@ function CodeTaskScreen({ id }: { id: string }) {
   const topic = QUIZ_TOPICS.find((x) => x.id === t.topic)
   const idx = CODE_TASKS.indexOf(t)
   const next = CODE_TASKS[idx + 1]
+  const inTour = tourHas(t.id)
   return (
     <>
       <Link to="/academy/code" className={back}>← Задачи с кодом</Link>
+      <TourBanner id={t.id} />
       <h1 className="mt-1 text-xl font-bold">{t.title} {solved && '✅'}</h1>
       <p className="mb-3 text-xs text-slate-500">{LEVEL_ICON[t.level]} {LEVEL_NAME[t.level]} · {topic?.icon} {topic?.title} · тестов: {t.tests.length}</p>
       <Md text={t.statement} className="md text-[15px]" />
@@ -152,8 +158,13 @@ function CodeTaskScreen({ id }: { id: string }) {
         </section>
       )}
       {stderr && <pre className="mt-2 whitespace-pre-wrap rounded-xl bg-slate-900 p-3 font-mono text-xs text-red-300">{stderr}</pre>}
+      {!inTour && !allOk && <AiHelp mode="hint" build={() => {
+        const code = view.current?.state.doc.toString() ?? ''
+        const f = firstFail ? `\n\nПервый непройденный тест ${firstFail.i + 1}${firstFail.err ? `, ошибка: ${firstFail.err}` : ''}.\nВвод:\n${t.tests[firstFail.i].in.slice(0, 600)}\nОжидалось:\n${t.tests[firstFail.i].out.slice(0, 300)}\nВывод ученика:\n${firstFail.out.slice(0, 300)}` : ''
+        return `Задача «${t.title}».\n${t.statement}\n\nКод ученика:\n\`\`\`python\n${code}\n\`\`\`${f}`
+      }} />}
 
-      <section className="mt-6">
+      {!inTour && <section className="mt-6">
         {solved || showSol === 2 ? (
           <>
             <h2 className="mb-1 text-lg font-bold">Разбор</h2>
@@ -167,7 +178,7 @@ function CodeTaskScreen({ id }: { id: string }) {
           </button>
         )}
         {next && <Link to={`/academy/code/${next.id}`} className="mt-3 block rounded-xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">Следующая: {next.title} →</Link>}
-      </section>
+      </section>}
     </>
   )
 }

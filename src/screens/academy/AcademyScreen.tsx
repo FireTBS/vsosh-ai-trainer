@@ -66,10 +66,12 @@ export default function AcademyScreen() {
       </section>
 
       <div className="mb-4 grid grid-cols-1 gap-2">
+        <Link to="/academy/tour" className={tile}><span className="text-3xl">🏁</span><span><b className="block">Пробный тур</b><span className="text-sm text-slate-600 dark:text-slate-400">Репетиция этапа с таймером: вопросы и код, баллы из 400</span></span></Link>
         <Link to="/academy/vsosh" className={tile}><span className="text-3xl">🏆</span><span><b className="block">Путеводитель по ВсОШ ИИ</b><span className="text-sm text-slate-600 dark:text-slate-400">Все этапы и туры, типы задач, что знать, разборы</span></span></Link>
         <Link to="/academy/books" className={tile}><span className="text-3xl">📖</span><span><b className="block">Учебники</b><span className="text-sm text-slate-600 dark:text-slate-400">ML и Python для олимпиады, ЕГЭ: математика, информатика, русский</span></span></Link>
         <Link to="/academy/code" className={tile}><span className="text-3xl">💻</span><span><b className="block">Задачи с кодом</b><span className="text-sm text-slate-600 dark:text-slate-400">Пиши на Python прямо в телефоне, проверка на тестах</span></span></Link>
         <Link to="/academy/logic" className={tile}><span className="text-3xl">🧩</span><span><b className="block">Логика и смекалка</b><span className="text-sm text-slate-600 dark:text-slate-400">Задача дня в духе «Что? Где? Когда?» и архив</span></span></Link>
+        <Link to="/academy/essay" className={tile}><span className="text-3xl">✍️</span><span><b className="block">Сочинение ЕГЭ</b><span className="text-sm text-slate-600 dark:text-slate-400">Пиши в приложении, проверка ИИ или отправка Claude</span></span></Link>
         <Link to="/academy/kaggle" className={tile}><span className="text-3xl">📊</span><span><b className="block">Путь Kaggle</b><span className="text-sm text-slate-600 dark:text-slate-400">Соревнования по порядку: от Titanic до своих сабмитов</span></span></Link>
       </div>
 
