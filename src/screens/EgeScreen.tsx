@@ -5,17 +5,25 @@ import Card from '../components/Card'
 import { EGE, EGE_IDS } from '../data/ege'
 import { daysUntil, primaryScore, testScore } from '../lib/ege'
 import { pluralDays, todayISO } from '../lib/dates'
+import { openSprint, useSprintAvailable } from '../lib/sprint'
 
 /** Общий экран ЕГЭ: три предмета, последний пробник, цель, дни до экзамена. */
 export default function EgeScreen() {
   const mocks = useLiveQuery(() => db.egeMocks.orderBy('date').reverse().toArray())
   const goals = useLiveQuery(() => db.egeGoals.toArray())
+  const sprint = useSprintAvailable()
   if (!mocks || !goals) return null
   const today = todayISO()
   return (
     <>
       <h1 className="mb-1 text-2xl font-bold">ЕГЭ</h1>
       <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">Вноси пробники и отработку по номерам: приложение покажет слабые номера и что решать сегодня.</p>
+      {sprint && (
+        <button type="button" onClick={openSprint} className="mb-4 block w-full rounded-2xl bg-orange-600 p-4 text-left text-white shadow-md">
+          <span className="block text-lg font-bold">⚡ Открыть ЕГЭ Спринт</span>
+          <span className="block text-sm opacity-90">Задания, зубрилка, шпаргалки, пробники. Таймер ЕГЭ включится сам. Вернуться — кнопкой «Назад».</span>
+        </button>
+      )}
       {EGE_IDS.map((id) => {
         const s = EGE[id]
         const last = mocks.find((m) => m.subject === id)

@@ -43,3 +43,6 @@ export function defaultSettings(): Settings {
 export function defaultEgeGoals(): EgeGoal[] {
   return (['math', 'inf', 'rus'] as const).map((id) => ({ id, target: 100, examDate: null }))
 }
+
+/** Цели на день (минут), заданы Евгением 6.12.2026 */
+export const DEFAULT_DAILY_GOALS = { olymp: 180, ege: 120 }

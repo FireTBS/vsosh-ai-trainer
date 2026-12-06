@@ -6,7 +6,7 @@ describe('база данных', () => {
     const db = new TrainerDB('test-seed')
     await ensureSeeded(db)
     const p = await db.profile.get('me')
-    expect(p?.weeklyHours).toBe(8)
+    expect(p?.weeklyHours).toBe(18) // 3 ч олимпиад × 6 учебных дней
     expect(p?.stageDates.regional.start).toBe('2027-01-23')
 
     await db.profile.update('me', { weeklyHours: 6 })

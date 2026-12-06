@@ -117,6 +117,9 @@ function Results({ session, tasks }: { session: Session; tasks: Task[] }) {
       if (a.result !== 'solved') errorAttempts.push(a.id)
     }
     await db.sessions.update(session.id, { resultsSaved: true, totalScore: score === '' ? null : Number(score), notes })
+    // тур засчитывается во время олимпиад
+    const end = session.endedAt ?? new Date().toISOString()
+    await db.timeLog.add({ id: newId(), track: 'olymp', date, startedAt: session.startedAt ?? end, endedAt: end, minutes: elapsedMinutes(session), label: 'тур' })
     if (toDiary && errorAttempts.length > 0) navigate(`/errors?attempts=${errorAttempts.join(',')}`)
   }
   return (

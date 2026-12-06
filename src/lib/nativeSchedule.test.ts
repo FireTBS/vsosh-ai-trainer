@@ -27,3 +27,14 @@ describe('расписание уведомлений в APK', () => {
     expect(nativeSchedule({ profile: p, settings: { ...settings, notifications: false }, cards: [], today: '2026-12-03', now: new Date() })).toEqual([])
   })
 })
+
+describe('контроль режима 3+2', () => {
+  it('сегодня спрашивает про остаток, при выполненной цели молчит', () => {
+    const settings = { ...defaultSettings(), notifications: true, dailyGoals: { olymp: 180, ege: 120 } }
+    const base = { profile: defaultProfile(), settings, cards: [], today: '2026-12-07', now: new Date(2026, 11, 7, 10, 0) }
+    const notes = nativeSchedule({ ...base, timeToday: { olymp: 60, ege: 0 } }).filter((n) => n.at.getDate() === 7 && /продвигается|Итоги/.test(n.title))
+    expect(notes).toHaveLength(2)
+    expect(notes[0].body).toContain('Осталось 4 ч')
+    expect(nativeSchedule({ ...base, timeToday: { olymp: 180, ege: 120 } }).filter((n) => n.at.getDate() === 7 && /Итоги/.test(n.title))).toHaveLength(0)
+  })
+})
