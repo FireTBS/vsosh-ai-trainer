@@ -13,7 +13,8 @@ import { Q_DL } from './q_dl'
 import { Q_NLP } from './q_nlp'
 import { Q_MATH } from './q_math'
 import { Q_ALGO } from './q_algo'
+import { Q_BUGS } from './q_bugs'
 import { generated } from './gen'
 
-export const HAND: Question[] = [...Q_PY, ...Q_NP, ...Q_PD, ...Q_ML, ...Q_VAL, ...Q_PREP, ...Q_LIN, ...Q_TREES, ...Q_UNSUP, ...Q_DL, ...Q_NLP, ...Q_MATH, ...Q_ALGO]
+export const HAND: Question[] = [...Q_PY, ...Q_NP, ...Q_PD, ...Q_ML, ...Q_VAL, ...Q_PREP, ...Q_LIN, ...Q_TREES, ...Q_UNSUP, ...Q_DL, ...Q_NLP, ...Q_MATH, ...Q_ALGO, ...Q_BUGS]
 export const ALL_QUESTIONS: Question[] = [...HAND, ...generated()]

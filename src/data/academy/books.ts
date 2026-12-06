@@ -108,5 +108,5 @@ export function findChapter(book: string, ch: string) {
 
 /** тема квизов → глава учебника ML (первая подходящая) */
 export const TOPIC_CHAPTER: Record<string, string> = Object.fromEntries(
-  BOOKS.find((b) => b.id === 'ml')!.chapters.filter((c) => c.topic).reverse().map((c) => [c.topic!, `ml/${c.id}`]),
+  [...BOOKS.find((b) => b.id === 'ml')!.chapters.filter((c) => c.topic).reverse().map((c) => [c.topic!, `ml/${c.id}`]), ['bugs', 'ml/16-ml-tour']],
 )

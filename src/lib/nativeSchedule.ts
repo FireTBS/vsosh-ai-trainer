@@ -16,6 +16,17 @@ export interface ScheduledNote {
 
 const DAYS_AHEAD = 14
 
+/** короткие зовы в Академию на перемене, по кругу */
+const ACADEMY_LINES = [
+  '10 вопросов за 5 минут — и серия дней продолжается 🔥',
+  'Задача дня на логику уже ждёт. Решишь без подсказки?',
+  'Ошибки прошлых дней вернулись на повтор — закрой их, пока свежо.',
+  'Одна глава учебника — +20 опыта и на шаг ближе к БВИ.',
+  'Блиц на 5 вопросов: проверь, держится ли тема.',
+  'Задача с кодом в стиле районного этапа — Python прямо в телефоне.',
+  'Сертификат «средний» по одной теме — сегодня реально.',
+]
+
 function at(date: string, hhmm: string): Date {
   const [y, m, d] = date.split('-').map(Number)
   const [h, min] = hhmm.split(':').map(Number)
@@ -55,6 +66,9 @@ export function nativeSchedule(input: {
         url: '#/',
       })
       if (due) push({ title: 'Повторения ждут', body: `Если ещё не повторил: ${due} шт., минут ${due * 5}.`, at: at(date, '19:00'), url: '#/errors' })
+    }
+    if (!isStageDay(profile, date)) {
+      push({ title: '🧠 Академия: разминка на перемене', body: ACADEMY_LINES[(i + Number(date.slice(8))) % ACADEMY_LINES.length], at: at(date, '11:20'), url: '#/academy' })
     }
     // контроль режима «цели дня по олимпиадам и ЕГЭ»: днём и вечером спрашиваем, сколько сделано
     const goals = settings.dailyGoals
