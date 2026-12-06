@@ -108,7 +108,7 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
   const correctText = typeof q.ans === 'number' ? q.opts![q.ans] : q.ans[0].replace(/^(-?\d+)\.(\d+)$/, '$1,$2')
   return (
     <div>
-      <p className="mb-1 text-xs text-slate-500">{topic?.icon} {topic?.title} · {LEVEL_ICON[q.level]} {LEVEL_NAME[q.level]}</p>
+      <p className="mb-1 text-xs text-slate-500">{topic?.icon} {topic?.title} · {LEVEL_ICON[q.level]} {LEVEL_NAME[q.level]}{q.id.startsWith('gen-') ? ' · 🔁 тренажёр' : ''}</p>
       <Md text={q.q} className="text-[17px] font-medium" />
       {q.code && <Code code={q.code} />}
 

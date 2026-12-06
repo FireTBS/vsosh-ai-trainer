@@ -14,5 +14,6 @@ export const QUIZ_TOPICS: QuizTopic[] = [
   { id: 'dl', title: 'Нейросети', icon: '🧠', group: 'ml', about: 'Перцептрон, активации, backprop, PyTorch, переобучение сетей' },
   { id: 'nlp', title: 'Тексты и картинки', icon: '🖼️', group: 'ml', about: 'Bag of words, TF-IDF, эмбеддинги, свёртки, трансформеры' },
   { id: 'math', title: 'Математика олимпиады', icon: '➗', group: 'math', about: 'Вероятность, комбинаторика, оптимизация, линейная алгебра, числа' },
+  { id: 'bugs', title: 'Найди ошибку и выбери модель', icon: '🐞', group: 'ml', about: 'В какой строке баг, где утечка, какая модель подходит к задаче' },
   { id: 'algo', title: 'Алгоритмы и код', icon: '⚙️', group: 'algo', about: 'Сложность, ввод-вывод, переборы, задачи с кодом как на ВсОШ' },
 ]

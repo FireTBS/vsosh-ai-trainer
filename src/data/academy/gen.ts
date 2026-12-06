@@ -353,9 +353,9 @@ const SHAPES: Gen[] = [
       const cin = pick(r, [1, 3, 16, 32]), cout = pick(r, [8, 16, 32, 64]), k = pick(r, [1, 3, 5])
       const pr = (k * k * cin + 1) * cout
       return {
-        q: `Свёрточный слой: ${cin} входных каналов, ${cout} фильтров ${k}×${k}, со смещением. Сколько обучаемых параметров?`,
+        q: `Свёрточный слой: входных каналов — ${cin}, фильтров ${k}×${k} — ${cout}, со смещением. Сколько обучаемых параметров?`,
         ans: [String(pr)],
-        why: `Один фильтр: ${k}·${k}·${cin} = ${k * k * cin} весов + 1 смещение = ${k * k * cin + 1}. Фильтров ${cout}: ${k * k * cin + 1}·${cout} = ${pr}. От размера картинки число параметров не зависит.`,
+        why: `Один фильтр: весов ${k}·${k}·${cin} = ${k * k * cin}, плюс 1 смещение, итого ${k * k * cin + 1}. Фильтров ${cout}: ${k * k * cin + 1}·${cout} = ${pr}. От размера картинки число параметров не зависит.`,
       }
     },
   },
@@ -401,7 +401,7 @@ const PROB: Gen[] = [
       return {
         q: `Бросают два кубика. Какова вероятность, что сумма равна ${s}? (дробью)`,
         ans: ans2(cnt, 36), tol: 0.0005,
-        why: `Всего 36 равновероятных пар. Сумма ${s}: ${(() => { const l: string[] = []; for (let a = 1; a <= 6; a++) { const b = s - a; if (b >= 1 && b <= 6) l.push(`(${a},${b})`) } return l.join(', ') })()} — ${cnt} исходов. $P = \\frac{${cnt}}{36} = ${frac(cnt, 36)}$.`,
+        why: `Всего 36 равновероятных пар. Сумма ${s}: ${(() => { const l: string[] = []; for (let a = 1; a <= 6; a++) { const b = s - a; if (b >= 1 && b <= 6) l.push(`(${a},${b})`) } return l.join(', ') })()} — исходов: ${cnt}. $P = \\frac{${cnt}}{36} = ${frac(cnt, 36)}$.`,
       }
     },
   },
@@ -440,7 +440,7 @@ const PROB: Gen[] = [
       return {
         q: `Бинарное дерево глубины ${k}: от корня до каждого из $2^{${k}}$ листьев идёт сигнал, каждое ребро передаёт его с вероятностью ${fmt(p, 1)} независимо. Сколько листьев в среднем получат сигнал? (до сотых)`,
         ans: [String(v), v.toFixed(2)], tol: 0.006,
-        why: `Линейность матожидания: лист получает сигнал, если все ${k} рёбер пути сработали, вероятность $${fmt(p, 1)}^{${k}}$. Листьев $2^{${k}}$, поэтому среднее $2^{${k}} \\cdot ${fmt(p, 1)}^{${k}} = ${fmt(2 * p, 1)}^{${k}} \\approx ${fmt(v, 4)}$. Не нужно перебирать все варианты отказов.`,
+        why: `Линейность матожидания: лист получает сигнал, если сработали все рёбра пути (их ${k}), вероятность $${fmt(p, 1)}^{${k}}$. Листьев $2^{${k}}$, поэтому среднее $2^{${k}} \\cdot ${fmt(p, 1)}^{${k}} = ${fmt(2 * p, 1)}^{${k}} \\approx ${fmt(v, 4)}$. Не нужно перебирать все варианты отказов.`,
       }
     },
   },
@@ -638,13 +638,30 @@ export const GENERATORS: Gen[] = [...METRICS, ...OPT, ...TREES, ...KNN, ...SHAPE
 /** Сколько вариантов каждого генератора попадает в банк (id стабильны: gen-<kind>-<n>) */
 export const PER_GENERATOR = 120
 
+/** косметика формул: двойные минусы, отрицательные множители в скобках, «20 ≈ 20» */
+function tidy(t: string): string {
+  return t
+    .replace(/\\cdot\s*-(\d+(?:[.,]\d+)?)/g, '\\cdot(-$1)')
+    .replace(/·-(\d+(?:[.,]\d+)?)/g, '·(−$1)')
+    .replace(/- -(\d)/g, '+ $1')
+    .replace(/\+ -(\d)/g, '- $1')
+    .replace(/= ([-\d.,{}]+) \\approx \1(?=[$.\s])/g, '= $1')
+}
+
 export function generated(perGen = PER_GENERATOR): Question[] {
   const out: Question[] = []
   for (const g of GENERATORS) {
-    for (let i = 1; i <= perGen; i++) {
+    // у части шаблонов мало различных вариантов: берём только неповторяющиеся условия
+    const seen = new Set<string>()
+    for (let i = 1, n = 0; n < perGen && i <= perGen * 5; i++) {
       const r = rng(i * 7919 + g.kind.length * 104729 + g.kind.charCodeAt(0) * 31 + g.kind.charCodeAt(g.kind.length - 1))
-      const body = g.make(r)
-      out.push({ id: `gen-${g.kind}-${i}`, topic: g.topic, level: g.level, ...body })
+      const raw = g.make(r)
+      const body = { ...raw, q: tidy(raw.q), why: tidy(raw.why) }
+      const key = body.q + '\u0001' + (body.code ?? '')
+      if (seen.has(key)) continue
+      seen.add(key)
+      n++
+      out.push({ id: `gen-${g.kind}-${n}`, topic: g.topic, level: g.level, ...body })
     }
   }
   return out

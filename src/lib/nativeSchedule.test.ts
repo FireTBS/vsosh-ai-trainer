@@ -38,3 +38,12 @@ describe('контроль режима 3+2', () => {
     expect(nativeSchedule({ ...base, timeToday: { olymp: 180, ege: 120 } }).filter((n) => n.at.getDate() === 7 && /Итоги/.test(n.title))).toHaveLength(0)
   })
 })
+
+describe('Академия в уведомлениях', () => {
+  it('зовёт на разминку в 11:20 и ведёт в Академию', () => {
+    const n = nativeSchedule({ profile: defaultProfile(), settings, cards: [], today: '2026-12-03', now: new Date(2026, 11, 3, 10, 0) })
+    const a = n.filter((x) => x.url === '#/academy')
+    expect(a.length).toBeGreaterThan(5)
+    expect(a[0].at).toEqual(new Date(2026, 11, 3, 11, 20))
+  })
+})
