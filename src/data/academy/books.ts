@@ -27,6 +27,7 @@ export const BOOKS: Book[] = [
       { id: '03-district', title: 'Районный и муниципальный этап', min: 10, topic: 'math' },
       { id: '04-regional', title: 'Региональный этап', min: 7, topic: 'val' },
       { id: '05-final', title: 'Заключительный этап и БВИ', min: 6, topic: 'math' },
+      { id: '06-past-solutions', title: 'Разборы прошлых туров: задача за задачей', min: 15, topic: 'algo' },
     ],
   },
   {
@@ -48,6 +49,7 @@ export const BOOKS: Book[] = [
       { id: '13-linalg-opt', title: 'Линейная алгебра и оптимизация', min: 9, topic: 'math' },
       { id: '14-algorithms', title: 'Алгоритмы для задач с кодом', min: 8, topic: 'algo' },
       { id: '15-output-only', title: 'Задачи «только ответ»', min: 6, topic: 'algo' },
+      { id: '16-ml-tour', title: 'ML-тур: шаблон решения за 15 минут', min: 10, topic: 'prep' },
     ],
   },
   {

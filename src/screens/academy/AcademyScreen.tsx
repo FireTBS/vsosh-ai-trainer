@@ -75,7 +75,7 @@ export default function AcademyScreen() {
 
       <section className="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
         <h2 className="mb-1 text-lg font-bold">Темы и сертификаты</h2>
-        <p className="mb-3 text-sm text-slate-500">{bank ? `${bank.length.toLocaleString('ru-RU')} задач с разборами` : 'Загружаю банк…'}</p>
+        <p className="mb-3 text-sm text-slate-500">{bank ? `${bank.length.toLocaleString('ru-RU')} задач с разборами: ${bank.filter((q) => !q.id.startsWith('gen-')).length} написаны вручную, остальные — тренажёры по шаблонам (числа меняются, ответ и разбор считает программа)` : 'Загружаю банк…'}</p>
         <ul className="space-y-2">
           {QUIZ_TOPICS.map((t) => {
             const s = skills.get(t.id)
