@@ -48,3 +48,30 @@ html.dark { color-scheme: dark; }
 .dark .bank-html .source_code { background: #1e293b; }
 /* KaTeX тоже использует классы base и root: не подчёркиваем формулы */
 .bank-html .katex span { border: 0; text-decoration: none; }
+
+/* Markdown: учебники и разборы Академии */
+.md { line-height: 1.6; overflow-wrap: anywhere; }
+.md > :first-child { margin-top: 0; }
+.md p { margin: 0 0 0.6em; }
+.md h1 { font-size: 1.5rem; font-weight: 800; margin: 0.8em 0 0.4em; }
+.md h2 { font-size: 1.25rem; font-weight: 700; margin: 1.1em 0 0.4em; }
+.md h3 { font-size: 1.08rem; font-weight: 700; margin: 1em 0 0.3em; }
+.md ul, .md ol { margin: 0 0 0.6em 1.3em; }
+.md ul { list-style: disc; }
+.md ol { list-style: decimal; }
+.md li { margin: 0.15em 0; }
+.md a { color: #1d4ed8; text-decoration: underline; }
+.dark .md a { color: #60a5fa; }
+.md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.08em 0.3em; border-radius: 4px; }
+.dark .md code { background: #1e293b; }
+.md pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.5em 0 0.8em; font-size: 13px; line-height: 1.45; }
+.md pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.md table { border-collapse: collapse; margin: 0.5em 0 0.8em; font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
+.md th, .md td { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: left; }
+.dark .md th, .dark .md td { border-color: #334155; }
+.md th { background: #f1f5f9; }
+.dark .md th { background: #1e293b; }
+.md blockquote { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 8px 12px; margin: 0.6em 0; border-radius: 0 8px 8px 0; }
+.dark .md blockquote { background: #172554; }
+.md blockquote p:last-child { margin-bottom: 0; }
+.md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }

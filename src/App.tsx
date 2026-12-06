@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, type ReactNode } from 'react'
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
 import TodayScreen from './screens/TodayScreen'
 import ProfileScreen from './screens/ProfileScreen'
@@ -18,11 +18,24 @@ import EgeSubjectScreen from './screens/EgeSubjectScreen'
 const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
 const StatsScreen = lazy(() => import('./screens/StatsScreen'))
 const EgeDrillScreen = lazy(() => import('./screens/EgeDrillScreen'))
+// Академия: каждый экран отдельным куском, банк вопросов и тексты учебников грузятся по требованию
+const AcademyScreen = lazy(() => import('./screens/academy/AcademyScreen'))
+const QuizScreen = lazy(() => import('./screens/academy/QuizScreen'))
+const TopicScreen = lazy(() => import('./screens/academy/TopicScreen'))
+const BooksScreen = lazy(() => import('./screens/academy/BooksScreen'))
+const BookScreen = lazy(() => import('./screens/academy/BooksScreen').then((m) => ({ default: m.BookScreen })))
+const ChapterScreen = lazy(() => import('./screens/academy/BooksScreen').then((m) => ({ default: m.ChapterScreen })))
+const LogicScreen = lazy(() => import('./screens/academy/LogicScreen'))
+const CodeListScreen = lazy(() => import('./screens/academy/CodeScreen'))
+const CodeTaskRoute = lazy(() => import('./screens/academy/CodeScreen').then((m) => ({ default: m.CodeTaskRoute })))
+const KaggleScreen = lazy(() => import('./screens/academy/KaggleScreen'))
+const VsoshGuide = () => <BookScreen id="vsosh" />
+const lazyEl = (el: ReactNode) => <Suspense fallback={<p className="py-10 text-center text-slate-500">Загрузка…</p>}>{el}</Suspense>
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
   { to: '/', label: 'Сегодня', icon: '☀️' },
-  { to: '/plan', label: 'План', icon: '📅' },
+  { to: '/academy', label: 'Академия', icon: '🧠' },
   { to: '/vsosh', label: 'ВсОШ', icon: '🏆' },
   { to: '/tasks', label: 'Задачи', icon: '📚' },
   { to: '/ege', label: 'ЕГЭ', icon: '🎯' },
@@ -51,6 +64,17 @@ export default function App() {
             <Route path="/ege/:id" element={<EgeSubjectScreen />} />
             <Route path="/ege/:id/drill" element={<Suspense fallback={<p>Загрузка…</p>}><EgeDrillScreen /></Suspense>} />
             <Route path="/profile" element={<ProfileScreen />} />
+            <Route path="/academy" element={lazyEl(<AcademyScreen />)} />
+            <Route path="/academy/quiz" element={lazyEl(<QuizScreen />)} />
+            <Route path="/academy/topic/:id" element={lazyEl(<TopicScreen />)} />
+            <Route path="/academy/books" element={lazyEl(<BooksScreen />)} />
+            <Route path="/academy/books/:book" element={lazyEl(<BookScreen />)} />
+            <Route path="/academy/books/:book/:ch" element={lazyEl(<ChapterScreen />)} />
+            <Route path="/academy/vsosh" element={lazyEl(<VsoshGuide />)} />
+            <Route path="/academy/logic" element={lazyEl(<LogicScreen />)} />
+            <Route path="/academy/code" element={lazyEl(<CodeListScreen />)} />
+            <Route path="/academy/code/:id" element={lazyEl(<CodeTaskRoute />)} />
+            <Route path="/academy/kaggle" element={lazyEl(<KaggleScreen />)} />
           </Routes>
         </main>
         <nav
@@ -62,7 +86,7 @@ export default function App() {
               <li key={n.to}>
                 <NavLink
                   to={n.to}
-                  end
+                  end={n.to === '/'}
                   className={({ isActive }) =>
                     `flex flex-col items-center px-1 py-2 text-xs sm:px-3 sm:text-sm ${
                       isActive ? 'font-semibold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-400'

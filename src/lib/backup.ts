@@ -7,6 +7,7 @@ import { weekdayOf } from './planner'
 export const BACKUP_TABLES = [
   'profile', 'settings', 'topics', 'tasks', 'attempts', 'errorCards', 'sessions', 'planItems', 'scripts', 'activity',
   'egeMocks', 'egePractice', 'egeGoals', 'timeLog',
+  'quizAnswers', 'quizCards', 'certificates', 'chapterReads', 'logicSolved', 'codeSolutions',
 ] as const
 type TableName = (typeof BACKUP_TABLES)[number]
 

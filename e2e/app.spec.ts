@@ -122,3 +122,21 @@ test('ВсОШ: спринт до района и тур из архива в о
   await expect(page).toHaveURL(/#\/mock/)
   await expect(page.getByText('Род слов', { exact: false }).first()).toBeVisible()
 })
+
+test('Академия: разминка с разбором, учебник, логика', async ({ page }) => {
+  await page.goto('/#/academy')
+  await expect(page.getByText('Задание дня')).toBeVisible()
+  await page.getByRole('link', { name: /Разминка · 10 вопросов/ }).click()
+  await expect(page.getByText('1/10')).toBeVisible()
+  const opt = page.locator('main button.min-h-12').first()
+  if (await opt.count()) await opt.click()
+  else { await page.getByLabel('Ответ').fill('1'); await page.getByRole('button', { name: 'OK' }).click() }
+  await expect(page.getByText('Разбор')).toBeVisible()
+  await page.goto('/#/academy/books/vsosh/03-district')
+  await expect(page.getByRole('heading', { name: 'Муниципальный и районный этап' })).toBeVisible()
+  await page.getByRole('button', { name: /Прочитал/ }).click()
+  await expect(page.getByRole('button', { name: '✓ Прочитано' })).toBeVisible()
+  await page.goto('/#/academy/logic')
+  await page.getByRole('button', { name: '👁 Ответ' }).click()
+  await expect(page.getByText('Разбор')).toBeVisible()
+})

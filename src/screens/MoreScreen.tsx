@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 const ITEMS = [
+  { to: '/plan', icon: '📅', title: 'План подготовки', text: 'Неделя по дням, нагрузка, этапы' },
   { to: '/topics', icon: '🗺️', title: 'Карта тем', text: '56 тем, уровни 0–4, слабые темы' },
   { to: '/mock', icon: '⏱️', title: 'Тренировочный тур', text: 'Вариант на время с таймером' },
   { to: '/stats', icon: '📊', title: 'Статистика', text: 'Покрытие, точность, туры, готовность' },
