@@ -56,7 +56,7 @@ export function nativeSchedule(input: {
       })
       if (due) push({ title: 'Повторения ждут', body: `Если ещё не повторил: ${due} шт., минут ${due * 5}.`, at: at(date, '19:00'), url: '#/errors' })
     }
-    // контроль режима «3 ч олимпиад + 2 ч ЕГЭ»: днём и вечером спрашиваем, сколько сделано
+    // контроль режима «цели дня по олимпиадам и ЕГЭ»: днём и вечером спрашиваем, сколько сделано
     const goals = settings.dailyGoals
     if (goals && !isStageDay(profile, date)) {
       const h = (m: number) => `${Math.round((m / 60) * 10) / 10} ч`

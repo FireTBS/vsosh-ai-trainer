@@ -70,16 +70,23 @@ export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
       await database.profile.update('me', { 'stageDates.municipal': MUNICIPAL_2026 })
     }
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
-    // режим Евгения с 7.12.2026: 3 ч олимпиады + 2 ч ЕГЭ в день; часы олимпиады в профиле подстраиваем под цель
+    // режим Евгения с 7.12.2026: цели дня (с 6.12: 3 ч олимпиады + 3 ч ЕГЭ); часы олимпиады в профиле подстраиваем под цель
     const settings = await database.settings.get('settings')
     if (settings && !settings.dailyGoals) {
-      await database.settings.update('settings', { dailyGoals: DEFAULT_DAILY_GOALS })
+      await database.settings.update('settings', { dailyGoals: DEFAULT_DAILY_GOALS, dailyGoalsRev: 2 })
       const p = await database.profile.get('me')
       if (p) {
         const weekly = Math.round((DEFAULT_DAILY_GOALS.olymp * p.studyDays.length) / 60)
         const ege = Math.round((DEFAULT_DAILY_GOALS.ege * 7) / 60)
         await database.profile.update('me', { weeklyHours: weekly, loadLimitHours: Math.max(p.loadLimitHours, weekly + ege) })
       }
+    } else if (settings?.dailyGoals && (settings.dailyGoalsRev ?? 1) < 2) {
+      // 6.12.2026 Евгений поднял ЕГЭ до ~3 ч в день: старую цель 2 ч (её ставило приложение) меняем на 3 ч
+      const g = settings.dailyGoals
+      const next = g.ege === 120 ? { ...g, ege: DEFAULT_DAILY_GOALS.ege } : g
+      await database.settings.update('settings', { dailyGoals: next, dailyGoalsRev: 2 })
+      const p = await database.profile.get('me')
+      if (p) await database.profile.update('me', { loadLimitHours: Math.max(p.loadLimitHours, p.weeklyHours + Math.round((next.ege * 7) / 60)) })
     }
     for (const g of defaultEgeGoals()) if (!(await database.egeGoals.get(g.id))) await database.egeGoals.put(g)
     const existing = new Set(await database.topics.toCollection().primaryKeys())

@@ -25,7 +25,7 @@ async function addManual(track: TimeTrack, minutes: number) {
   await markActivity('practiced')
 }
 
-/** Главный экран: цель дня 3 ч олимпиад + 2 ч ЕГЭ, таймер, неделя, серия. */
+/** Главный экран: цель дня цели дня по олимпиадам и ЕГЭ, таймер, неделя, серия. */
 export default function TimeCard() {
   const today = todayISO()
   const days = lastDays(today, 7)
