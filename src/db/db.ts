@@ -14,6 +14,12 @@ import type {
   Settings,
   Task,
   TimeEntry,
+  QuizAnswer,
+  QuizCard,
+  Certificate,
+  ChapterRead,
+  LogicSolved,
+  CodeSolution,
   Topic,
 } from './types'
 import { DEFAULT_DAILY_GOALS, MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
@@ -37,6 +43,12 @@ export class TrainerDB extends Dexie {
   egePractice!: EntityTable<EgePractice, 'id'>
   egeGoals!: EntityTable<EgeGoal, 'id'>
   timeLog!: EntityTable<TimeEntry, 'id'>
+  quizAnswers!: EntityTable<QuizAnswer, 'id'>
+  quizCards!: EntityTable<QuizCard, 'qid'>
+  certificates!: EntityTable<Certificate, 'id'>
+  chapterReads!: EntityTable<ChapterRead, 'id'>
+  logicSolved!: EntityTable<LogicSolved, 'id'>
+  codeSolutions!: EntityTable<CodeSolution, 'id'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -55,6 +67,7 @@ export class TrainerDB extends Dexie {
     this.version(4).stores({ reminders: 'tag, at' })
     this.version(5).stores({ egeMocks: 'id, subject, date', egePractice: 'id, subject, task, date', egeGoals: 'id' })
     this.version(6).stores({ timeLog: 'id, date, track, endedAt' })
+    this.version(7).stores({ quizAnswers: 'id, qid, topic, date', quizCards: 'qid, topic, due', certificates: 'id', chapterReads: 'id', logicSolved: 'id, date', codeSolutions: 'id' })
   }
 }
 

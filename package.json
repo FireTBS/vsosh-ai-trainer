@@ -12,7 +12,8 @@
     "predev": "node scripts/copy-pyodide.mjs",
     "prebuild": "node scripts/copy-pyodide.mjs",
     "pretest": "node scripts/copy-pyodide.mjs",
-    "e2e": "playwright test --trace off"
+    "e2e": "playwright test --trace off",
+    "check:content": "node scripts/dump-quiz.mjs | python3 scripts/check_quiz.py && node scripts/dump-gen.mjs 120 | python3 scripts/check_quiz.py && node scripts/check-code-tasks.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
@@ -28,6 +29,7 @@
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "katex": "^0.16.22",
+    "marked": "^15.0.12",
     "pyodide": "^314.0.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

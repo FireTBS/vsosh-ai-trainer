@@ -187,3 +187,66 @@ export interface TimeEntry {
   minutes: number
   label: string
 }
+
+/** Академия: ответ на вопрос квиза */
+export interface QuizAnswer {
+  id: string
+  qid: string
+  topic: string
+  level: 1 | 2 | 3
+  date: string
+  /** время ответа, ISO */
+  at: string
+  ok: boolean
+  /** откуда: разминка, тема, экзамен, повторение */
+  mode: 'warmup' | 'topic' | 'exam' | 'review'
+  /** секунд на ответ */
+  sec?: number
+}
+
+/** Академия: карточка интервального повторения вопроса (ящики Лайтнера 1–5) */
+export interface QuizCard {
+  qid: string
+  topic: string
+  box: number
+  due: string
+}
+
+/** Академия: сертификат по теме и уровню */
+export interface Certificate {
+  /** `${topic}-${level}` */
+  id: string
+  topic: string
+  level: 1 | 2 | 3
+  date: string
+  score: number
+  total: number
+}
+
+/** Академия: прочитанная глава учебника */
+export interface ChapterRead {
+  /** `${book}/${chapter}` */
+  id: string
+  date: string
+}
+
+/** Академия: задача на логику */
+export interface LogicSolved {
+  /** id задачи */
+  id: string
+  date: string
+  ok: boolean
+  hint: boolean
+}
+
+/** решение задачи с кодом в Академии */
+export interface CodeSolution {
+  /** id задачи */
+  id: string
+  code: string
+  solved: boolean
+  /** сколько тестов прошло в последней проверке */
+  passed: number
+  attempts: number
+  date: string
+}
