@@ -40,4 +40,17 @@ describe('база данных', () => {
     db.close()
     vi.useRealTimers()
   })
+
+  it('цель ЕГЭ 2 ч, поставленная приложением, становится 3 ч; своя цель не трогается', async () => {
+    const db = new TrainerDB('test-goals')
+    await ensureSeeded(db)
+    expect((await db.settings.get('settings'))?.dailyGoals).toEqual({ olymp: 180, ege: 180 })
+    await db.settings.update('settings', { dailyGoals: { olymp: 180, ege: 120 }, dailyGoalsRev: undefined })
+    await ensureSeeded(db)
+    expect((await db.settings.get('settings'))?.dailyGoals?.ege).toBe(180)
+    await db.settings.update('settings', { dailyGoals: { olymp: 180, ege: 90 } })
+    await ensureSeeded(db)
+    expect((await db.settings.get('settings'))?.dailyGoals?.ege).toBe(90)
+    db.close()
+  })
 })

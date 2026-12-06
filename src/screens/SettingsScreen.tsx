@@ -8,6 +8,7 @@ import { applyTheme, enableBackgroundReminders } from '../lib/pwa'
 import { checkReminders } from '../lib/notify'
 import { isNative, requestNativeNotifications, rescheduleNative, saveFile, testNativeNotification } from '../lib/native'
 import { todayISO } from '../lib/dates'
+import { goalsOf } from '../lib/timeLog'
 
 const WEEKDAYS = ['понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье']
 const btn = 'w-full rounded-xl px-4 py-3 font-semibold disabled:opacity-40'
@@ -17,6 +18,31 @@ interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void> }
 
 function save(patch: Partial<Settings>) {
   return db.settings.update('settings', patch)
+}
+
+const HOURS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6]
+
+/** Цели на день: сколько часов на олимпиады и на ЕГЭ (по ним таймер, серия и напоминания 14:00/20:00). */
+function DailyGoals({ s }: { s: Settings }) {
+  const g = goalsOf(s)
+  const set = async (track: 'olymp' | 'ege', hours: number) => {
+    await save({ dailyGoals: { ...g, [track]: Math.round(hours * 60) }, dailyGoalsRev: 2 })
+    await rescheduleNative()
+  }
+  return (
+    <Card title="Цель на день">
+      <div className="grid grid-cols-2 gap-3">
+        {([['olymp', 'Олимпиады'], ['ege', 'ЕГЭ']] as const).map(([k, label]) => (
+          <label key={k} className="text-sm">{label}, часов
+            <select className={`${select} mt-1 w-full`} value={g[k] / 60} onChange={(e) => set(k, Number(e.target.value))}>
+              {[...new Set([...HOURS, g[k] / 60])].sort((a, b) => a - b).map((h) => <option key={h} value={h}>{String(h).replace('.', ',')} ч</option>)}
+            </select>
+          </label>
+        ))}
+      </div>
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">По этим целям считаются полоски «Время сегодня», серия дней и напоминания в 14:00 и 20:00.</p>
+    </Card>
+  )
 }
 
 function Notifications({ s }: { s: Settings }) {
@@ -139,6 +165,7 @@ export default function SettingsScreen() {
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold">Настройки и экспорт</h1>
+      <DailyGoals s={s} />
       <Notifications s={s} />
       <Backup s={s} />
       <Card title="Тема">

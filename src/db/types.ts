@@ -129,6 +129,8 @@ export interface Settings {
   lastBackupAt?: string | null
   /** Цели на день, минут: олимпиады и ЕГЭ */
   dailyGoals?: { olymp: number; ege: number }
+  /** 2: цели переведены на 3 ч + 3 ч (6.12.2026) */
+  dailyGoalsRev?: number
 }
 
 /** Показанное напоминание, чтобы не дублировать */
