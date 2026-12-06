@@ -207,6 +207,13 @@ public class MainActivity extends Activity {
         MIME.put("whl", "application/zip");
         MIME.put("tar", "application/x-tar");
         MIME.put("woff2", "font/woff2");
+        MIME.put("jpg", "image/jpeg");
+        MIME.put("jpeg", "image/jpeg");
+        MIME.put("gif", "image/gif");
+        MIME.put("webp", "image/webp");
+        MIME.put("csv", "text/csv");
+        MIME.put("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        MIME.put("ods", "application/vnd.oasis.opendocument.spreadsheet");
     }
 
     WebResourceResponse serve(Uri u) {

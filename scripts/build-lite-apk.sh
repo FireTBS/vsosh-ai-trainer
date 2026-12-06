@@ -14,8 +14,8 @@ rm -rf "$OUT" && mkdir -p "$OUT"/{res,gen,classes,assets}
 
 [ -f dist/index.html ] || npm run build
 cp -r dist "$OUT/assets/www"
-# ЕГЭ Спринт (github.com/FireTBS/ege-app, npm run build:offline) — внутрь APK как раздел sprint/
-if [ -n "${SPRINT_DIST:-}" ]; then cp -r "$SPRINT_DIST" "$OUT/assets/www/sprint"; fi
+# банк заданий ЕГЭ (math.json, info.json, rus.json, texts.json, sol/, картинки) — в ege-bank/
+if [ -n "${EGE_BANK:-}" ]; then cp -r "$EGE_BANK" "$OUT/assets/www/ege-bank"; fi
 
 # ресурсы: свои values + иконки из Capacitor-проекта
 cp -r android-lite/res/* "$OUT/res/"

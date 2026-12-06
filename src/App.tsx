@@ -17,6 +17,7 @@ import EgeSubjectScreen from './screens/EgeSubjectScreen'
 // песочница тяжёлая (редактор), грузим её отдельно, чтобы главный экран открывался быстро
 const SandboxScreen = lazy(() => import('./screens/SandboxScreen'))
 const StatsScreen = lazy(() => import('./screens/StatsScreen'))
+const EgeDrillScreen = lazy(() => import('./screens/EgeDrillScreen'))
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
@@ -48,6 +49,7 @@ export default function App() {
             <Route path="/vsosh" element={<OlympScreen />} />
             <Route path="/ege" element={<EgeScreen />} />
             <Route path="/ege/:id" element={<EgeSubjectScreen />} />
+            <Route path="/ege/:id/drill" element={<Suspense fallback={<p>Загрузка…</p>}><EgeDrillScreen /></Suspense>} />
             <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </main>
