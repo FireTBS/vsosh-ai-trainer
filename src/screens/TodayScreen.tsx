@@ -5,6 +5,7 @@ import Card from '../components/Card'
 import TodayPlan from '../components/TodayPlan'
 import EgeTodayCard from '../components/EgeTodayCard'
 import OlympTodayCard from '../components/OlympTodayCard'
+import TimeCard from '../components/TimeCard'
 import { STAGE_NAMES, formatStageDate, nextStage, pluralDays } from '../lib/dates'
 import { effectiveOlympiadHours } from '../lib/load'
 import { useActiveMock, useNow } from './MockScreen'
@@ -115,6 +116,7 @@ export default function TodayScreen() {
       <h1 className="mb-4 text-2xl font-bold">Что делать сегодня</h1>
       <ActiveMockBanner />
       <Countdown />
+      <TimeCard />
       <OlympTodayCard />
       <StartHint />
       <Reviews />

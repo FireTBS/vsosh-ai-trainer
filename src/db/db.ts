@@ -13,9 +13,10 @@ import type {
   Session,
   Settings,
   Task,
+  TimeEntry,
   Topic,
 } from './types'
-import { MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
+import { DEFAULT_DAILY_GOALS, MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
 import { todayISO } from '../lib/dates'
 import { seedTopics } from '../data/topics'
 
@@ -35,6 +36,7 @@ export class TrainerDB extends Dexie {
   egeMocks!: EntityTable<EgeMock, 'id'>
   egePractice!: EntityTable<EgePractice, 'id'>
   egeGoals!: EntityTable<EgeGoal, 'id'>
+  timeLog!: EntityTable<TimeEntry, 'id'>
 
   constructor(name = 'vsosh-ai-trainer') {
     super(name)
@@ -52,6 +54,7 @@ export class TrainerDB extends Dexie {
     this.version(3).stores({ activity: 'date' })
     this.version(4).stores({ reminders: 'tag, at' })
     this.version(5).stores({ egeMocks: 'id, subject, date', egePractice: 'id, subject, task, date', egeGoals: 'id' })
+    this.version(6).stores({ timeLog: 'id, date, track, endedAt' })
   }
 }
 
@@ -66,8 +69,19 @@ export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
       // дата районного этапа в СПб стала известна (проверено 03.12.2026)
       await database.profile.update('me', { 'stageDates.municipal': MUNICIPAL_2026 })
     }
-    for (const g of defaultEgeGoals()) if (!(await database.egeGoals.get(g.id))) await database.egeGoals.put(g)
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
+    // режим Евгения с 7.12.2026: 3 ч олимпиады + 2 ч ЕГЭ в день; часы олимпиады в профиле подстраиваем под цель
+    const settings = await database.settings.get('settings')
+    if (settings && !settings.dailyGoals) {
+      await database.settings.update('settings', { dailyGoals: DEFAULT_DAILY_GOALS })
+      const p = await database.profile.get('me')
+      if (p) {
+        const weekly = Math.round((DEFAULT_DAILY_GOALS.olymp * p.studyDays.length) / 60)
+        const ege = Math.round((DEFAULT_DAILY_GOALS.ege * 7) / 60)
+        await database.profile.update('me', { weeklyHours: weekly, loadLimitHours: Math.max(p.loadLimitHours, weekly + ege) })
+      }
+    }
+    for (const g of defaultEgeGoals()) if (!(await database.egeGoals.get(g.id))) await database.egeGoals.put(g)
     const existing = new Set(await database.topics.toCollection().primaryKeys())
     const missing = seedTopics().filter((t) => !existing.has(t.id))
     if (missing.length) await database.topics.bulkAdd(missing)

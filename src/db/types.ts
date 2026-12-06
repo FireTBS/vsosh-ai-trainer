@@ -127,6 +127,8 @@ export interface Settings {
   backupReminderDay: Weekday
   /** Когда последний раз делали экспорт (ISO) */
   lastBackupAt?: string | null
+  /** Цели на день, минут: олимпиады и ЕГЭ */
+  dailyGoals?: { olymp: number; ege: number }
 }
 
 /** Показанное напоминание, чтобы не дублировать */
@@ -168,4 +170,18 @@ export interface EgeGoal {
   id: 'math' | 'inf' | 'rus'
   target: number
   examDate: string | null
+}
+
+export type TimeTrack = 'olymp' | 'ege'
+
+/** Учёт времени занятий. Пока таймер идёт, endedAt = null. */
+export interface TimeEntry {
+  id: string
+  track: TimeTrack
+  date: string
+  startedAt: string
+  endedAt: string | null
+  /** для ручных записей и после остановки таймера */
+  minutes: number
+  label: string
 }

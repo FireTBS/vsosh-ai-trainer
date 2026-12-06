@@ -5,9 +5,11 @@ import Card from './Card'
 import { EGE } from '../data/ege'
 import { egeToday } from '../lib/ege'
 import { todayISO } from '../lib/dates'
+import { openSprint, useSprintAvailable } from '../lib/sprint'
 
 /** «Сегодня»: по одному слабому номеру ЕГЭ на каждый предмет. */
 export default function EgeTodayCard() {
+  const sprint = useSprintAvailable()
   const data = useLiveQuery(async () => ({ mocks: await db.egeMocks.toArray(), practice: await db.egePractice.toArray() }))
   if (!data) return null
   const items = egeToday(data.mocks, data.practice, todayISO())
@@ -26,6 +28,7 @@ export default function EgeTodayCard() {
           </li>
         ))}
       </ul>
+      {sprint && <button type="button" onClick={openSprint} className="mt-3 w-full rounded-xl bg-orange-600 px-4 py-3 font-semibold text-white">⚡ Решать в ЕГЭ Спринте</button>}
     </Card>
   )
 }

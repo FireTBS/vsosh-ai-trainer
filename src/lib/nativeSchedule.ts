@@ -31,8 +31,12 @@ function isStageDay(profile: Profile, date: string): boolean {
   return Object.values(profile.stageDates).some((s) => s.start && date >= s.start && date <= (s.end && s.end >= s.start ? s.end : s.start))
 }
 
-export function nativeSchedule(input: { profile: Profile; settings: Settings; cards: ErrorCard[]; today: string; now: Date }): ScheduledNote[] {
-  const { profile, settings, cards, today, now } = input
+export function nativeSchedule(input: {
+  profile: Profile; settings: Settings; cards: ErrorCard[]; today: string; now: Date
+  /** минуты, уже записанные сегодня (олимпиады, ЕГЭ) */
+  timeToday?: { olymp: number; ege: number }
+}): ScheduledNote[] {
+  const { profile, settings, cards, today, now, timeToday } = input
   if (!settings.notifications) return []
   const rest = new Set(restDaysOf(profile))
   const morning = profile.quietHoursEnd // первое время после тихого режима
@@ -51,6 +55,21 @@ export function nativeSchedule(input: { profile: Profile; settings: Settings; ca
         url: '#/',
       })
       if (due) push({ title: 'Повторения ждут', body: `Если ещё не повторил: ${due} шт., минут ${due * 5}.`, at: at(date, '19:00'), url: '#/errors' })
+    }
+    // контроль режима «3 ч олимпиад + 2 ч ЕГЭ»: днём и вечером спрашиваем, сколько сделано
+    const goals = settings.dailyGoals
+    if (goals && !isStageDay(profile, date)) {
+      const h = (m: number) => `${Math.round((m / 60) * 10) / 10} ч`
+      for (const [time, title] of [['14:00', 'Как продвигается день?'], ['20:00', 'Итоги дня: всё сделал?']] as const) {
+        if (i === 0 && timeToday) {
+          const leftO = Math.max(0, goals.olymp - timeToday.olymp)
+          const leftE = Math.max(0, goals.ege - timeToday.ege)
+          if (leftO + leftE === 0) continue
+          push({ title, body: `Сейчас: олимпиады ${h(timeToday.olymp)} из ${h(goals.olymp)}, ЕГЭ ${h(timeToday.ege)} из ${h(goals.ege)}. Осталось ${h(leftO + leftE)}. Почему не сделал? Включай таймер.`, at: at(date, time), url: '#/' })
+        } else {
+          push({ title, body: `Цель дня: олимпиады ${h(goals.olymp)} и ЕГЭ ${h(goals.ege)}. Отметь время в приложении.`, at: at(date, time), url: '#/' })
+        }
+      }
     }
     for (const [key, s] of Object.entries(profile.stageDates) as [keyof typeof STAGE_NAMES, Profile['stageDates']['regional']][]) {
       if (!s.start) continue
