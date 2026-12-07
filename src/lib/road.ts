@@ -50,6 +50,21 @@ export function currentPhase(p: Profile, today: string): { phase: Phase; daysLef
   return { phase: { id: 'after', title: 'После финала', until: null, goals: { olymp: 120, ege: 120 }, focus: 'Сезон закончен: ЕГЭ и подготовка к следующему году.', topics: [] }, daysLeft: null, index: ph.length }
 }
 
+/**
+ * Сборы Яндекса к региону (страница «Подготовка к ВсОШ по ИИ», сезон 2026/27): базовый поток 19–27.12
+ * (будни онлайн, выходные очно на ФКН ВШЭ), продвинутый 3–15.01 с пробными РЭ, финальный пробный РЭ 11–14.01.
+ * В эти дни занятие сборов и есть главное дело: свои туры и задачи с кодом план не добавляет.
+ */
+export interface CampDay { kind: 'base' | 'advanced' | 'mock'; title: string; sub: string }
+export function campDay(today: string): CampDay | null {
+  const wd = new Date(today + 'T12:00:00').getDay()
+  const weekend = wd === 0 || wd === 6
+  if (today >= '2026-12-19' && today <= '2026-12-27') return { kind: 'base', title: 'Сборы: базовый поток', sub: weekend ? 'сегодня очно на ФКН ВШЭ · основы ML и задачи' : 'сегодня онлайн · основы ML и задачи' }
+  if (today >= '2027-01-11' && today <= '2027-01-14') return { kind: 'mock', title: 'Сборы: финальный пробный РЭ', sub: 'пиши как настоящий этап, потом разбор с авторами' }
+  if (today >= '2027-01-03' && today <= '2027-01-15') return { kind: 'advanced', title: 'Сборы: продвинутый поток', sub: 'пробные РЭ и сложная математика и ML' }
+  return null
+}
+
 export interface RoadItem {
   id: string
   icon: string
@@ -106,7 +121,16 @@ export function roadToday(x: RoadInput): RoadItem[] {
     const next = past.find((t) => !x.codes.some((c) => c.id === t.id && c.solved))
     if (next) items.push({ id: 'past', icon: '🏆', title: next.title, sub: 'задача прошлого тура, сдай на тестах', to: `/academy/code/${next.id}`, done: solvedToday.some((c) => c.id === next.id) })
   }
-  if (phase.id === 'regional' || phase.id === 'final') {
+  const camp = campDay(x.today)
+  if (camp) {
+    items.push({ id: 'camp', icon: '🏕️', title: camp.title, sub: camp.sub + ' · включи таймер олимпиады', to: '/', done: false })
+    if (camp.kind === 'mock') {
+      // в дни пробного РЭ — только он и короткое повторение ошибок
+      if (due > 0) items.push({ id: 'review', icon: '🔁', title: 'Повторить ошибки', sub: `на сегодня ${due}`, to: '/academy/quiz?mode=review', done: false })
+      return items
+    }
+  }
+  if ((phase.id === 'regional' || phase.id === 'final') && !camp) {
     const hard = x.tasks.filter((t) => t.level >= 2 && t.topic !== 'ege-inf')
     const next = hard.find((t) => !x.codes.some((c) => c.id === t.id && c.solved))
     if (next) items.push({ id: 'code', icon: '💻', title: next.title, sub: 'задача с кодом уровня этапа', to: `/academy/code/${next.id}`, done: solvedToday.length > 0 })

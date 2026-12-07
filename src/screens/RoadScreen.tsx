@@ -118,6 +118,18 @@ export default function RoadScreen() {
       </ol>
       <p className="mb-3 px-1 text-sm text-slate-600 dark:text-slate-400">{cur.phase.focus} Цель дня: олимпиада {fmtMin(goals.olymp)}{goals.ege ? `, ЕГЭ ${fmtMin(goals.ege)}` : ''}.</p>
 
+      {(cur.phase.id === 'district' || cur.phase.id === 'regional') && road.today <= '2027-01-15' && (
+        <section className={`${card} mb-3 p-3.5`}>
+          <h2 className="text-[1rem] font-bold">🏕️ Сборы Яндекса к региону</h2>
+          <ul className="mt-1 space-y-0.5 text-sm">
+            <li><b>19–27.12</b> базовый поток: будни онлайн, выходные очно на ФКН ВШЭ</li>
+            <li><b>3–15.01</b> продвинутый: пробные РЭ, сложная математика и ML</li>
+            <li><b>11–14.01</b> финальный пробный РЭ</li>
+          </ul>
+          <p className="mt-1 text-xs text-slate-500">В дни сборов план не добавляет своих туров и задач с кодом, время занятий засчитывай таймером олимпиады.</p>
+        </section>
+      )}
+
       <section className={`${card} mb-3`}>
         <div className="flex items-baseline justify-between px-3.5 pt-3">
           <h2 className="text-[1rem] font-bold">Сегодня</h2>
