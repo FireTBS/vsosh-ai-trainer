@@ -95,7 +95,7 @@ export default function OlympScreen() {
 
       {plan.length > 0 && (
         <section className={`${box} mb-3 p-3.5`}>
-          <h2 className="mb-2 text-[1rem] font-bold">Спринт до этапа</h2>
+          <h2 className="mb-2 text-[1rem] font-bold">Спринт до этапа: {plan.length} {plan.length === 1 ? 'день' : 'дн.'}</h2>
           <ol className="relative ml-1.5 space-y-3 border-l-2 border-slate-200 pl-4 dark:border-slate-800">
             {plan.map((d) => {
               const now = d.date === today
