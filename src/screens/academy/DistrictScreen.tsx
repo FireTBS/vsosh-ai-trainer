@@ -52,7 +52,7 @@ export default function DistrictScreen() {
 }
 
 function Setup({ bank, solved }: { bank: Question[]; solved: Set<string> }) {
-  const [min, setMin] = useState(240)
+  const [min, setMin] = useState(180)
   const hist = districtHistory()
   return (
     <>
@@ -76,7 +76,7 @@ function Setup({ bank, solved }: { bank: Question[]; solved: Set<string> }) {
             <button key={m} type="button" onClick={() => setMin(m)} className={`rounded-xl py-2.5 text-sm font-semibold ring-1 ${min === m ? 'bg-blue-700 text-white ring-blue-700' : 'ring-slate-300 dark:ring-slate-700'}`}>{m % 60 ? `${(m / 60).toFixed(1).replace('.', ',')} ч` : `${m / 60} ч`}</button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-slate-500">Точная длительность района-2026 не объявлена; на туре 2025 было несколько часов. Разборы откроются только после сдачи.</p>
+        <p className="mt-2 text-xs text-slate-500">Район СПб 9.12.2026 идёт 180 минут, это и стоит по умолчанию. Разборы откроются только после сдачи.</p>
         <button type="button" onClick={() => { setDistrict(buildDistrict(bank, CODE_TASKS, solved, min)); void startTimer('olymp') }}
           className="mt-3 w-full rounded-2xl bg-blue-700 py-3 font-bold text-white">▶ Начать тур</button>
       </section>
