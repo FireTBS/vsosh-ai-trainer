@@ -27,6 +27,14 @@ describe('дорога к БВИ', () => {
     expect(roadToday(input('2026-12-09')).map((i) => i.id)).toEqual(['stage'])
     expect(roadToday(input('2026-12-15')).map((i) => i.id)).toContain('data')
   })
+  it('сборы Яндекса: занятие вместо своих задач, в пробный РЭ ничего лишнего', () => {
+    const base = roadToday(input('2026-12-20')).map((i) => i.id)
+    expect(base).toContain('camp')
+    expect(base).not.toContain('code')
+    expect(roadToday(input('2026-12-20'))[1].sub).toMatch(/очно/)
+    expect(roadToday(input('2027-01-12')).map((i) => i.id)).toEqual(['warmup', 'camp'])
+    expect(roadToday(input('2027-01-17')).map((i) => i.id)).toContain('code')
+  })
   it('слабая тема: сначала нетронутая или с низким рейтингом', () => {
     const a = (topic: string, correct: boolean, i: number): QuizAnswer => ({ id: i, qid: `q${i}`, topic, date: '2026-12-07', at: `2026-12-07T10:${String(i % 60).padStart(2, '0')}`, ok: correct, level: 1, mode: 'quiz' } as unknown as QuizAnswer)
     const ans = [...Array.from({ length: 8 }, (_, i) => a('algo', true, i)), ...Array.from({ length: 8 }, (_, i) => a('py', false, 100 + i))]
