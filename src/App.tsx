@@ -30,6 +30,8 @@ const LogicScreen = lazy(() => import('./screens/academy/LogicScreen'))
 const CodeListScreen = lazy(() => import('./screens/academy/CodeScreen'))
 const CodeTaskRoute = lazy(() => import('./screens/academy/CodeScreen').then((m) => ({ default: m.CodeTaskRoute })))
 const TourScreen = lazy(() => import('./screens/academy/TourScreen'))
+import RoadScreen from './screens/RoadScreen'
+const DistrictScreen = lazy(() => import('./screens/academy/DistrictScreen'))
 const EssayScreen = lazy(() => import('./screens/academy/EssayScreen'))
 const CardsScreen = lazy(() => import('./screens/academy/CardsScreen'))
 const ArenaScreen = lazy(() => import('./screens/academy/ArenaScreen'))
@@ -68,6 +70,7 @@ export default function App() {
             <Route path="/stats" element={<Suspense fallback={<p>Загрузка…</p>}><StatsScreen /></Suspense>} />
             <Route path="/python" element={<Suspense fallback={<p>Загрузка…</p>}><SandboxScreen /></Suspense>} />
             <Route path="/vsosh" element={<OlympScreen />} />
+            <Route path="/road" element={<RoadScreen />} />
             <Route path="/ege" element={<EgeScreen />} />
             <Route path="/ege/:id" element={<EgeSubjectScreen />} />
             <Route path="/ege/:id/drill" element={<Suspense fallback={<p>Загрузка…</p>}><EgeDrillScreen /></Suspense>} />
@@ -83,6 +86,7 @@ export default function App() {
             <Route path="/academy/code" element={lazyEl(<CodeListScreen />)} />
             <Route path="/academy/code/:id" element={lazyEl(<CodeTaskRoute />)} />
             <Route path="/academy/tour" element={lazyEl(<TourScreen />)} />
+            <Route path="/academy/district" element={lazyEl(<DistrictScreen />)} />
             <Route path="/academy/essay" element={lazyEl(<EssayScreen />)} />
             <Route path="/academy/cards" element={lazyEl(<CardsScreen />)} />
             <Route path="/academy/cards/:deck" element={lazyEl(<CardsScreen />)} />
