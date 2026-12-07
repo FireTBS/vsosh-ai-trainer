@@ -56,3 +56,21 @@ function shift(date: string, days: number): string {
   d.setUTCDate(d.getUTCDate() + days)
   return d.toISOString().slice(0, 10)
 }
+
+/**
+ * План списания минут: снимаем с завершённых записей дня, начиная с последней, пока не наберём `minutes`.
+ * Возвращает новые значения минут по id (0 — запись удалить). Больше, чем есть, не списывается.
+ */
+export function subtractPlan(entries: TimeEntry[], date: string, track: TimeTrack, minutes: number): { id: string; minutes: number }[] {
+  const done = entries.filter((e) => e.date === date && e.track === track && e.endedAt !== null && e.minutes > 0)
+    .sort((a, b) => (b.endedAt ?? '').localeCompare(a.endedAt ?? ''))
+  const plan: { id: string; minutes: number }[] = []
+  let left = minutes
+  for (const e of done) {
+    if (left <= 0) break
+    const take = Math.min(left, e.minutes)
+    plan.push({ id: e.id, minutes: e.minutes - take })
+    left -= take
+  }
+  return plan
+}
