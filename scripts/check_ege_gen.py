@@ -109,6 +109,31 @@ def check(q):
             ms = [x + add, x * mul]
             return not win(x, 1) and all(y < S and win(y, 1) for y in ms)
         return min(x for x in range(1, S) if L1(x)) == int(a[0])
+    if k == 'ei-editor':
+        A, B = re.search(r'нашлось\((1+)\) ИЛИ нашлось\((2+)\)', t).groups(); n = int(re.search(r'из (\d+) единиц', t).group(1))
+        cur = [1] * n  # моделируем списком, а не строковыми replace
+        def find(seq, d, L):
+            for i in range(len(seq) - L + 1):
+                if all(v == d for v in seq[i:i + L]): return i
+            return -1
+        while True:
+            i = find(cur, 1, len(A))
+            if i >= 0: cur[i:i + len(A)] = [2]; continue
+            j = find(cur, 2, len(B))
+            if j >= 0: cur[j:j + len(B)] = [1]; continue
+            break
+        return ''.join(map(str, cur)) == a[0]
+    if k == 'ei-segments':
+        p1, p2, q1, q2 = [int(x) for x in re.findall(r'\[(\d+); (\d+)\]', t)[0] + re.findall(r'\[(\d+); (\d+)\]', t)[1]]
+        bad = [x / 2 for x in range(0, 400) if p1 <= x / 2 <= p2 and not (q1 <= x / 2 <= q2)]
+        return abs((max(bad) - min(bad)) - int(a[0])) <= 1
+    if k == 'ei-turtle':
+        a_, b_ = int(re.search(r'Вперёд (\d+) Направо 90 Вперёд', t).group(1)), int(re.search(r'Направо 90 Вперёд (\d+) Направо 90\]', t).group(1))
+        # фигура: x от 0 до b_, y от 0 до a_ (черепаха идёт вверх, потом направо)
+        pts = [(x, y) for x in range(-1, b_ + 2) for y in range(-1, a_ + 2)]
+        if 'строго внутри' in t: c_ = sum(1 for x, y in pts if 0 < x < b_ and 0 < y < a_)
+        else: c_ = sum(1 for x, y in pts if 0 <= x <= b_ and 0 <= y <= a_)
+        return c_ == int(a[0])
     if k == 'em-pyth':
         bc, ac = nums(t)[:2]; ab = math.hypot(bc, ac)
         f = {'cos': ac / ab, 'sin': bc / ab, 'tg': bc / ac}[re.search(r'(cos|sin|tg)\}? A', t).group(1)]

@@ -186,7 +186,7 @@ test('Экспресс-пробник ЕГЭ и интеграции', async ({ 
   await page.getByLabel('Ответ на задание 13').fill('62')
   await page.getByRole('button', { name: 'Сдать работу' }).click()
   await page.getByRole('button', { name: 'Да, сдать' }).click()
-  await expect(page.getByRole('heading', { name: / \/ 11$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: / \/ 14$/ })).toBeVisible()
   await page.getByRole('link', { name: 'Статистика по номерам' }).click()
   await expect(page.getByRole('heading', { name: 'Информатика' })).toBeVisible()
 

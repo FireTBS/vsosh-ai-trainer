@@ -13,6 +13,7 @@ import Md, { Code } from '../../components/Md'
 import { markActivity } from '../../db/actions'
 import { startTimer } from '../../components/TimeCard'
 import AiHelp from '../../components/AiHelp'
+import MistakeBox from '../../components/MistakeBox'
 
 type Mode = 'warmup' | 'topic' | 'exam' | 'review'
 
@@ -32,11 +33,14 @@ export default function QuizScreen() {
   const [i, setI] = useState(0)
   const [results, setResults] = useState<boolean[]>([])
   const [round, setRound] = useState(0)
+  const bankRef = useRef<Question[]>([])
+  const [similar, setSimilar] = useState<Set<string>>(new Set())
 
   useEffect(() => {
     let live = true
     ;(async () => {
       const bank = await loadBank()
+      bankRef.current = bank
       const today = todayISO()
       let list: Question[]
       if (mode === 'exam' && topic) list = examQuestions(bank, topic, level)
@@ -77,7 +81,21 @@ export default function QuizScreen() {
         <span className="text-sm tabular-nums text-slate-500">{i + 1}/{qs.length}</span>
       </div>
       <p className="mb-2 text-sm font-semibold text-slate-500">{title}</p>
-      <QuestionCard key={qs[i].id + i} q={qs[i]} mode={mode} onDone={(ok) => { setResults((r) => [...r, ok]); setI((x) => x + 1); window.scrollTo({ top: 0 }) }} />
+      {similar.has(qs[i].id) && <p className="mb-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">🔁 Похожая задача на ту, где была ошибка: закрепим</p>}
+      <QuestionCard key={qs[i].id + i} q={qs[i]} mode={mode} onDone={(ok) => {
+        // после ошибки в тренажёре сразу даём такую же задачу с другими числами
+        if (!ok && mode !== 'exam' && qs[i].id.startsWith('gen-')) {
+          const kind = qs[i].id.replace(/-\d+$/, '-')
+          const used = new Set(qs.map((x) => x.id))
+          const pool = bankRef.current.filter((x) => x.id.startsWith(kind) && /^\d+$/.test(x.id.slice(kind.length)) && !used.has(x.id))
+          if (pool.length) {
+            const nq = pool[Math.floor(Math.random() * pool.length)]
+            setQs([...qs.slice(0, i + 1), nq, ...qs.slice(i + 1)])
+            setSimilar((s) => new Set(s).add(nq.id))
+          }
+        }
+        setResults((r) => [...r, ok]); setI((x) => x + 1); window.scrollTo({ top: 0 })
+      }} />
     </>
   )
 }
@@ -140,10 +158,9 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
           <div className={`mb-3 rounded-xl p-3 font-semibold ${ok ? 'bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300' : 'bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300'}`}>
             {ok ? `✓ Верно! +${XP.answer(q.level)} опыта` : <>✗ Неверно. Правильно: <span className="font-bold"><Md text={correctText} className="inline [&>p]:inline" /></span></>}
           </div>
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-            <p className="mb-1 text-sm font-bold text-slate-500">Разбор</p>
-            <Md text={q.why} />
-          </div>
+          {ok
+            ? <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60"><p className="mb-1 text-sm font-bold text-slate-500">Разбор</p><Md text={q.why} /></div>
+            : <MistakeBox q={q} given={typeof picked === 'number' ? picked : text} />}
           <AiHelp mode="explain" build={() => `Вопрос: ${q.q}${q.code ? `\n\`\`\`python\n${q.code}\n\`\`\`` : ''}${q.opts ? `\nВарианты:\n${q.opts.map((o, k) => `${k + 1}) ${o}`).join('\n')}` : ''}\nВерный ответ: ${correctText}\nОтвет ученика: ${typeof picked === 'number' && q.opts ? q.opts[picked] : text} (${ok ? 'верно' : 'неверно'})\nКороткий разбор: ${q.why}`} />
           <div className="sticky bottom-20 mt-4">
             <button type="button" onClick={() => onDone(ok)} className="w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow-lg">Дальше →</button>

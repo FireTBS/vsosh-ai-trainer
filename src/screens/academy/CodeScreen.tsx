@@ -17,6 +17,7 @@ import Md, { Code } from '../../components/Md'
 import { markActivity } from '../../db/actions'
 import { TourBanner } from './TourScreen'
 import AiHelp from '../../components/AiHelp'
+import { codeHints } from '../../lib/mistake'
 import { recordTourCode, tourHas } from '../../lib/tour'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
@@ -153,6 +154,10 @@ function CodeTaskScreen({ id }: { id: string }) {
               {t.tests[firstFail.i].in.length < 400 && <><p className="font-semibold">Ввод:</p><pre className="mb-1 whitespace-pre-wrap font-mono text-xs">{t.tests[firstFail.i].in}</pre></>}
               {t.tests[firstFail.i].out.length < 400 && <><p className="font-semibold">Ожидалось:</p><pre className="mb-1 whitespace-pre-wrap font-mono text-xs">{t.tests[firstFail.i].out}</pre></>}
               <p className="font-semibold">Твой вывод:</p><pre className="whitespace-pre-wrap font-mono text-xs">{firstFail.out.slice(0, 400) || '(пусто)'}</pre>
+              <div className="mt-2 rounded-lg bg-white/70 p-2 dark:bg-slate-900/60">
+                <p className="font-bold">🔎 Что, скорее всего, не так</p>
+                {codeHints(t.tests[firstFail.i].out, firstFail.out, firstFail.err).map((h, k) => <Md key={k} text={h} className="mt-1" />)}
+              </div>
             </div>
           )}
         </section>
