@@ -18,6 +18,7 @@ import { markActivity } from '../../db/actions'
 import { TourBanner } from './TourScreen'
 import AiHelp from '../../components/AiHelp'
 import { codeHints } from '../../lib/mistake'
+import Terms from '../../components/Terms'
 import { recordTourCode, tourHas } from '../../lib/tour'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
@@ -129,6 +130,7 @@ function CodeTaskScreen({ id }: { id: string }) {
       <h1 className="mt-1 text-xl font-bold">{t.title} {solved && '✅'}</h1>
       <p className="mb-3 text-xs text-slate-500">{LEVEL_ICON[t.level]} {LEVEL_NAME[t.level]} · {topic?.icon} {topic?.title} · тестов: {t.tests.length}</p>
       <Md text={t.statement} className="md text-[15px]" />
+      {!inTour && <Terms text={t.statement} className="mt-2" />}
       <p className="mb-1 mt-3 text-sm font-bold text-slate-500">Пример ввода</p>
       <Code code={t.tests[0].in.trimEnd()} />
       <p className="mb-1 mt-2 text-sm font-bold text-slate-500">Пример вывода</p>
