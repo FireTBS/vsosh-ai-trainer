@@ -178,3 +178,20 @@ test('Академия: пробный тур, карточки, тренажё�
   await page.goto('/#/academy/arena')
   await expect(page.getByText('Отток абонентов')).toBeVisible()
 })
+
+test('Экспресс-пробник ЕГЭ и интеграции', async ({ page }) => {
+  await page.goto('/#/academy/ege-mock?s=inf')
+  await page.getByRole('button', { name: /Начать/ }).click()
+  await expect(page.getByText('Задание 2 ·')).toBeVisible()
+  await page.getByLabel('Ответ на задание 13').fill('62')
+  await page.getByRole('button', { name: 'Сдать работу' }).click()
+  await page.getByRole('button', { name: 'Да, сдать' }).click()
+  await expect(page.getByRole('heading', { name: / \/ 11$/ })).toBeVisible()
+  await page.getByRole('link', { name: 'Статистика по номерам' }).click()
+  await expect(page.getByRole('heading', { name: 'Информатика' })).toBeVisible()
+
+  await page.goto('/#/integrations')
+  await expect(page.getByText('🏆 Codeforces')).toBeVisible()
+  await page.getByRole('button', { name: 'Собрать README.md' }).click()
+  await expect(page.locator('main pre').filter({ hasText: 'подготовка к ВсОШ' })).toBeVisible()
+})
