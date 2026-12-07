@@ -4,7 +4,7 @@ export type RunnerState = 'loading' | 'ready' | 'running' | 'error'
 
 export interface RunnerEvents {
   onState: (s: RunnerState, info?: string) => void
-  onOutput: (text: string, kind: 'out' | 'err' | 'info') => void
+  onOutput: (text: string, kind: 'out' | 'err' | 'info' | 'result') => void
 }
 
 /** Управляет воркером с Pyodide. stop() завершает воркер и поднимает новый. */
@@ -41,17 +41,19 @@ export class PythonRunner {
       case 'fatal': return this.ev.onState('error', m.error)
       case 'done':
         if (!m.ok && m.error) this.ev.onOutput(m.error + '\n', 'err')
+        if (m.ok && m.result !== undefined) this.ev.onOutput(m.result + '\n', 'result')
         this.ev.onState('ready')
         this.pending?.(m.ok)
         this.pending = null
     }
   }
 
-  run(code: string): Promise<boolean> {
+  /** ns — имя пространства имён: с ним переменные сохраняются между запусками */
+  run(code: string, ns?: string): Promise<boolean> {
     this.ev.onState('running')
     return new Promise((resolve) => {
       this.pending = resolve
-      this.worker?.postMessage({ type: 'run', id: this.nextId++, code } satisfies ToWorker)
+      this.worker?.postMessage({ type: 'run', id: this.nextId++, code, ns } satisfies ToWorker)
     })
   }
 

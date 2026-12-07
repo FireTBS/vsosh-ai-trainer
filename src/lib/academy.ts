@@ -31,7 +31,7 @@ export interface QuizTopic {
   id: string
   title: string
   icon: string
-  group: 'ml' | 'py' | 'math' | 'algo'
+  group: 'ml' | 'py' | 'math' | 'algo' | 'ege'
   /** коротко, что внутри */
   about: string
 }

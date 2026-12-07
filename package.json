@@ -13,9 +13,10 @@
     "prebuild": "node scripts/copy-pyodide.mjs",
     "pretest": "node scripts/copy-pyodide.mjs",
     "e2e": "playwright test --trace off",
-    "check:content": "node scripts/dump-quiz.mjs | python3 scripts/check_quiz.py && node scripts/dump-gen.mjs 120 | python3 scripts/check_quiz.py && node scripts/check-code-tasks.mjs"
+    "check:content": "node scripts/dump-quiz.mjs | python3 scripts/check_quiz.py && node scripts/dump-gen.mjs 120 | python3 scripts/check_quiz.py && node scripts/dump-gen.mjs 120 | python3 scripts/check_ege_gen.py && node scripts/check-code-tasks.mjs && node scripts/check-arena.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",

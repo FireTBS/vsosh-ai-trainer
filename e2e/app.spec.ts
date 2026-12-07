@@ -140,3 +140,41 @@ test('Академия: разминка с разбором, учебник, л
   await page.getByRole('button', { name: '👁 Ответ' }).click()
   await expect(page.getByText('Разбор')).toBeVisible()
 })
+
+test('Академия: ноутбук делит переменные между ячейками', async ({ page }) => {
+  await page.goto('/#/academy/notebook')
+  await page.getByRole('button', { name: /Сбросить ноутбук/ }).click()
+  const areas = page.locator('main textarea')
+  await areas.nth(0).fill('x = 21')
+  await areas.nth(1).fill('x * 2')
+  await expect(page.getByText('● ядро готово')).toBeVisible({ timeout: 60_000 })
+  await page.locator('main button', { hasText: '▶' }).nth(0).click()
+  await expect(page.getByText('[1]')).toBeVisible({ timeout: 30_000 })
+  await page.locator('main button', { hasText: '▶' }).nth(1).click()
+  await expect(page.locator('main pre').filter({ hasText: '42' })).toBeVisible({ timeout: 30_000 })
+})
+
+test('Академия: пробный тур, карточки, тренажёры ЕГЭ', async ({ page }) => {
+  await page.goto('/#/academy/tour')
+  await page.getByRole('button', { name: '45 мин' }).click()
+  await page.getByRole('button', { name: /Начать тур/ }).click()
+  await expect(page.getByText('Часть 1 · вопросы (0/12)')).toBeVisible()
+  await page.locator('main button', { hasText: /^1$/ }).first().click()
+  const opt = page.locator('main .grid.gap-2 button').first()
+  if (await opt.count()) await opt.click()
+  else { await page.getByLabel('Ответ').fill('1'); await page.getByRole('button', { name: 'OK' }).click() }
+  await expect(page.getByText('Часть 1 · вопросы (1/12)')).toBeVisible()
+  await page.getByRole('button', { name: /Завершить тур досрочно/ }).click()
+  await page.getByRole('button', { name: 'Да, сдать' }).click()
+  await expect(page.getByText('Разбор вопросов')).toBeVisible()
+
+  await page.goto('/#/academy/cards/em')
+  await page.locator('main button.min-h-64').click()
+  await page.getByRole('button', { name: '✓ Знал' }).click()
+  await expect(page.getByText('2 из')).toBeVisible()
+
+  await page.goto('/#/academy/topic/ege-math')
+  await expect(page.getByRole('heading', { name: /ЕГЭ: профильная математика/ })).toBeVisible()
+  await page.goto('/#/academy/arena')
+  await expect(page.getByText('Отток абонентов')).toBeVisible()
+})

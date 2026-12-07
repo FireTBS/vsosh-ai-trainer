@@ -28,6 +28,7 @@ export const BOOKS: Book[] = [
       { id: '04-regional', title: 'Региональный этап', min: 7, topic: 'val' },
       { id: '05-final', title: 'Заключительный этап и БВИ', min: 6, topic: 'math' },
       { id: '06-past-solutions', title: 'Разборы прошлых туров: задача за задачей', min: 15, topic: 'algo' },
+      { id: '07-cheatsheet', title: 'Шпаргалка на этап и план последнего дня', min: 8, topic: 'algo' },
     ],
   },
   {
@@ -50,6 +51,7 @@ export const BOOKS: Book[] = [
       { id: '14-algorithms', title: 'Алгоритмы для задач с кодом', min: 8, topic: 'algo' },
       { id: '15-output-only', title: 'Задачи «только ответ»', min: 6, topic: 'algo' },
       { id: '16-ml-tour', title: 'ML-тур: шаблон решения за 15 минут', min: 10, topic: 'prep' },
+      { id: '17-proofs', title: 'Математика финала: как доказывать', min: 14, topic: 'math' },
     ],
   },
   {
@@ -61,6 +63,9 @@ export const BOOKS: Book[] = [
       { id: '03-algebra', title: 'Задания 6–7, 13: уравнения', min: 7 },
       { id: '04-calculus', title: 'Задания 8, 11, 12: производная', min: 6 },
       { id: '05-second-part', title: 'Задания 15–16: неравенство и экономика', min: 7 },
+      { id: '06-trig', title: 'Задание 13: уравнения с отбором корней', min: 8 },
+      { id: '07-parameter', title: 'Задание 18: параметр', min: 9 },
+      { id: '08-numbers', title: 'Задание 19: числа и «оценка + пример»', min: 7 },
     ],
   },
   {
@@ -73,6 +78,7 @@ export const BOOKS: Book[] = [
       { id: '04-brute', title: 'Задания 8, 12, 16, 23: перебор', min: 7 },
       { id: '05-games', title: 'Задания 19–21: теория игр', min: 7 },
       { id: '06-files', title: 'Задания 9, 17, 24–27: файлы', min: 8 },
+      { id: '07-hard', title: 'Задания 22–27: трудная часть', min: 10 },
     ],
   },
   {
@@ -108,5 +114,5 @@ export function findChapter(book: string, ch: string) {
 
 /** тема квизов → глава учебника ML (первая подходящая) */
 export const TOPIC_CHAPTER: Record<string, string> = Object.fromEntries(
-  [...BOOKS.find((b) => b.id === 'ml')!.chapters.filter((c) => c.topic).reverse().map((c) => [c.topic!, `ml/${c.id}`]), ['bugs', 'ml/16-ml-tour']],
+  [...BOOKS.find((b) => b.id === 'ml')!.chapters.filter((c) => c.topic).reverse().map((c) => [c.topic!, `ml/${c.id}`]), ['bugs', 'ml/16-ml-tour'], ['ege-math', 'math/01-strategy'], ['ege-inf', 'inf/01-strategy'], ['ege-rus', 'rus/02-norms']],
 )

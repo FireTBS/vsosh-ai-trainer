@@ -12,6 +12,7 @@ import { QUIZ_TOPICS } from '../../data/academy/topics'
 import Md, { Code } from '../../components/Md'
 import { markActivity } from '../../db/actions'
 import { startTimer } from '../../components/TimeCard'
+import AiHelp from '../../components/AiHelp'
 
 type Mode = 'warmup' | 'topic' | 'exam' | 'review'
 
@@ -143,6 +144,7 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
             <p className="mb-1 text-sm font-bold text-slate-500">Разбор</p>
             <Md text={q.why} />
           </div>
+          <AiHelp mode="explain" build={() => `Вопрос: ${q.q}${q.code ? `\n\`\`\`python\n${q.code}\n\`\`\`` : ''}${q.opts ? `\nВарианты:\n${q.opts.map((o, k) => `${k + 1}) ${o}`).join('\n')}` : ''}\nВерный ответ: ${correctText}\nОтвет ученика: ${typeof picked === 'number' && q.opts ? q.opts[picked] : text} (${ok ? 'верно' : 'неверно'})\nКороткий разбор: ${q.why}`} />
           <div className="sticky bottom-20 mt-4">
             <button type="button" onClick={() => onDone(ok)} className="w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow-lg">Дальше →</button>
           </div>
