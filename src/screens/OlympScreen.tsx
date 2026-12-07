@@ -15,11 +15,11 @@ import { QUIZ_TOPICS } from '../data/academy/topics'
 
 const PREP = [
   { to: '/academy/tour', icon: '🏁', label: 'Пробный тур' },
-  { to: '/academy/code', icon: '💻', label: 'Задачи с кодом' },
+  { to: '/academy/code?f=past', icon: '💻', label: 'Задачи прошлых туров' },
   { to: '/academy/quiz?mode=review', icon: '🔁', label: 'Мои ошибки' },
   { to: '/academy/books/vsosh/07-cheatsheet', icon: '📌', label: 'Шпаргалка' },
-  { to: '/academy/books/vsosh/06-past-solutions', icon: '🧾', label: 'Разборы прошлых лет' },
-  { to: '/academy/glossary', icon: '📖', label: 'Словарь' },
+  { to: '/academy/books/vsosh/06-past-solutions', icon: '🧾', label: 'Разбор района СПб 2025' },
+  { to: '/academy/books/vsosh/06b-past-msk', icon: '🧾', label: 'Разбор Москвы 2025/26' },
 ]
 const box = 'rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 

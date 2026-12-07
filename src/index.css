@@ -98,8 +98,8 @@ html.dark { color-scheme: dark; }
 .dark .md a { color: #a99dff; }
 .md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.08em 0.3em; border-radius: 4px; }
 .dark .md code { background: #1e293b; }
-.md pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.5em 0 0.8em; font-size: 13px; line-height: 1.45; }
-.md pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.md pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.5em 0 0.8em; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.md pre code, .dark .md pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .md table { border-collapse: collapse; margin: 0.5em 0 0.8em; font-size: 14px; display: block; overflow-x: auto; max-width: 100%; }
 .md th, .md td { border: 1px solid #cbd5e1; padding: 4px 8px; text-align: left; }
 .dark .md th, .dark .md td { border-color: #334155; }

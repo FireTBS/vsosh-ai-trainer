@@ -634,6 +634,7 @@ print(best)
 
 exec(open(pathlib.Path(__file__).resolve().parent / 'code_tasks_more.py', encoding='utf-8').read())
 exec(open(pathlib.Path(__file__).resolve().parent / 'code_tasks_ml3.py', encoding='utf-8').read())
+exec(open(pathlib.Path(__file__).resolve().parent / 'code_tasks_past.py', encoding='utf-8').read())
 
 out = pathlib.Path(__file__).resolve().parent.parent / 'src/data/academy/codeTasks.ts'
 out.write_text('// Сгенерировано scripts/code_tasks.py — не править руками.\n'

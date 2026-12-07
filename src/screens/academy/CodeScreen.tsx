@@ -1,6 +1,6 @@
 // Задачи с кодом: список и решение с проверкой на тестах прямо в телефоне (Pyodide).
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { EditorView, basicSetup } from 'codemirror'
 import { EditorState } from '@codemirror/state'
 import { python } from '@codemirror/lang-python'
@@ -23,10 +23,21 @@ import { recordTourCode, tourHas } from '../../lib/tour'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
 
+const FILTERS = {
+  all: { label: 'Все', test: () => true },
+  past: { label: '🏆 Прошлые туры', test: (id: string) => /^(spb25|msk25)-/.test(id) },
+  ml: { label: '🤖 ML и данные', test: (_id: string, topic: string) => ['ml', 'val', 'prep', 'lin', 'trees', 'unsup', 'dl', 'nlp', 'pd', 'np'].includes(topic) },
+  algo: { label: '⚙️ Алгоритмы', test: (id: string, topic: string) => ['algo', 'math', 'py'].includes(topic) && !/^(spb25|msk25)-/.test(id) },
+  kege: { label: '💾 КЕГЭ', test: (_id: string, topic: string) => topic === 'ege-inf' },
+}
+
 export default function CodeListScreen() {
   const data = useAcademyData()
   const sol = new Map(data?.codes.map((c) => [c.id, c]) ?? [])
   const solved = CODE_TASKS.filter((t) => sol.get(t.id)?.solved).length
+  const [params] = useSearchParams()
+  const init = params.get('f')
+  const [f, setF] = useState<keyof typeof FILTERS>(init && init in FILTERS ? (init as keyof typeof FILTERS) : 'all')
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
@@ -36,8 +47,15 @@ export default function CodeListScreen() {
         <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span className="block h-full rounded-full bg-blue-600" style={{ width: `${(solved / CODE_TASKS.length) * 100}%` }} /></span>
         <span className="font-semibold">{solved}/{CODE_TASKS.length}</span>
       </div>
+      <div className="mb-2 flex gap-1.5 overflow-x-auto">
+        {(Object.keys(FILTERS) as (keyof typeof FILTERS)[]).map((k) => (
+          <button key={k} type="button" onClick={() => setF(k)}
+            className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${f === k ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{FILTERS[k].label}</button>
+        ))}
+      </div>
       <ul className="divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-200 dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800">
         {CODE_TASKS.map((t, i) => {
+          if (!FILTERS[f].test(t.id, t.topic)) return null
           const s = sol.get(t.id)
           const topic = QUIZ_TOPICS.find((x) => x.id === t.topic)
           return (
