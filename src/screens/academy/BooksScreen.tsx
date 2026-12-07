@@ -15,12 +15,12 @@ const back = 'text-sm text-blue-700 underline dark:text-blue-400'
 function BookCard({ b, read }: { b: Book; read: Set<string> }) {
   const done = b.chapters.filter((c) => read.has(chapterKey(b.id, c.id))).length
   return (
-    <Link to={`/academy/books/${b.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-      <span className="text-3xl">{b.icon}</span>
+    <Link to={`/academy/books/${b.id}`} className="flex items-center gap-3 p-3.5">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-2xl dark:bg-slate-800">{b.icon}</span>
       <span className="min-w-0 flex-1">
-        <b className="block">{b.title}</b>
-        <span className="block text-sm text-slate-600 dark:text-slate-400">{b.about}</span>
-        <span className="mt-1 block text-xs text-slate-500">{done}/{b.chapters.length} глав прочитано</span>
+        <span className="flex items-baseline justify-between gap-2"><b className="truncate">{b.title}</b><span className="shrink-0 text-xs text-slate-500">{done}/{b.chapters.length}</span></span>
+        <span className="block truncate text-xs text-slate-500">{b.about}</span>
+        <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><span className="block h-full rounded-full bg-blue-600" style={{ width: `${(done / b.chapters.length) * 100}%` }} /></span>
       </span>
     </Link>
   )
@@ -33,8 +33,8 @@ export default function BooksScreen() {
     <>
       <Link to="/academy" className={back}>← Академия</Link>
       <h1 className="mb-1 mt-1 text-[1.45rem]">Учебники</h1>
-      <p className="mb-4 text-slate-600 dark:text-slate-400">Короткие главы на 5–10 минут: читай на перемене, после главы — квиз по теме. Каждая глава даёт +{XP.chapter} опыта.</p>
-      <div className="space-y-2">
+      <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Главы на 5–10 минут, после главы — квиз. +{XP.chapter} опыта за главу. Непонятное слово — в <Link to="/academy/glossary" className="font-semibold text-blue-700 dark:text-blue-400">словаре</Link>.</p>
+      <div className="divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-200 dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800">
         {BOOKS.map((b) => <BookCard key={b.id} b={b} read={read} />)}
       </div>
     </>
@@ -52,19 +52,19 @@ export function BookScreen({ id }: { id?: string }) {
     <>
       <Link to={id ? '/academy' : '/academy/books'} className={back}>← {id ? 'Академия' : 'Учебники'}</Link>
       <h1 className="mt-1 text-[1.45rem]">{b.icon} {b.title}</h1>
-      <p className="mb-4 text-slate-600 dark:text-slate-400">{b.about}</p>
+      <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">{b.about}</p>
       {firstUnread && (
-        <Link to={`/academy/books/${b.id}/${firstUnread.id}`} className="mb-4 block rounded-2xl bg-blue-700 py-3 text-center font-bold text-white">
+        <Link to={`/academy/books/${b.id}/${firstUnread.id}`} className="mb-3 block truncate rounded-2xl bg-blue-700 px-3 py-3 text-center font-bold text-white">
           ▶ {read.size && firstUnread !== b.chapters[0] ? 'Продолжить' : 'Начать'}: {firstUnread.title}
         </Link>
       )}
-      <ol className="space-y-2">
+      <ol className="divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-200 dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800">
         {b.chapters.map((c, i) => {
           const done = read.has(chapterKey(b.id, c.id))
           return (
             <li key={c.id}>
-              <Link to={`/academy/books/${b.id}/${c.id}`} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${done ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{done ? '✓' : i + 1}</span>
+              <Link to={`/academy/books/${b.id}/${c.id}`} className="flex items-center gap-3 px-3.5 py-2.5">
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold ${done ? 'bg-green-600 text-white' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{done ? '✓' : i + 1}</span>
                 <span className="min-w-0 flex-1 font-medium">{c.title}</span>
                 <span className="shrink-0 text-xs text-slate-500">{c.min} мин</span>
               </Link>
@@ -105,7 +105,7 @@ export function ChapterScreen() {
       {text !== null && (
         <div className="mt-6 space-y-2">
           <button type="button" onClick={markRead} disabled={done}
-            className={`w-full rounded-2xl py-3 font-bold ${done ? 'bg-green-50 text-green-800 ring-1 ring-green-300 dark:bg-green-950 dark:text-green-300 dark:ring-green-800' : 'bg-blue-700 text-white shadow'}`}>
+            className={`w-full rounded-2xl py-3 font-bold ${done ? 'bg-green-50 text-green-800 ring-1 ring-green-300 dark:bg-green-950 dark:text-green-300 dark:ring-green-800' : 'bg-blue-700 text-white'}`}>
             {done ? '✓ Прочитано' : `✓ Прочитал · +${XP.chapter} опыта`}
           </button>
           {topic && <Link to={`/academy/quiz?mode=topic&topic=${topic.id}`} className="block rounded-2xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">🧠 Проверь себя: квиз «{topic.title}»</Link>}

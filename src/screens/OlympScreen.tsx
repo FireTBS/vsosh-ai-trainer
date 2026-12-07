@@ -9,6 +9,9 @@ import { STAGE_NAMES, formatStageDate, nextStage, pluralDays, todayISO } from '.
 import { PRESETS, STAGE_FORMAT, sprintPlan, stageWeakTopics, type Preset, type SprintDay } from '../lib/olymp'
 import { isRunning } from '../lib/session'
 import type { StageKey } from '../db/types'
+import Neiry from '../components/Neiry'
+
+const box = 'rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 
 const KIND_ICON: Record<SprintDay['kind'], string> = { stage: '🏁', light: '🌙', review: '🔍', tour: '⏱️', topic: '📘' }
 const WEEKDAY = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
@@ -68,49 +71,52 @@ export default function OlympScreen() {
 
   return (
     <>
-      <h1 className="mb-3 text-[1.45rem]">ВсОШ по ИИ</h1>
+      <h1 className="mb-2 text-[1.45rem]">ВсОШ по ИИ</h1>
 
-      <div role="tablist" className="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-slate-200 p-1 dark:bg-slate-800">
+      <div role="tablist" className="mb-3 grid grid-cols-3 gap-1 rounded-xl bg-slate-200 p-1 dark:bg-slate-800">
         {(['municipal', 'regional', 'final'] as StageKey[]).map((k) => (
           <button key={k} role="tab" aria-selected={stage === k} type="button" onClick={() => setStageChoice(k)}
-            className={`rounded-lg py-2 text-sm font-semibold ${stage === k ? 'bg-white shadow dark:bg-slate-950' : 'text-slate-600 dark:text-slate-400'}`}>
+            className={`rounded-lg py-2 text-sm font-semibold ${stage === k ? 'bg-white dark:bg-slate-950' : 'text-slate-600 dark:text-slate-400'}`}>
             {k === 'municipal' ? 'Район' : k === 'regional' ? 'Регион' : 'Финал'}
           </button>
         ))}
       </div>
 
-      <section className="mb-4 rounded-2xl bg-slate-900 p-4 text-white dark:ring-1 dark:ring-slate-800">
-        <p className="text-sm opacity-90">{STAGE_NAMES[stage]}</p>
-        <p className="font-display text-[1.7rem] font-semibold text-neon">
-          {days === null ? 'Дата не объявлена' : days > 0 ? `через ${pluralDays(days)}` : days === 0 ? 'Сегодня!' : 'Прошёл'}
-        </p>
-        <p className="mt-1">{date.start ? formatStageDate(date) : date.note}</p>
+      <section className="mb-3 flex items-center gap-3 rounded-2xl bg-slate-900 p-3.5 text-white dark:ring-1 dark:ring-slate-800">
+        <Neiry mood={days !== null && days >= 0 && days <= 3 ? 'fire' : 'happy'} size={52} />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-slate-400">{STAGE_NAMES[stage]}</p>
+          <p className="font-display text-[1.5rem] font-semibold leading-tight text-neon">
+            {days === null ? 'Дата не объявлена' : days > 0 ? `через ${pluralDays(days)}` : days === 0 ? 'Сегодня!' : 'Прошёл'}
+          </p>
+          <p className="text-sm text-slate-300">{date.start ? formatStageDate(date) : date.note}</p>
+        </div>
       </section>
 
       {plan.length > 0 && (
-        <Card title={`Спринт до этапа: ${plan.length} ${plan.length === 1 ? 'день' : 'дн.'}`}>
-          <ol className="space-y-2">
-            {plan.map((d) => (
-              <li key={d.date} className={`rounded-xl p-3 ${d.date === today ? 'bg-blue-50 ring-2 ring-blue-600 dark:bg-blue-950' : 'ring-1 ring-slate-200 dark:ring-slate-800'}`}>
-                <p className="text-sm text-slate-500">{d.date === today ? 'Сегодня' : short(d.date)}</p>
-                <p className="font-semibold">{KIND_ICON[d.kind]} {d.title}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{d.text}</p>
-                {d.date === today && d.presetId && <ul className="mt-2"><PresetRow p={PRESETS[d.presetId]} /></ul>}
-                {d.date === today && d.topicId && <Link to="/tasks" className="mt-2 inline-block text-sm text-blue-700 underline dark:text-blue-400">Задачи по теме →</Link>}
-                {d.date === today && d.kind === 'review' && <Link to="/errors" className="mt-2 inline-block text-sm text-blue-700 underline dark:text-blue-400">Дневник ошибок →</Link>}
-              </li>
-            ))}
+        <section className={`${box} mb-3 p-3.5`}>
+          <h2 className="mb-2 text-[1rem] font-bold">Спринт до этапа</h2>
+          <ol className="relative ml-1.5 space-y-3 border-l-2 border-slate-200 pl-4 dark:border-slate-800">
+            {plan.map((d) => {
+              const now = d.date === today
+              return (
+                <li key={d.date} className="relative">
+                  <span className={`absolute -left-[1.4rem] top-1 h-3 w-3 rounded-full ring-2 ring-white dark:ring-slate-900 ${now ? 'bg-blue-600' : d.kind === 'stage' ? 'bg-neon' : 'bg-slate-300 dark:bg-slate-700'}`} />
+                  <p className="text-xs text-slate-500">{now ? 'Сегодня' : short(d.date)}</p>
+                  <p className={now ? 'font-semibold' : 'text-sm'}>{KIND_ICON[d.kind]} {d.title}</p>
+                  {now && <p className="text-sm text-slate-600 dark:text-slate-400">{d.text}</p>}
+                  {now && d.presetId && <ul className="mt-2"><PresetRow p={PRESETS[d.presetId]} /></ul>}
+                  {now && d.topicId && <Link to="/tasks" className="mt-1 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Задачи по теме →</Link>}
+                  {now && d.kind === 'review' && <Link to="/errors" className="mt-1 inline-block text-sm font-semibold text-blue-700 dark:text-blue-400">Дневник ошибок →</Link>}
+                </li>
+              )
+            })}
           </ol>
-        </Card>
+        </section>
       )}
 
-      <Card title="Формат этапа">
-        <ul className="list-disc space-y-1 pl-5 text-sm">{fmt.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-      </Card>
-
       <Card title="Туры из архива">
-        <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Таймер, ссылки на условия и ввод результатов. Задачи добавятся в банк сами.</p>
-        <ul className="space-y-2">{fmt.presets.map((id) => <PresetRow key={id} p={PRESETS[id]} />)}</ul>
+                <ul className="space-y-2">{fmt.presets.map((id) => <PresetRow key={id} p={PRESETS[id]} />)}</ul>
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer">Другие туры</summary>
           <ul className="mt-2 space-y-2">
@@ -131,18 +137,25 @@ export default function OlympScreen() {
         <Link to="/topics" className="mt-2 inline-block text-sm text-blue-700 underline dark:text-blue-400">Вся карта тем →</Link>
       </Card>
 
-      <Card title="Памятка на день этапа">
-        <ul className="space-y-2 text-sm">{fmt.memo.map((m) => <li key={m}>☐ {m}</li>)}</ul>
-      </Card>
-
-      <Card title="Архивы и разборы">
-        <ul className="space-y-1 text-sm">
-          <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://olymp.academtalant.ru/archivedistrictvseros">Район СПб: архив заданий</a></li>
-          <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://olymp.academtalant.ru/vseros_district_razbor">Район СПб: видеоразборы</a></li>
-          <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://vsosh.yandex.ru/ai/archive/regional-final">Регион и финал: архив vsosh.yandex.ru</a></li>
-          <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://education.yandex.ru/handbook/ml">Учебник по ML от ШАД</a></li>
-        </ul>
-      </Card>
+      <section className={`${box} divide-y divide-slate-100 dark:divide-slate-800`}>
+        <details className="p-3.5">
+          <summary className="cursor-pointer font-semibold">📋 Формат этапа</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{fmt.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+        </details>
+        <details className="p-3.5">
+          <summary className="cursor-pointer font-semibold">☑️ Памятка на день этапа</summary>
+          <ul className="mt-2 space-y-2 text-sm">{fmt.memo.map((m) => <li key={m}>☐ {m}</li>)}</ul>
+        </details>
+        <details className="p-3.5">
+          <summary className="cursor-pointer font-semibold">🗂️ Архивы и разборы</summary>
+          <ul className="mt-2 space-y-1 text-sm">
+            <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://olymp.academtalant.ru/archivedistrictvseros">Район СПб: архив заданий</a></li>
+            <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://olymp.academtalant.ru/vseros_district_razbor">Район СПб: видеоразборы</a></li>
+            <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://vsosh.yandex.ru/ai/archive/regional-final">Регион и финал: архив vsosh.yandex.ru</a></li>
+            <li><a className="text-blue-700 underline dark:text-blue-400" target="_blank" rel="noreferrer" href="https://education.yandex.ru/handbook/ml">Учебник по ML от ШАД</a></li>
+          </ul>
+        </details>
+      </section>
     </>
   )
 }
