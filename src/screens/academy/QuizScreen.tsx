@@ -14,6 +14,7 @@ import { markActivity } from '../../db/actions'
 import { startTimer } from '../../components/TimeCard'
 import AiHelp from '../../components/AiHelp'
 import MistakeBox from '../../components/MistakeBox'
+import Terms from '../../components/Terms'
 import Neiry from '../../components/Neiry'
 
 type Mode = 'warmup' | 'topic' | 'exam' | 'review'
@@ -131,6 +132,7 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
       <p className="mb-1 text-xs text-slate-500">{topic?.icon} {topic?.title} · {LEVEL_ICON[q.level]} {LEVEL_NAME[q.level]}{q.id.startsWith('gen-') ? ' · 🔁 тренажёр' : ''}</p>
       <Md text={q.q} className="text-[1.0625rem] font-medium leading-snug" />
       {q.code && <Code code={q.code} />}
+      {!exam && <Terms text={`${q.q}\n${q.code ?? ''}\n${(q.opts ?? []).join('\n')}`} className="mt-2" />}
 
       {q.opts ? (
         <div className="mt-3 grid gap-2">

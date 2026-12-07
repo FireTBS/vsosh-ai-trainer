@@ -18,6 +18,7 @@ import { markActivity } from '../../db/actions'
 import { TourBanner } from './TourScreen'
 import AiHelp from '../../components/AiHelp'
 import { codeHints } from '../../lib/mistake'
+import Terms from '../../components/Terms'
 import { recordTourCode, tourHas } from '../../lib/tour'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
@@ -30,17 +31,21 @@ export default function CodeListScreen() {
     <>
       <Link to="/academy" className={back}>← Академия</Link>
       <h1 className="mb-1 mt-1 text-[1.45rem]">💻 Задачи с кодом</h1>
-      <p className="mb-4 text-slate-600 dark:text-slate-400">Как на районном этапе: читаешь ввод, печатаешь ответ, решение проверяется на тестах. Python работает прямо в телефоне, интернет нужен только при первом запуске. Решено {solved} из {CODE_TASKS.length}, за задачу +{XP.code} опыта.</p>
-      <ul className="space-y-2">
+      <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Как на районе: читаешь ввод, печатаешь ответ, проверка на тестах. Python работает в телефоне. +{XP.code} опыта за задачу.</p>
+      <div className="mb-3 flex items-center gap-2 text-xs text-slate-500">
+        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span className="block h-full rounded-full bg-blue-600" style={{ width: `${(solved / CODE_TASKS.length) * 100}%` }} /></span>
+        <span className="font-semibold">{solved}/{CODE_TASKS.length}</span>
+      </div>
+      <ul className="divide-y divide-slate-100 rounded-2xl bg-white ring-1 ring-slate-200 dark:divide-slate-800 dark:bg-slate-900 dark:ring-slate-800">
         {CODE_TASKS.map((t, i) => {
           const s = sol.get(t.id)
           const topic = QUIZ_TOPICS.find((x) => x.id === t.topic)
           return (
             <li key={t.id}>
-              <Link to={`/academy/code/${t.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${s?.solved ? 'bg-green-600 text-white' : s ? 'bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{s?.solved ? '✓' : i + 1}</span>
+              <Link to={`/academy/code/${t.id}`} className="flex items-center gap-3 px-3.5 py-2.5">
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${s?.solved ? 'bg-green-600 text-white' : s ? 'bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{s?.solved ? '✓' : i + 1}</span>
                 <span className="min-w-0 flex-1">
-                  <b className="block">{t.title}</b>
+                  <span className="block truncate font-semibold">{t.title}</span>
                   <span className="text-xs text-slate-500">{LEVEL_ICON[t.level]} {LEVEL_NAME[t.level]} · {topic?.icon} {topic?.title}{s && !s.solved ? ` · пройдено ${s.passed}/${t.tests.length}` : ''}</span>
                 </span>
               </Link>
@@ -129,6 +134,7 @@ function CodeTaskScreen({ id }: { id: string }) {
       <h1 className="mt-1 text-xl font-bold">{t.title} {solved && '✅'}</h1>
       <p className="mb-3 text-xs text-slate-500">{LEVEL_ICON[t.level]} {LEVEL_NAME[t.level]} · {topic?.icon} {topic?.title} · тестов: {t.tests.length}</p>
       <Md text={t.statement} className="md text-[15px]" />
+      {!inTour && <Terms text={t.statement} className="mt-2" />}
       <p className="mb-1 mt-3 text-sm font-bold text-slate-500">Пример ввода</p>
       <Code code={t.tests[0].in.trimEnd()} />
       <p className="mb-1 mt-2 text-sm font-bold text-slate-500">Пример вывода</p>

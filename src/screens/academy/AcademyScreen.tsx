@@ -45,6 +45,7 @@ export default function AcademyScreen() {
       ['/academy/vsosh', 'trophy', 'Путеводитель', 'Этапы ВсОШ, разборы'],
       ['/academy/books', 'book', 'Учебники', 'ML, Python, ЕГЭ'],
       ['/academy/cards', 'cards', 'Карточки', 'Формулы и ударения'],
+      ['/academy/glossary', 'book', 'Словарь', 'Термины простыми словами'],
       ['/academy/kaggle', 'data', 'Путь Kaggle', 'От Titanic к сабмитам'],
     ] },
     { title: 'ЕГЭ', items: [

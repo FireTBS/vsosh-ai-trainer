@@ -13,10 +13,10 @@ const input = 'rounded-lg border border-slate-300 px-2 py-2 dark:border-slate-70
 const btn = 'rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40'
 
 function rateColor(rate: number | null) {
-  if (rate === null) return 'bg-slate-300 dark:bg-slate-700'
-  if (rate >= 0.9) return 'bg-green-600'
-  if (rate >= 0.6) return 'bg-amber-500'
-  return 'bg-red-600'
+  if (rate === null) return 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+  if (rate >= 0.9) return 'bg-green-600 text-white'
+  if (rate >= 0.6) return 'bg-amber-500 text-white'
+  return 'bg-red-600 text-white'
 }
 
 export default function EgeSubjectScreen() {
@@ -40,25 +40,28 @@ export default function EgeSubjectScreen() {
   return (
     <>
       <Link to="/ege" className="text-sm text-blue-700 underline dark:text-blue-400">← ЕГЭ</Link>
-      <h1 className="mb-3 text-[1.45rem]">{s.name}</h1>
+      <h1 className="mb-3 mt-1 text-[1.45rem]">{s.name}</h1>
 
-      {bank && (
-        <Link to={`/ege/${id}/drill${weak[0] ? `?n=${weak[0].n}` : ''}`} className="mb-4 block rounded-2xl bg-blue-700 p-4 text-white">
-          <span className="block text-lg font-bold">✍️ Решать задания</span>
-          <span className="block text-sm opacity-90">Банк по номерам с проверкой и решениями. Начнём со слабого номера{weak[0] ? ` №${weak[0].n}` : ''}.</span>
-        </Link>
-      )}
-
-      {id !== 'rus' && (
-        <Link to={`/academy/ege-mock?s=${id}`} className="mb-4 block rounded-2xl bg-emerald-700 p-4 text-white">
-          <span className="block text-lg font-bold">⏱️ Экспресс-пробник</span>
-          <span className="block text-sm opacity-90">Первая часть на время, каждый раз новые числа, результат попадёт в точность по номерам.</span>
-        </Link>
-      )}
+      <div className={`mb-3 grid gap-2 ${bank && id !== 'rus' ? 'grid-cols-2' : 'grid-cols-1'}`}>
+        {bank && (
+          <Link to={`/ege/${id}/drill${weak[0] ? `?n=${weak[0].n}` : ''}`} className="rounded-2xl bg-blue-700 p-3.5 text-white">
+            <span className="block font-bold">✍️ Решать задания</span>
+            <span className="block text-xs opacity-80">{weak[0] ? `Начнём с №${weak[0].n}` : 'Банк с решениями'}</span>
+          </Link>
+        )}
+        {id !== 'rus' && (
+          <Link to={`/academy/ege-mock?s=${id}`} className="rounded-2xl bg-slate-900 p-3.5 text-white dark:ring-1 dark:ring-slate-800">
+            <span className="block font-bold">⏱️ Экспресс-пробник</span>
+            <span className="block text-xs text-neon">Первая часть на время</span>
+          </Link>
+        )}
+      </div>
 
       {task > 0 && <PracticeForm subject={id} task={task} onDone={() => setTask(0)} />}
 
-      <Card title="Цель и экзамен">
+      <details className="mb-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+        <summary className="cursor-pointer font-semibold">🎯 Цель {goal.target} · {need === null ? 'выше шкалы' : `нужно ${need} из ${maxPrimary(id)} первичных`}</summary>
+        <div className="mt-3">
         <div className="grid grid-cols-2 gap-2">
           <label className="text-sm">Цель, баллов
             <input type="number" min={0} max={100} className={`${input} w-full`} value={goal.target}
@@ -72,18 +75,19 @@ export default function EgeSubjectScreen() {
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
           {need === null ? 'Цель выше шкалы.' : `Для ${goal.target} нужно ${need} из ${maxPrimary(id)} первичных.`} Расписание ЕГЭ-2027 ещё не опубликовано: впиши дату, когда появится.
         </p>
-      </Card>
+        </div>
+      </details>
 
       <Card title="Слабые номера">
         {weak.length === 0 ? <p className="text-sm">Все номера на 90%+ 🎉</p> : (
           <ul className="space-y-2">
             {weak.map((w) => (
               <li key={w.n} className="flex items-center justify-between gap-2">
-                <span className="w-12 shrink-0 text-sm font-semibold text-slate-500">{w.rate === null ? '—' : `${Math.round(w.rate * 100)}%`}</span>
-                <span className="min-w-0 flex-1 truncate">№{w.n}. {w.title}</span>
+                <span className={`w-11 shrink-0 rounded-md py-0.5 text-center text-xs font-bold ${rateColor(w.rate)}`}>{w.rate === null ? 'нет' : `${Math.round(w.rate * 100)}%`}</span>
+                <span className="min-w-0 flex-1 truncate text-sm">№{w.n}. {w.title}</span>
                 {bank
-                  ? <Link to={`/ege/${id}/drill?n=${w.n}`} className="shrink-0 font-semibold text-blue-700 underline dark:text-blue-400">Решать</Link>
-                  : <button type="button" className="shrink-0 text-blue-700 underline dark:text-blue-400" onClick={() => { setTask(w.n); window.scrollTo(0, 0) }}>Отработать</button>}
+                  ? <Link to={`/ege/${id}/drill?n=${w.n}`} className="shrink-0 text-sm font-semibold text-blue-700 dark:text-blue-400">Решать →</Link>
+                  : <button type="button" className="shrink-0 text-sm font-semibold text-blue-700 dark:text-blue-400" onClick={() => { setTask(w.n); window.scrollTo(0, 0) }}>Отметить</button>}
               </li>
             ))}
           </ul>
@@ -94,17 +98,16 @@ export default function EgeSubjectScreen() {
       </Card>
 
       <Card title="Все номера">
-        <p className="mb-2 text-sm text-slate-600 dark:text-slate-400">Нажми на номер, чтобы отметить отработку.</p>
-        <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9">
+                <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-9">
           {stats.map((x) => (
             <button key={x.n} type="button" title={`${x.title}: ${x.rate === null ? 'нет данных' : Math.round(x.rate * 100) + '%'}`}
               onClick={() => { setTask(x.n); window.scrollTo(0, 0) }}
-              className={`rounded-lg py-2 text-center text-sm font-semibold text-white ${rateColor(x.rate)}`}>
+              className={`rounded-lg py-2 text-center text-sm font-semibold ${rateColor(x.rate)}`}>
               {x.n}
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-slate-500">🟥 меньше 60% · 🟧 60–89% · 🟩 90%+ · серый — нет данных</p>
+        <p className="mt-2 text-xs text-slate-500">Нажми на номер, чтобы отметить отработку. Красный — меньше 60%, жёлтый — 60–89%, зелёный — 90%+.</p>
       </Card>
 
       <Card title="Пробники">

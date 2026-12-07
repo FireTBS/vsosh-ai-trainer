@@ -70,7 +70,7 @@ function Setup({ bank, solved }: { bank: Question[]; solved: Set<string> }) {
     <>
       <Link to="/academy" className={back}>← Академия</Link>
       <h1 className="mb-1 mt-1 text-[1.45rem]">🏁 Пробный тур</h1>
-      <p className="mb-4 text-slate-600 dark:text-slate-400">Репетиция этапа: 12 вопросов уровня «Средний» и «Профи» и 3 задачи с кодом. Таймер идёт, даже если закрыть приложение. Разборов и подсказок нет до конца. Каждая часть стоит 100 баллов, максимум 400.</p>
+      <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Репетиция этапа: 12 вопросов и 3 задачи с кодом, разборы только в конце. Таймер идёт, даже если закрыть приложение. Максимум 400 баллов.</p>
       <section className={card}>
         <p className="mb-2 font-bold">Длительность</p>
         <div className="grid grid-cols-4 gap-2">
