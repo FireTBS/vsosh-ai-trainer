@@ -5,7 +5,7 @@ import { cleanTraceback } from '../lib/traceback'
 
 export type ToWorker =
   | { type: 'init'; indexURL: string }
-  | { type: 'run'; id: number; code: string }
+  | { type: 'run'; id: number; code: string; ns?: string }
   | { type: 'writeFile'; path: string; data: ArrayBuffer }
 
 export type FromWorker =
@@ -13,7 +13,7 @@ export type FromWorker =
   | { type: 'status'; text: string }
   | { type: 'stdout'; text: string }
   | { type: 'stderr'; text: string }
-  | { type: 'done'; id: number; ok: boolean; error?: string }
+  | { type: 'done'; id: number; ok: boolean; error?: string; result?: string }
   | { type: 'fatal'; error: string }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -21,6 +21,8 @@ type Pyodide = any
 
 const post = (m: FromWorker) => self.postMessage(m)
 let pyodide: Pyodide | null = null
+/** именованные пространства имён: переменные живут между запусками (ячейки как в Jupyter) */
+const spaces = new Map<string, Pyodide>()
 
 async function init(indexURL: string) {
   try {
@@ -40,20 +42,34 @@ async function init(indexURL: string) {
   }
 }
 
-async function run(id: number, code: string) {
+async function run(id: number, code: string, ns?: string) {
   if (!pyodide) return post({ type: 'done', id, ok: false, error: 'Python ещё не загружен' })
   try {
     await pyodide.loadPackagesFromImports(code, {
       messageCallback: (msg: string) => post({ type: 'status', text: msg }),
       errorCallback: (msg: string) => post({ type: 'stderr', text: msg }),
     })
-    const globals = pyodide.globals.get('dict')()
-    try {
-      await pyodide.runPythonAsync(code, { globals, filename: 'script.py' })
-    } finally {
-      globals.destroy()
+    let globals = ns ? spaces.get(ns) : undefined
+    const keep = !!ns
+    if (!globals) {
+      globals = pyodide.globals.get('dict')()
+      globals.set('__name__', '__main__')
+      if (ns) spaces.set(ns, globals)
     }
-    post({ type: 'done', id, ok: true })
+    let result: string | undefined
+    try {
+      const r = await pyodide.runPythonAsync(code, { globals, filename: keep ? 'cell.py' : 'script.py' })
+      // как в Jupyter: значение последнего выражения ячейки
+      if (keep && r !== undefined && r !== null) {
+        if (typeof r === 'object' && 'toString' in r && typeof r.destroy === 'function') {
+          result = pyodide.globals.get('repr')(r)
+          r.destroy()
+        } else result = typeof r === 'boolean' ? (r ? 'True' : 'False') : String(r)
+      }
+    } finally {
+      if (!keep) globals.destroy()
+    }
+    post({ type: 'done', id, ok: true, result })
   } catch (e) {
     post({ type: 'done', id, ok: false, error: cleanTraceback(e instanceof Error ? e.message : String(e)) })
   }
@@ -62,7 +78,7 @@ async function run(id: number, code: string) {
 self.onmessage = (ev: MessageEvent<ToWorker>) => {
   const m = ev.data
   if (m.type === 'init') init(m.indexURL)
-  else if (m.type === 'run') run(m.id, m.code)
+  else if (m.type === 'run') run(m.id, m.code, m.ns)
   else if (m.type === 'writeFile' && pyodide) pyodide.FS.writeFile(m.path, new Uint8Array(m.data))
 }
 

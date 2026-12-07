@@ -649,6 +649,8 @@ function tidy(t: string): string {
     .replace(/- -(\d)/g, '+ $1')
     .replace(/\+ -(\d)/g, '- $1')
     .replace(/= ([-\d.,{}]+) \\approx \1(?=[$.\s])/g, '= $1')
+    // десятичная запятая в формулах: {,} — иначе KaTeX ставит после запятой пробел
+    .replace(/\$[^$]+\$/g, (m) => m.replace(/(\d),(\d)/g, '$1{,}$2'))
 }
 
 export function generated(perGen = PER_GENERATOR): Question[] {

@@ -46,7 +46,7 @@ export default function SandboxScreen() {
     setName(TEMPLATES[2].name)
     runner.current = new PythonRunner({
       onState: (s, i) => { setState(s); if (i) setInfo(i) },
-      onOutput: (text, kind) => setOutput((o) => [...o, { text, kind }]),
+      onOutput: (text, kind) => setOutput((o) => [...o, { text, kind: kind === 'result' ? 'out' : kind }]),
     })
     return () => { view.current?.destroy(); runner.current?.dispose() }
   }, [])

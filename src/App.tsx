@@ -32,6 +32,7 @@ const TourScreen = lazy(() => import('./screens/academy/TourScreen'))
 const EssayScreen = lazy(() => import('./screens/academy/EssayScreen'))
 const CardsScreen = lazy(() => import('./screens/academy/CardsScreen'))
 const ArenaScreen = lazy(() => import('./screens/academy/ArenaScreen'))
+const NotebookScreen = lazy(() => import('./screens/academy/NotebookScreen'))
 const KaggleScreen = lazy(() => import('./screens/academy/KaggleScreen'))
 const VsoshGuide = () => <BookScreen id="vsosh" />
 const lazyEl = (el: ReactNode) => <Suspense fallback={<p className="py-10 text-center text-slate-500">Загрузка…</p>}>{el}</Suspense>
@@ -84,6 +85,7 @@ export default function App() {
             <Route path="/academy/cards/:deck" element={lazyEl(<CardsScreen />)} />
             <Route path="/academy/arena" element={lazyEl(<ArenaScreen />)} />
             <Route path="/academy/arena/:id" element={lazyEl(<ArenaScreen />)} />
+            <Route path="/academy/notebook" element={lazyEl(<NotebookScreen />)} />
             <Route path="/academy/kaggle" element={lazyEl(<KaggleScreen />)} />
           </Routes>
         </main>
