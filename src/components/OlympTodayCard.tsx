@@ -14,10 +14,10 @@ export default function OlympTodayCard() {
   const day = sprintPlan(s.stage, s.date.start, today, data.topics).find((d) => d.date === today)
   if (!day) return null
   return (
-    <Link to="/vsosh" className="mb-4 block rounded-2xl bg-amber-100 p-4 text-amber-950 dark:bg-amber-900/60 dark:text-amber-50">
-      <span className="block text-sm opacity-80">Спринт к ВсОШ · сегодня</span>
-      <span className="block text-lg font-semibold">{day.title}</span>
-      <span className="block text-sm">{day.text} →</span>
+    <Link to="/vsosh" className="mb-3 block rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <span className="block text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Спринт к ВсОШ · сегодня</span>
+      <span className="mt-0.5 block font-bold">{day.title}</span>
+      <span className="mt-0.5 block text-[0.8125rem] text-slate-500 dark:text-slate-400">{day.text} →</span>
     </Link>
   )
 }

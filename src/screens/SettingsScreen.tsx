@@ -179,7 +179,7 @@ export default function SettingsScreen() {
   if (!s) return null
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Настройки и экспорт</h1>
+      <h1 className="mb-4 text-[1.45rem]">Настройки и экспорт</h1>
       <DailyGoals s={s} />
       <Notifications s={s} />
       <Backup s={s} />

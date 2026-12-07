@@ -68,7 +68,7 @@ export default function OlympScreen() {
 
   return (
     <>
-      <h1 className="mb-3 text-2xl font-bold">ВсОШ по ИИ</h1>
+      <h1 className="mb-3 text-[1.45rem]">ВсОШ по ИИ</h1>
 
       <div role="tablist" className="mb-4 grid grid-cols-3 gap-1 rounded-xl bg-slate-200 p-1 dark:bg-slate-800">
         {(['municipal', 'regional', 'final'] as StageKey[]).map((k) => (
@@ -79,9 +79,9 @@ export default function OlympScreen() {
         ))}
       </div>
 
-      <section className="mb-4 rounded-2xl bg-blue-700 p-5 text-white dark:bg-blue-800">
+      <section className="mb-4 rounded-2xl bg-slate-900 p-4 text-white dark:ring-1 dark:ring-slate-800">
         <p className="text-sm opacity-90">{STAGE_NAMES[stage]}</p>
-        <p className="text-3xl font-bold">
+        <p className="font-display text-[1.7rem] font-semibold text-neon">
           {days === null ? 'Дата не объявлена' : days > 0 ? `через ${pluralDays(days)}` : days === 0 ? 'Сегодня!' : 'Прошёл'}
         </p>
         <p className="mt-1">{date.start ? formatStageDate(date) : date.note}</p>

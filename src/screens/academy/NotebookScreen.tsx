@@ -85,7 +85,7 @@ export default function NotebookScreen() {
   return (
     <>
       <Link to="/academy" className="text-sm text-blue-700 underline dark:text-blue-400">← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">📓 Ноутбук</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">📓 Ноутбук</h1>
       <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Как Jupyter на заключительном этапе: переменные живут между ячейками, последнее выражение выводится само. Порядок запуска важен — номер в скобках показывает, какой по счёту была запущена ячейка.</p>
       <div className="sticky top-0 z-10 -mx-4 mb-3 flex flex-wrap gap-2 bg-slate-50/95 px-4 py-2 dark:bg-slate-950/95">
         <button type="button" onClick={runAll} disabled={!ready} className="rounded-xl bg-blue-700 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">⏩ Запустить всё</button>

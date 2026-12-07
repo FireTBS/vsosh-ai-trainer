@@ -77,7 +77,7 @@ export default function SandboxScreen() {
 
   return (
     <>
-      <h1 className="mb-1 text-2xl font-bold">Песочница Python</h1>
+      <h1 className="mb-1 text-[1.45rem]">Песочница Python</h1>
       <p className="mb-3 text-sm text-slate-600 dark:text-slate-400" aria-live="polite">{statusText}</p>
 
       <div className="mb-2 flex flex-wrap gap-2">

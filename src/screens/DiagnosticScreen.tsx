@@ -146,7 +146,7 @@ export default function DiagnosticScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Входная диагностика</h1>
+      <h1 className="mb-4 text-[1.45rem]">Входная диагностика</h1>
       {active ? (
         <InProgress session={active} tasks={tasks} topics={topics} />
       ) : (

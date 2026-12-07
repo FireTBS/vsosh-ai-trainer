@@ -14,6 +14,7 @@ import { markActivity } from '../../db/actions'
 import { startTimer } from '../../components/TimeCard'
 import AiHelp from '../../components/AiHelp'
 import MistakeBox from '../../components/MistakeBox'
+import Neiry from '../../components/Neiry'
 
 type Mode = 'warmup' | 'topic' | 'exam' | 'review'
 
@@ -80,7 +81,7 @@ export default function QuizScreen() {
         </div>
         <span className="text-sm tabular-nums text-slate-500">{i + 1}/{qs.length}</span>
       </div>
-      <p className="mb-2 text-sm font-semibold text-slate-500">{title}</p>
+      {mode !== 'topic' && <p className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">{title}</p>}
       {similar.has(qs[i].id) && <p className="mb-2 rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-200">🔁 Похожая задача на ту, где была ошибка: закрепим</p>}
       <QuestionCard key={qs[i].id + i} q={qs[i]} mode={mode} onDone={(ok) => {
         // после ошибки в тренажёре сразу даём такую же задачу с другими числами
@@ -128,7 +129,7 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
   return (
     <div>
       <p className="mb-1 text-xs text-slate-500">{topic?.icon} {topic?.title} · {LEVEL_ICON[q.level]} {LEVEL_NAME[q.level]}{q.id.startsWith('gen-') ? ' · 🔁 тренажёр' : ''}</p>
-      <Md text={q.q} className="text-[17px] font-medium" />
+      <Md text={q.q} className="text-[1.0625rem] font-medium leading-snug" />
       {q.code && <Code code={q.code} />}
 
       {q.opts ? (
@@ -154,16 +155,14 @@ function QuestionCard({ q, mode, onDone }: { q: Question; mode: Mode; onDone: (o
       )}
 
       {ok !== null && !exam && (
-        <div className="mt-4">
-          <div className={`mb-3 rounded-xl p-3 font-semibold ${ok ? 'bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300' : 'bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300'}`}>
-            {ok ? `✓ Верно! +${XP.answer(q.level)} опыта` : <>✗ Неверно. Правильно: <span className="font-bold"><Md text={correctText} className="inline [&>p]:inline" /></span></>}
-          </div>
+        <div className="mt-4 pb-4">
+          {ok && <div className="mb-3 flex items-center gap-2 rounded-xl bg-lime-100 px-3 py-2.5 font-bold text-lime-900 dark:bg-lime-950 dark:text-lime-200">✓ Верно! <span className="ml-auto text-sm font-semibold">+{XP.answer(q.level)} опыта</span></div>}
           {ok
             ? <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60"><p className="mb-1 text-sm font-bold text-slate-500">Разбор</p><Md text={q.why} /></div>
-            : <MistakeBox q={q} given={typeof picked === 'number' ? picked : text} />}
+            : <MistakeBox q={q} given={typeof picked === 'number' ? picked : text} correct={correctText} />}
           <AiHelp mode="explain" build={() => `Вопрос: ${q.q}${q.code ? `\n\`\`\`python\n${q.code}\n\`\`\`` : ''}${q.opts ? `\nВарианты:\n${q.opts.map((o, k) => `${k + 1}) ${o}`).join('\n')}` : ''}\nВерный ответ: ${correctText}\nОтвет ученика: ${typeof picked === 'number' && q.opts ? q.opts[picked] : text} (${ok ? 'верно' : 'неверно'})\nКороткий разбор: ${q.why}`} />
-          <div className="sticky bottom-20 mt-4">
-            <button type="button" onClick={() => onDone(ok)} className="w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow-lg">Дальше →</button>
+          <div className="sticky bottom-20 mt-4 pt-2">
+            <button type="button" onClick={() => onDone(ok)} className="w-full rounded-2xl bg-blue-700 py-3 font-bold text-white">Дальше →</button>
           </div>
         </div>
       )}
@@ -188,8 +187,9 @@ function Summary({ mode, topic, level, qs, results, onAgain }: { mode: Mode; top
   const t = QUIZ_TOPICS.find((x) => x.id === topic)
   return (
     <div className="py-6 text-center">
-      <p className="text-6xl">{mode === 'exam' ? (passed ? LEVEL_ICON[level] : '📚') : right === results.length ? '🏆' : right >= results.length * 0.7 ? '🔥' : '💪'}</p>
-      <h1 className="mt-3 text-2xl font-bold">{right} из {results.length}</h1>
+      <Neiry mood={mode === 'exam' ? (passed ? 'fire' : 'think') : right === results.length ? 'fire' : right >= results.length * 0.7 ? 'happy' : 'think'} size={88} className="mx-auto" />
+      <p className="mt-1 text-sm font-semibold text-slate-500">{mode === 'exam' ? (passed ? `Сертификат ${LEVEL_ICON[level]} твой!` : 'Ещё немного — и сертификат твой') : right === results.length ? 'Идеально! Ни одной ошибки' : right >= results.length * 0.7 ? 'Хорошо! Ошибки вернутся на повторение' : 'Ошибки — это план на завтра. Разберём их'}</p>
+      <h1 className="mt-3 text-[1.45rem]">{right} из {results.length}</h1>
       <p className="mt-1 text-slate-600 dark:text-slate-400">+{xp} опыта</p>
       {mode === 'exam' && (
         <p className={`mx-auto mt-4 max-w-sm rounded-2xl p-4 font-semibold ${passed ? 'bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200' : 'bg-slate-100 dark:bg-slate-800'}`}>
@@ -197,7 +197,7 @@ function Summary({ mode, topic, level, qs, results, onAgain }: { mode: Mode; top
         </p>
       )}
       <div className="mx-auto mt-6 flex max-w-sm flex-col gap-2">
-        <button type="button" onClick={onAgain} className="rounded-2xl bg-blue-700 py-4 font-bold text-white">{mode === 'exam' ? 'Ещё попытка' : 'Ещё 10 вопросов'}</button>
+        <button type="button" onClick={onAgain} className="rounded-2xl bg-blue-700 py-3 font-bold text-white">{mode === 'exam' ? 'Ещё попытка' : 'Ещё 10 вопросов'}</button>
         {topic && <Link to={`/academy/topic/${topic}`} className="rounded-2xl py-3 font-semibold ring-1 ring-slate-300 dark:ring-slate-700">К теме</Link>}
         <Link to="/academy" className="rounded-2xl py-3 font-semibold ring-1 ring-slate-300 dark:ring-slate-700">В Академию</Link>
       </div>

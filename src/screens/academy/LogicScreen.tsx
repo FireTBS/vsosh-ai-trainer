@@ -29,7 +29,7 @@ function Puzzle({ p, solved }: { p: LogicPuzzle; solved?: { ok: boolean; hint: b
   }
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+    <div className="rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-400">{p.kind}</p>
       <Md text={p.q} className="text-[17px]" />
       {hint && !shown && <p className="mt-3 rounded-xl bg-violet-50 p-3 text-sm text-violet-900 dark:bg-violet-950 dark:text-violet-200">💡 {p.hint}</p>}
@@ -86,7 +86,7 @@ export default function LogicScreen() {
   return (
     <>
       <Link to="/academy" className="text-sm text-blue-700 underline dark:text-blue-400">← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">🧩 Логика и смекалка</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">🧩 Логика и смекалка</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">{current === daily ? 'Задача дня' : 'Задача из архива'} · решено {doneCount} из {LOGIC.length}</p>
       <Puzzle key={current.id} p={current} solved={solvedMap.get(current.id)} />
       {current !== daily && <button type="button" onClick={() => setParams({})} className="mt-3 w-full rounded-xl py-3 font-semibold ring-1 ring-slate-300 dark:ring-slate-700">← К задаче дня</button>}

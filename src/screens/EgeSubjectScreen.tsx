@@ -40,17 +40,17 @@ export default function EgeSubjectScreen() {
   return (
     <>
       <Link to="/ege" className="text-sm text-blue-700 underline dark:text-blue-400">← ЕГЭ</Link>
-      <h1 className="mb-3 text-2xl font-bold">{s.name}</h1>
+      <h1 className="mb-3 text-[1.45rem]">{s.name}</h1>
 
       {bank && (
-        <Link to={`/ege/${id}/drill${weak[0] ? `?n=${weak[0].n}` : ''}`} className="mb-4 block rounded-2xl bg-blue-700 p-4 text-white shadow-md">
+        <Link to={`/ege/${id}/drill${weak[0] ? `?n=${weak[0].n}` : ''}`} className="mb-4 block rounded-2xl bg-blue-700 p-4 text-white">
           <span className="block text-lg font-bold">✍️ Решать задания</span>
           <span className="block text-sm opacity-90">Банк по номерам с проверкой и решениями. Начнём со слабого номера{weak[0] ? ` №${weak[0].n}` : ''}.</span>
         </Link>
       )}
 
       {id !== 'rus' && (
-        <Link to={`/academy/ege-mock?s=${id}`} className="mb-4 block rounded-2xl bg-emerald-700 p-4 text-white shadow-md">
+        <Link to={`/academy/ege-mock?s=${id}`} className="mb-4 block rounded-2xl bg-emerald-700 p-4 text-white">
           <span className="block text-lg font-bold">⏱️ Экспресс-пробник</span>
           <span className="block text-sm opacity-90">Первая часть на время, каждый раз новые числа, результат попадёт в точность по номерам.</span>
         </Link>

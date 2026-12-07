@@ -29,7 +29,7 @@ export default function CodeListScreen() {
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">💻 Задачи с кодом</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">💻 Задачи с кодом</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Как на районном этапе: читаешь ввод, печатаешь ответ, решение проверяется на тестах. Python работает прямо в телефоне, интернет нужен только при первом запуске. Решено {solved} из {CODE_TASKS.length}, за задачу +{XP.code} опыта.</p>
       <ul className="space-y-2">
         {CODE_TASKS.map((t, i) => {
@@ -136,7 +136,7 @@ function CodeTaskScreen({ id }: { id: string }) {
 
       <div ref={host} className="mt-4 overflow-hidden rounded-xl ring-1 ring-slate-300 dark:ring-slate-700" />
       <button type="button" onClick={check} disabled={state !== 'ready'}
-        className="sticky bottom-20 mt-3 w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow-lg disabled:opacity-50">
+        className="sticky bottom-20 mt-3 w-full rounded-2xl bg-blue-700 py-3 font-bold text-white disabled:opacity-50">
         {state === 'loading' ? '⏳ Загружаю Python…' : state === 'running' ? `⏳ Тесты: ${res?.length ?? 0}/${t.tests.length}` : state === 'error' ? 'Python не загрузился' : '▶ Проверить на тестах'}
       </button>
       {state === 'running' && <button type="button" onClick={() => runner.current?.stop()} className="mt-2 w-full rounded-xl py-2 text-sm font-semibold ring-1 ring-slate-300 dark:ring-slate-700">⛔ Остановить (если зациклилось)</button>}

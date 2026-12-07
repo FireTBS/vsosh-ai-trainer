@@ -54,7 +54,7 @@ export default function PlanScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">План</h1>
+      <h1 className="mb-4 text-[1.45rem]">План</h1>
 
       <Card title="Вехи">
         <ul className="space-y-1">

@@ -10,9 +10,10 @@ import { MOCK_MAP, MOCK_MINUTES, buildMock, getMock, mockHistory, pushMockHistor
 import { fmtLeft, useClock } from './TourScreen'
 import Md from '../../components/Md'
 import { markActivity } from '../../db/actions'
+import Neiry from '../../components/Neiry'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
-const card = 'rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
+const card = 'rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 const SUBJ: Record<MockSubject, string> = { math: '📐 Профильная математика', inf: '💾 Информатика' }
 
 function useMock() {
@@ -42,7 +43,7 @@ function Setup({ bank }: { bank: Question[] }) {
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">⏱️ Экспресс-пробник ЕГЭ</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">⏱️ Экспресс-пробник ЕГЭ</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Короткая часть с ответом на время, как на экзамене: по одной задаче на номер, каждый раз новые числа. Ответы и разборы покажу в конце, а результат по номерам попадёт в статистику предмета.</p>
       <section className={card}>
         <div className="grid grid-cols-2 gap-2">
@@ -53,7 +54,7 @@ function Setup({ bank }: { bank: Question[] }) {
         <p className="mt-3 text-sm">Номера: <b>{nums.join(', ')}</b> · {MOCK_MINUTES[s]} мин</p>
         <p className="mt-1 text-xs text-slate-500">{s === 'math' ? 'Задания 13–15 и 17–19 с развёрнутым решением сюда не входят: их проверяю я по фото решения. Задача 16 здесь только с ответом.' : 'Задачи на программирование (17, 24–27) решай в разделе «Задачи с кодом», остальные номера — в банке ЕГЭ.'}</p>
         <button type="button" onClick={() => setMock({ subject: s, startedAt: Date.now(), minutes: MOCK_MINUTES[s], items: buildMock(bank, s), answers: {} })}
-          className="mt-4 w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow">▶ Начать</button>
+          className="mt-4 w-full rounded-2xl bg-blue-700 py-3 font-bold text-white">▶ Начать</button>
       </section>
       {hist.length > 0 && (
         <section className="mt-4">
@@ -95,7 +96,7 @@ function Running({ m, bank }: { m: MockState; bank: Question[] }) {
   const answered = m.items.filter((it) => (m.answers[it.qid] ?? '').trim()).length
   return (
     <>
-      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-emerald-700 px-4 py-3 text-white shadow">
+      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-emerald-700 px-4 py-3 text-white">
         <span className="font-semibold">⏱️ {EGE[m.subject].short} · {answered}/{m.items.length}</span>
         <span className={`text-2xl font-extrabold tabular-nums ${left < 10 * 60_000 ? 'text-amber-300' : ''}`}>{fmtLeft(left)}</span>
       </div>
@@ -129,7 +130,7 @@ function Results({ m, bank }: { m: MockState; bank: Question[] }) {
   return (
     <>
       <div className="py-4 text-center">
-        <p className="text-6xl">{r.got === r.max ? '🏆' : r.got >= r.max * 0.8 ? '💪' : '📚'}</p>
+        <Neiry mood={r.got === r.max ? 'fire' : r.got >= r.max * 0.8 ? 'happy' : 'think'} size={88} className="mx-auto" />
         <h1 className="mt-2 text-3xl font-extrabold">{r.got} / {r.max}</h1>
         <p className="text-slate-600 dark:text-slate-400">{EGE[m.subject].name} · {used} из {m.minutes} мин</p>
         <p className="mt-1 text-xs text-slate-500">Первичные баллы только за номера этого пробника, это не прогноз итогового балла.</p>
@@ -151,7 +152,7 @@ function Results({ m, bank }: { m: MockState; bank: Question[] }) {
         })}
       </div>
       <div className="mt-5 flex flex-col gap-2">
-        <button type="button" onClick={() => setMock(null)} className="rounded-2xl bg-blue-700 py-4 font-bold text-white">Новый пробник</button>
+        <button type="button" onClick={() => setMock(null)} className="rounded-2xl bg-blue-700 py-3 font-bold text-white">Новый пробник</button>
         <Link to={`/ege/${m.subject}`} className="rounded-2xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">Статистика по номерам</Link>
       </div>
     </>

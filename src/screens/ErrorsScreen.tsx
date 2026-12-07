@@ -116,7 +116,7 @@ export default function ErrorsScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Ошибки и повторения</h1>
+      <h1 className="mb-4 text-[1.45rem]">Ошибки и повторения</h1>
 
       <Card title={due.length > 0 ? `Повторить сегодня: ${due.length}` : 'Повторения на сегодня'}>
         {due.length === 0

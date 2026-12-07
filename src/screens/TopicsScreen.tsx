@@ -126,7 +126,7 @@ export default function TopicsScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Карта тем</h1>
+      <h1 className="mb-4 text-[1.45rem]">Карта тем</h1>
 
       <Card title={`Покрытие: ${pct(cov)}`}>
         <Bar value={cov} />

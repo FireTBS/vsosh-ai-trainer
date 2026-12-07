@@ -5,7 +5,7 @@ import { TOPIC_TIPS, mistakeHints } from '../lib/mistake'
 import { BOOKS, TOPIC_CHAPTER } from '../data/academy/books'
 import Md from './Md'
 
-export default function MistakeBox({ q, given }: { q: Question; given: number | string }) {
+export default function MistakeBox({ q, given, correct }: { q: Question; given: number | string; correct: string }) {
   const hints = mistakeHints(q, given)
   const tips = TOPIC_TIPS[q.topic] ?? []
   const ch = TOPIC_CHAPTER[q.topic]
@@ -15,9 +15,11 @@ export default function MistakeBox({ q, given }: { q: Question; given: number | 
   const optWhy = typeof given === 'number' ? q.optWhy?.[given] : undefined
   return (
     <div className="space-y-2">
-      <section className="rounded-xl bg-white p-3 ring-1 ring-red-200 dark:bg-slate-900 dark:ring-red-900">
-        <p className="text-xs font-bold uppercase tracking-wide text-red-700 dark:text-red-400">Твой ответ</p>
-        <div className="mt-0.5 text-[15px]">{mine.includes('\n') ? <pre className="whitespace-pre-wrap font-mono text-sm">{mine}</pre> : <Md text={mine || '—'} />}</div>
+      <section className="rounded-xl bg-rose-50 p-3 ring-1 ring-rose-200 dark:bg-rose-950/40 dark:ring-rose-900">
+        <div className="grid grid-cols-2 gap-3">
+          <div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400">✗ Твой ответ</p><div className="mt-0.5 font-semibold line-through decoration-rose-400/60">{mine.includes('\n') ? <pre className="whitespace-pre-wrap font-mono text-xs">{mine}</pre> : <Md text={mine || '—'} />}</div></div>
+          <div className="min-w-0"><p className="text-[11px] font-bold uppercase tracking-wide text-lime-700 dark:text-lime-400">✓ Правильно</p><div className="mt-0.5 font-bold">{correct.includes('\n') ? <pre className="whitespace-pre-wrap font-mono text-xs">{correct}</pre> : <Md text={correct} />}</div></div>
+        </div>
         {optWhy && <div className="mt-2 text-sm"><b>Почему это неверно.</b> <Md text={optWhy} className="inline [&>p]:inline" /></div>}
         {hints.length > 0 && (
           <div className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-950 dark:bg-amber-950/60 dark:text-amber-100">

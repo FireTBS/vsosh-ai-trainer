@@ -15,7 +15,7 @@ const back = 'text-sm text-blue-700 underline dark:text-blue-400'
 function BookCard({ b, read }: { b: Book; read: Set<string> }) {
   const done = b.chapters.filter((c) => read.has(chapterKey(b.id, c.id))).length
   return (
-    <Link to={`/academy/books/${b.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+    <Link to={`/academy/books/${b.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <span className="text-3xl">{b.icon}</span>
       <span className="min-w-0 flex-1">
         <b className="block">{b.title}</b>
@@ -32,7 +32,7 @@ export default function BooksScreen() {
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">Учебники</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">Учебники</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Короткие главы на 5–10 минут: читай на перемене, после главы — квиз по теме. Каждая глава даёт +{XP.chapter} опыта.</p>
       <div className="space-y-2">
         {BOOKS.map((b) => <BookCard key={b.id} b={b} read={read} />)}
@@ -51,10 +51,10 @@ export function BookScreen({ id }: { id?: string }) {
   return (
     <>
       <Link to={id ? '/academy' : '/academy/books'} className={back}>← {id ? 'Академия' : 'Учебники'}</Link>
-      <h1 className="mt-1 text-2xl font-bold">{b.icon} {b.title}</h1>
+      <h1 className="mt-1 text-[1.45rem]">{b.icon} {b.title}</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">{b.about}</p>
       {firstUnread && (
-        <Link to={`/academy/books/${b.id}/${firstUnread.id}`} className="mb-4 block rounded-2xl bg-blue-700 py-4 text-center text-lg font-bold text-white shadow">
+        <Link to={`/academy/books/${b.id}/${firstUnread.id}`} className="mb-4 block rounded-2xl bg-blue-700 py-3 text-center font-bold text-white">
           ▶ {read.size && firstUnread !== b.chapters[0] ? 'Продолжить' : 'Начать'}: {firstUnread.title}
         </Link>
       )}
@@ -105,7 +105,7 @@ export function ChapterScreen() {
       {text !== null && (
         <div className="mt-6 space-y-2">
           <button type="button" onClick={markRead} disabled={done}
-            className={`w-full rounded-2xl py-4 text-lg font-bold ${done ? 'bg-green-50 text-green-800 ring-1 ring-green-300 dark:bg-green-950 dark:text-green-300 dark:ring-green-800' : 'bg-blue-700 text-white shadow'}`}>
+            className={`w-full rounded-2xl py-3 font-bold ${done ? 'bg-green-50 text-green-800 ring-1 ring-green-300 dark:bg-green-950 dark:text-green-300 dark:ring-green-800' : 'bg-blue-700 text-white shadow'}`}>
             {done ? '✓ Прочитано' : `✓ Прочитал · +${XP.chapter} опыта`}
           </button>
           {topic && <Link to={`/academy/quiz?mode=topic&topic=${topic.id}`} className="block rounded-2xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">🧠 Проверь себя: квиз «{topic.title}»</Link>}
