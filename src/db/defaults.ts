@@ -2,7 +2,9 @@ import type { EgeGoal, Profile, Settings, StageDate } from './types'
 
 // Значения по умолчанию из ТЗ (раздел 2, F1, раздел 3).
 // Районный (муниципальный) этап ВсОШ ИИ в СПб: 9.12.2026 в 10:00 (сайты ИМЦ районов, распоряжение КО №1234-р от 09.10.2026).
-export const MUNICIPAL_2026: StageDate = { start: '2026-12-09', end: '2026-12-09', note: 'СПб, 10:00. Площадку смотри на сайте ИМЦ своего района' }
+export const MUNICIPAL_2026: StageDate = { start: '2026-12-09', end: '2026-12-09', note: 'СПб, 10:00, 180 мин. Площадку смотри на сайте ИМЦ своего района' }
+// Заключительный этап 2026/27: 23–29.04.2027, Санкт-Петербург (проверено 07.12.2026).
+export const FINAL_2027: StageDate = { start: '2027-04-23', end: '2027-04-29', note: 'Санкт-Петербург' }
 
 export function defaultProfile(): Profile {
   return {
@@ -19,13 +21,9 @@ export function defaultProfile(): Profile {
       regional: {
         start: '2027-01-23',
         end: '2027-01-25',
-        note: '',
+        note: 'Окно 23–25.01, 2 компьютерных тура; точные дни ИИ не объявлены',
       },
-      final: {
-        start: null,
-        end: null,
-        note: 'Март 2027, дата не объявлена',
-      },
+      final: { ...FINAL_2027 },
     },
   }
 }

@@ -22,7 +22,7 @@ import type {
   CodeSolution,
   Topic,
 } from './types'
-import { DEFAULT_DAILY_GOALS, MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
+import { DEFAULT_DAILY_GOALS, FINAL_2027, MUNICIPAL_2026, defaultEgeGoals, defaultProfile, defaultSettings } from './defaults'
 import { todayISO } from '../lib/dates'
 import { seedTopics } from '../data/topics'
 
@@ -81,6 +81,11 @@ export async function ensureSeeded(database: TrainerDB = db): Promise<void> {
     else if (!profile.stageDates.municipal.start && todayISO() <= MUNICIPAL_2026.start!) {
       // дата районного этапа в СПб стала известна (проверено 03.12.2026)
       await database.profile.update('me', { 'stageDates.municipal': MUNICIPAL_2026 })
+    }
+    const pf = await database.profile.get('me')
+    if (pf && !pf.stageDates.final.start) {
+      // дата финала стала известна (проверено 07.12.2026)
+      await database.profile.update('me', { 'stageDates.final': FINAL_2027 })
     }
     if (!(await database.settings.get('settings'))) await database.settings.put(defaultSettings())
     // режим Евгения с 7.12.2026: цели дня (с 6.12: 3 ч олимпиады + 3 ч ЕГЭ); часы олимпиады в профиле подстраиваем под цель

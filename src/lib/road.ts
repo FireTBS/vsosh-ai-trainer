@@ -34,7 +34,7 @@ export function phases(p: Profile): Phase[] {
   const m = p.stageDates.municipal.start, r = p.stageDates.regional.start, f = p.stageDates.final.start
   return [
     { id: 'district', title: 'Район', until: m, goals: { olymp: 240, ege: 30 }, focus: 'Почти только олимпиада: туры на время, задачи прошлых лет, ошибки.', topics: PHASE_TOPICS.district },
-    { id: 'regional', title: 'Регион', until: r, goals: { olymp: 240, ege: 90 }, focus: 'Математика с ответом и ML на данных: pandas, метрики, модели, валидация.', topics: PHASE_TOPICS.regional },
+    { id: 'regional', title: 'Регион', until: r, goals: { olymp: 240, ege: 90 }, focus: 'Математика с ответом и ML на данных: pandas, метрики, модели, валидация. Два тура в окне 23–25.01 (в 2026 по 300 мин); проходной на финал для 11 кл в 2026 был 360.', topics: PHASE_TOPICS.regional },
     { id: 'final', title: 'Финал', until: f, goals: { olymp: 240, ege: 90 }, focus: 'Математика с доказательствами и ML в Jupyter: нейросети, линал, оптимизация.', topics: PHASE_TOPICS.final },
   ]
 }

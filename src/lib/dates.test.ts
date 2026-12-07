@@ -27,8 +27,14 @@ describe('nextStage', () => {
     expect(nextStage(defaultProfile(), '2027-01-24')).toMatchObject({ kind: 'ongoing', stage: 'regional' })
   })
 
-  it('после регионального переходит к финалу без даты', () => {
-    expect(nextStage(defaultProfile(), '2027-01-26')).toMatchObject({ kind: 'unknown', stage: 'final' })
+  it('после регионального переходит к финалу (23.04.2027 по умолчанию)', () => {
+    expect(nextStage(defaultProfile(), '2027-01-26')).toMatchObject({ stage: 'final' })
+  })
+
+  it('финал без даты показывается как неизвестный', () => {
+    const p = defaultProfile()
+    p.stageDates.final = { start: null, end: null, note: '' }
+    expect(nextStage(p, '2027-01-26')).toMatchObject({ kind: 'unknown', stage: 'final' })
   })
 
   it('после финала этапов не остаётся', () => {
