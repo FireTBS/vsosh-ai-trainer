@@ -2,6 +2,7 @@
 // Так в Академии тысячи разных задач, и в каждой ответ точно верный.
 import type { Level, Question } from '../../lib/academy'
 import { EGE_GENERATORS } from './gen_ege.ts'
+import { ML2_GENERATORS } from './gen_ml2.ts'
 
 /** Детерминированный генератор случайных чисел (mulberry32) */
 export function rng(seed: number) {
@@ -636,7 +637,7 @@ const CODE: Gen[] = [
   },
 ]
 
-export const GENERATORS: Gen[] = [...METRICS, ...OPT, ...TREES, ...KNN, ...SHAPES, ...PROB, ...LINALG, ...CODE, ...EGE_GENERATORS]
+export const GENERATORS: Gen[] = [...METRICS, ...OPT, ...TREES, ...KNN, ...SHAPES, ...PROB, ...LINALG, ...CODE, ...ML2_GENERATORS, ...EGE_GENERATORS]
 
 /** Сколько вариантов каждого генератора попадает в банк (id стабильны: gen-<kind>-<n>) */
 export const PER_GENERATOR = 120
