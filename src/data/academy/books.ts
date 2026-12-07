@@ -51,6 +51,7 @@ export const BOOKS: Book[] = [
       { id: '14-algorithms', title: 'Алгоритмы для задач с кодом', min: 8, topic: 'algo' },
       { id: '15-output-only', title: 'Задачи «только ответ»', min: 6, topic: 'algo' },
       { id: '16-ml-tour', title: 'ML-тур: шаблон решения за 15 минут', min: 10, topic: 'prep' },
+      { id: '17-proofs', title: 'Математика финала: как доказывать', min: 14, topic: 'math' },
     ],
   },
   {
@@ -62,6 +63,9 @@ export const BOOKS: Book[] = [
       { id: '03-algebra', title: 'Задания 6–7, 13: уравнения', min: 7 },
       { id: '04-calculus', title: 'Задания 8, 11, 12: производная', min: 6 },
       { id: '05-second-part', title: 'Задания 15–16: неравенство и экономика', min: 7 },
+      { id: '06-trig', title: 'Задание 13: уравнения с отбором корней', min: 8 },
+      { id: '07-parameter', title: 'Задание 18: параметр', min: 9 },
+      { id: '08-numbers', title: 'Задание 19: числа и «оценка + пример»', min: 7 },
     ],
   },
   {
@@ -74,6 +78,7 @@ export const BOOKS: Book[] = [
       { id: '04-brute', title: 'Задания 8, 12, 16, 23: перебор', min: 7 },
       { id: '05-games', title: 'Задания 19–21: теория игр', min: 7 },
       { id: '06-files', title: 'Задания 9, 17, 24–27: файлы', min: 8 },
+      { id: '07-hard', title: 'Задания 22–27: трудная часть', min: 10 },
     ],
   },
   {
