@@ -105,7 +105,15 @@ export default function OlympScreen() {
 
       <section className={`${box} mb-3 p-3.5`}>
         <h2 className="mb-2 text-[1rem] font-bold">Тренировка к этапу</h2>
-        <Link to="/academy/quiz?pool=vsosh" className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-blue-700 py-3 font-bold text-white">▶ Разминка ВсОШ · 10 вопросов</Link>
+        <Link to="/academy/district" className="mb-2 flex items-center gap-3 rounded-xl bg-slate-900 px-3.5 py-3 text-white ring-1 ring-slate-800">
+          <span className="text-2xl">🏁</span>
+          <span className="min-w-0 flex-1"><span className="block font-bold">Тур как на районе · 9 задач</span><span className="block text-xs text-slate-400">код, ответы, CSV · баллы и разбор после сдачи</span></span>
+          <span className="font-display text-neon">→</span>
+        </Link>
+        <div className="mb-2 grid grid-cols-2 gap-2">
+          <Link to="/academy/quiz?pool=vsosh" className="rounded-xl bg-blue-700 py-2.5 text-center text-sm font-bold text-white">▶ Разминка · 10 вопр.</Link>
+          <Link to="/road" className="rounded-xl bg-blue-50 py-2.5 text-center text-sm font-bold text-blue-800 ring-1 ring-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:ring-blue-900">🗺️ Дорога к БВИ</Link>
+        </div>
         <div className="grid grid-cols-3 gap-2">
           {PREP.map((p) => (
             <Link key={p.to} to={p.to} className="rounded-xl bg-slate-50 px-1 py-2.5 text-center ring-1 ring-slate-200 dark:bg-slate-800/60 dark:ring-slate-800">

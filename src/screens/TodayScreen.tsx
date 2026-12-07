@@ -16,6 +16,7 @@ import { todayISO } from '../lib/dates'
 import { isBackupDue } from '../lib/backup'
 import Neiry from '../components/Neiry'
 import Icon from '../components/Icon'
+import { RoadCard } from './RoadScreen'
 
 /** Сегодняшние повторения всегда первыми в плане дня (F7). */
 function Reviews() {
@@ -123,6 +124,7 @@ export default function TodayScreen() {
       <Countdown />
       <ActiveMockBanner />
       <TimeCard />
+      <RoadCard />
       <AcademyTodayCard />
       <OlympTodayCard />
       <StartHint />

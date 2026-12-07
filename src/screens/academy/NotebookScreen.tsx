@@ -38,6 +38,13 @@ export default function NotebookScreen() {
         setCells((cs) => cs.map((c) => (c.id === id ? { ...c, out: [...c.out, { text, kind }].slice(-200) } : c)))
       },
     })
+    // файлы, переданные из пробного тура (CSV задачи I): кладём в файловую систему Python
+    try {
+      const pre = JSON.parse(localStorage.getItem('notebook-preload') ?? '[]') as { name: string; text: string }[]
+      for (const f of pre) runner.current.addFile(f.name, new TextEncoder().encode(f.text).buffer as ArrayBuffer)
+      if (pre.length) setFiles(pre.map((f) => f.name))
+      localStorage.removeItem('notebook-preload')
+    } catch { /* нет файлов */ }
     return () => runner.current?.dispose()
   }, [])
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(cells.map((c) => ({ ...c, out: c.out.slice(-50) })))) } catch { /* нет хранилища */ } }, [cells])

@@ -20,6 +20,8 @@ import AiHelp from '../../components/AiHelp'
 import { codeHints } from '../../lib/mistake'
 import Terms from '../../components/Terms'
 import { recordTourCode, tourHas } from '../../lib/tour'
+import { districtHas, recordDistrictCode } from '../../lib/district'
+import { DistrictBanner } from './DistrictScreen'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
 
@@ -135,6 +137,7 @@ function CodeTaskScreen({ id }: { id: string }) {
     const old = await db.codeSolutions.get(t.id)
     await db.codeSolutions.put({ id: t.id, code, solved: ok || !!old?.solved, passed, attempts: (old?.attempts ?? 0) + 1, date: todayISO() })
     recordTourCode(t.id, passed, t.tests.length)
+    recordDistrictCode(t.id, passed, t.tests.length)
     if (ok) setSolved(true)
     await markActivity('practiced')
   }
@@ -144,11 +147,12 @@ function CodeTaskScreen({ id }: { id: string }) {
   const topic = QUIZ_TOPICS.find((x) => x.id === t.topic)
   const idx = CODE_TASKS.indexOf(t)
   const next = CODE_TASKS[idx + 1]
-  const inTour = tourHas(t.id)
+  const inTour = tourHas(t.id) || districtHas(t.id)
   return (
     <>
       <Link to="/academy/code" className={back}>← Задачи с кодом</Link>
       <TourBanner id={t.id} />
+      <DistrictBanner id={t.id} />
       <h1 className="mt-1 text-xl font-bold">{t.title} {solved && '✅'}</h1>
       <p className="mb-3 text-xs text-slate-500">{LEVEL_ICON[t.level]} {LEVEL_NAME[t.level]} · {topic?.icon} {topic?.title} · тестов: {t.tests.length}</p>
       <Md text={t.statement} className="md text-[15px]" />
