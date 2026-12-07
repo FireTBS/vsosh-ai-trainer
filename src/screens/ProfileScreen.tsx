@@ -207,7 +207,7 @@ export default function ProfileScreen() {
 
   return (
     <>
-      <h1 className="mb-1 text-2xl font-bold">Профиль и календарь</h1>
+      <h1 className="mb-1 text-[1.45rem]">Профиль и календарь</h1>
       <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">Всё сохраняется сразу и только на этом устройстве.</p>
 
       <Card title="Даты этапов">

@@ -33,14 +33,14 @@ function ArenaList() {
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">🏟️ Арена</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">🏟️ Арена</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Мини-Kaggle прямо в телефоне: данные, pandas и scikit-learn, свой лидерборд попыток и медали. Тренировка ML-тура регионального и заключительного этапов. При первом запуске скачается scikit-learn (около 30 МБ), дальше работает без интернета.</p>
       <ul className="space-y-2">
         {COMPS.map((c) => {
           const b = best(c)
           return (
             <li key={c.id}>
-              <Link to={`/academy/arena/${c.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+              <Link to={`/academy/arena/${c.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
                 <span className="text-3xl">{c.icon}</span>
                 <span className="min-w-0 flex-1"><b className="block">{c.title}</b><span className="text-xs text-slate-500">{METRIC_NAME[c.metric]} · медали {c.medals.join(' / ')}{lowerBetter(c.metric) ? ' (меньше — лучше)' : ''}</span></span>
                 {b !== null && <span className="text-right text-sm font-bold">{MEDAL[medalOf(c, b)]} {b.toFixed(4)}</span>}
@@ -116,7 +116,7 @@ function CompScreen({ id }: { id: string }) {
       <Md text={c.about} className="md text-[15px]" />
       <div ref={host} className="mt-4 overflow-hidden rounded-xl ring-1 ring-slate-300 dark:ring-slate-700" />
       <div className="sticky bottom-20 mt-3 flex gap-2">
-        <button type="button" onClick={submit} disabled={state !== 'ready'} className="flex-1 rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow-lg disabled:opacity-50">
+        <button type="button" onClick={submit} disabled={state !== 'ready'} className="flex-1 rounded-2xl bg-blue-700 py-3 font-bold text-white disabled:opacity-50">
           {state === 'loading' ? '⏳ Загружаю Python…' : state === 'running' ? '⏳ Обучаю и считаю…' : state === 'error' ? 'Python не загрузился' : '▶ Запустить и сдать'}
         </button>
         {state === 'running' && <button type="button" onClick={() => runner.current?.stop()} className="rounded-2xl px-4 font-semibold ring-1 ring-slate-300 dark:ring-slate-700">⛔</button>}

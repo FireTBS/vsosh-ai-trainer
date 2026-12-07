@@ -26,7 +26,7 @@ export default function EssayScreen() {
   return (
     <>
       <Link to="/academy/books/rus/05-essay" className="text-sm text-blue-700 underline dark:text-blue-400">← Глава про сочинение</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">✍️ Сочинение ЕГЭ</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">✍️ Сочинение ЕГЭ</h1>
       <p className="mb-3 text-slate-600 dark:text-slate-400">Пиши как на экзамене: проблема, комментарий с двумя примерами и связью между ними, позиция автора, твоё отношение с обоснованием. Черновик сохраняется сам.</p>
       <label className="mb-1 block text-sm font-semibold">Исходный текст или его автор и тема</label>
       <textarea value={d.source} onChange={(e) => setD({ ...d, source: e.target.value })} rows={3} placeholder="Например: текст К. Паустовского о красоте родной природы. Можно вставить весь текст."

@@ -1,5 +1,6 @@
 import { Suspense, lazy, type ReactNode } from 'react'
 import { HashRouter, NavLink, Route, Routes } from 'react-router-dom'
+import Icon from './components/Icon'
 import TodayScreen from './screens/TodayScreen'
 import ProfileScreen from './screens/ProfileScreen'
 import TopicsScreen from './screens/TopicsScreen'
@@ -41,19 +42,18 @@ const lazyEl = (el: ReactNode) => <Suspense fallback={<p className="py-10 text-c
 
 // HashRouter: работает на GitHub Pages и офлайн без настройки сервера.
 const NAV = [
-  { to: '/', label: 'Сегодня', icon: '☀️' },
-  { to: '/academy', label: 'Академия', icon: '🧠' },
-  { to: '/vsosh', label: 'ВсОШ', icon: '🏆' },
-  { to: '/tasks', label: 'Задачи', icon: '📚' },
-  { to: '/ege', label: 'ЕГЭ', icon: '🎯' },
-  { to: '/more', label: 'Ещё', icon: '☰' },
+  { to: '/', label: 'Сегодня', icon: 'today' },
+  { to: '/academy', label: 'Академия', icon: 'academy' },
+  { to: '/vsosh', label: 'ВсОШ', icon: 'trophy' },
+  { to: '/ege', label: 'ЕГЭ', icon: 'target' },
+  { to: '/more', label: 'Ещё', icon: 'more' },
 ]
 
 export default function App() {
   return (
     <HashRouter>
       <div className="mx-auto flex min-h-dvh max-w-2xl flex-col">
-        <main className="flex-1 px-4 pt-4 pb-24">
+        <main className="flex-1 px-4 pt-3 pb-24">
           <Routes>
             <Route path="/" element={<TodayScreen />} />
             <Route path="/topics" element={<TopicsScreen />} />
@@ -95,22 +95,28 @@ export default function App() {
         </main>
         <nav
           aria-label="Основная навигация"
-          className="fixed inset-x-0 bottom-0 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95"
+          className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200/80 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/90"
         >
-          <ul className="mx-auto flex max-w-2xl justify-around">
+          <ul className="mx-auto flex max-w-2xl justify-around px-1">
             {NAV.map((n) => (
-              <li key={n.to}>
+              <li key={n.to} className="flex-1">
                 <NavLink
                   to={n.to}
                   end={n.to === '/'}
                   className={({ isActive }) =>
-                    `flex flex-col items-center px-1 py-2 text-xs sm:px-3 sm:text-sm ${
-                      isActive ? 'font-semibold text-blue-700 dark:text-blue-400' : 'text-slate-600 dark:text-slate-400'
+                    `group flex flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold transition-colors ${
+                      isActive ? 'text-blue-700 dark:text-blue-300' : 'text-slate-500 dark:text-slate-400'
                     }`
                   }
                 >
-                  <span aria-hidden="true" className="text-xl">{n.icon}</span>
-                  {n.label}
+                  {({ isActive }) => (
+                    <>
+                      <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-blue-100 dark:bg-blue-950' : ''}`}>
+                        <Icon name={n.icon} size={21} />
+                      </span>
+                      {n.label}
+                    </>
+                  )}
                 </NavLink>
               </li>
             ))}

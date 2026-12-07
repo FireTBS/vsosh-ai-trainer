@@ -100,7 +100,7 @@ export default function EgeDrillScreen() {
     return (
       <>
         <Link to={`/ege/${id}`} className="text-sm text-blue-700 underline dark:text-blue-400">← {s.name}</Link>
-        <h1 className="mb-3 text-2xl font-bold">Задания: {s.short}</h1>
+        <h1 className="mb-3 text-[1.45rem]">Задания: {s.short}</h1>
         <p className="rounded-2xl bg-amber-50 p-4 text-amber-900 dark:bg-amber-950 dark:text-amber-200">
           Банк заданий есть только в приложении для телефона (APK). Здесь можно вносить отработку вручную на экране предмета.
         </p>
@@ -112,7 +112,7 @@ export default function EgeDrillScreen() {
   return (
     <>
       <Link to={`/ege/${id}`} className="text-sm text-blue-700 underline dark:text-blue-400">← {s.name}</Link>
-      <h1 className="mb-1 text-2xl font-bold">Задания: {s.short}</h1>
+      <h1 className="mb-1 text-[1.45rem]">Задания: {s.short}</h1>
       <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Выбери номер. Красная точка — слабый номер по пробникам и отработке. Каждый ответ идёт в статистику, таймер ЕГЭ включается сам.</p>
       <div className="mb-4 flex flex-wrap gap-1.5" role="tablist" aria-label="Номер задания">
         {s.tasks.map((t) => {
@@ -174,7 +174,7 @@ function Drill({ subject, n, tasks, count }: { subject: EgeSubjectId; n: number;
 
   const part2 = isPart2(task)
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+    <div className="rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <p className="mb-2 text-sm text-slate-500">
         №{n}{info ? ` · ${info.title}` : ''}{max > 1 ? ` · ${max} балла` : ''}
         {count ? ` · решено ${count.done} из ${count.total}` : ''}

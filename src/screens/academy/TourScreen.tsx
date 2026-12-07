@@ -11,9 +11,10 @@ import { buildTour, finishTour, getTour, remainingMs, scoreTour, setTour, tourHi
 import Md, { Code } from '../../components/Md'
 import { markActivity } from '../../db/actions'
 import { saveFile } from '../../lib/native'
+import Neiry from '../../components/Neiry'
 
 const back = 'text-sm text-blue-700 underline dark:text-blue-400'
-const card = 'rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
+const card = 'rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 
 export function useTour() {
   const [t, setT] = useState<TourState | null>(getTour)
@@ -68,7 +69,7 @@ function Setup({ bank, solved }: { bank: Question[]; solved: Set<string> }) {
   return (
     <>
       <Link to="/academy" className={back}>← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">🏁 Пробный тур</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">🏁 Пробный тур</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Репетиция этапа: 12 вопросов уровня «Средний» и «Профи» и 3 задачи с кодом. Таймер идёт, даже если закрыть приложение. Разборов и подсказок нет до конца. Каждая часть стоит 100 баллов, максимум 400.</p>
       <section className={card}>
         <p className="mb-2 font-bold">Длительность</p>
@@ -79,7 +80,7 @@ function Setup({ bank, solved }: { bank: Question[]; solved: Set<string> }) {
         </div>
         <p className="mt-2 text-xs text-slate-500">На районном этапе СПб тур длится несколько часов, поэтому раз в пару дней полезно сидеть все 2–3 часа без перерыва.</p>
         <button type="button" onClick={() => setTour(buildTour(bank, CODE_TASKS, solved, min))}
-          className="mt-4 w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow">▶ Начать тур</button>
+          className="mt-4 w-full rounded-2xl bg-blue-700 py-3 font-bold text-white">▶ Начать тур</button>
       </section>
       {hist.length > 0 && (
         <section className="mt-4">
@@ -129,7 +130,7 @@ function Running({ t, bank }: { t: TourState; bank: Question[] }) {
   useEffect(() => { if (left <= 0) void finish() })
   return (
     <>
-      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-indigo-700 px-4 py-3 text-white shadow">
+      <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-indigo-700 px-4 py-3 text-white">
         <span className="font-semibold">🏁 Пробный тур</span>
         <span className={`text-2xl font-extrabold tabular-nums ${left < 10 * 60_000 ? 'text-amber-300' : ''}`}>{fmtLeft(left)}</span>
       </div>
@@ -225,7 +226,7 @@ function Results({ t, bank }: { t: TourState; bank: Question[] }) {
   return (
     <>
       <div className="py-4 text-center">
-        <p className="text-6xl">{r.score >= r.max * 0.75 ? '🥇' : r.score >= r.max * 0.5 ? '🥈' : '📚'}</p>
+        <Neiry mood={r.score >= r.max * 0.75 ? 'fire' : r.score >= r.max * 0.5 ? 'happy' : 'think'} size={88} className="mx-auto" />
         <h1 className="mt-2 text-3xl font-extrabold">{r.score} / {r.max}</h1>
         <p className="text-slate-600 dark:text-slate-400">Вопросы {r.quiz[0]}/{r.quiz[1]} · {r.usedMin} из {r.minutes} мин</p>
       </div>
@@ -258,7 +259,7 @@ function Results({ t, bank }: { t: TourState; bank: Question[] }) {
       <div className="mt-5 flex flex-col gap-2">
         <button type="button" onClick={share} className="rounded-2xl py-3 font-semibold ring-1 ring-slate-300 dark:ring-slate-700">📤 Отчёт для разбора с Claude</button>
         {msg && <p className="text-sm text-green-700 dark:text-green-400">{msg}</p>}
-        <button type="button" onClick={() => setTour(null)} className="rounded-2xl bg-blue-700 py-4 font-bold text-white">Новый тур</button>
+        <button type="button" onClick={() => setTour(null)} className="rounded-2xl bg-blue-700 py-3 font-bold text-white">Новый тур</button>
         <Link to="/academy" className="rounded-2xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">В Академию</Link>
       </div>
     </>

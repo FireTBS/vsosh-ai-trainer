@@ -162,7 +162,7 @@ export default function TasksScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Банк задач</h1>
+      <h1 className="mb-4 text-[1.45rem]">Банк задач</h1>
       <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">
         Здесь хранятся только ссылки и метаданные, без текстов условий. Решаешь на сайте источника, результат отмечаешь здесь.
       </p>

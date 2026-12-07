@@ -22,7 +22,7 @@ export default function IntegrationsScreen() {
   return (
     <>
       <Link to="/more" className="text-sm text-blue-700 underline dark:text-blue-400">← Ещё</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">🔌 Интеграции</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">🔌 Интеграции</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">Связь с внешними сервисами без регистрации и без своего сервера: данные остаются на телефоне, наружу уходит только то, что ты сам выгрузил.</p>
       <Codeforces />
       <Sheets />

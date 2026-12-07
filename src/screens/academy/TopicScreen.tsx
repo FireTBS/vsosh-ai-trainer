@@ -20,16 +20,16 @@ export default function TopicScreen() {
   return (
     <>
       <Link to="/academy" className="text-sm text-blue-700 underline dark:text-blue-400">← Академия</Link>
-      <h1 className="mt-1 text-2xl font-bold">{t.icon} {t.title}</h1>
+      <h1 className="mt-1 text-[1.45rem]">{t.icon} {t.title}</h1>
       <p className="mb-4 text-slate-600 dark:text-slate-400">{t.about}</p>
 
       <section className="mb-4 grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-2xl font-bold">{r}</p><p className="text-xs text-slate-500">рейтинг</p></div>
-        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-2xl font-bold">{s ? LEVEL_ICON[levelOfRating(r)] : '—'}</p><p className="text-xs text-slate-500">{s ? LEVEL_NAME[levelOfRating(r)] : 'не начата'}</p></div>
-        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-2xl font-bold">{s ? `${s.recent}/${s.recentTotal}` : '—'}</p><p className="text-xs text-slate-500">из последних 20</p></div>
+        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-[1.45rem]">{r}</p><p className="text-xs text-slate-500">рейтинг</p></div>
+        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-[1.45rem]">{s ? LEVEL_ICON[levelOfRating(r)] : '—'}</p><p className="text-xs text-slate-500">{s ? LEVEL_NAME[levelOfRating(r)] : 'не начата'}</p></div>
+        <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><p className="text-[1.45rem]">{s ? `${s.recent}/${s.recentTotal}` : '—'}</p><p className="text-xs text-slate-500">из последних 20</p></div>
       </section>
 
-      <Link to={`/academy/quiz?mode=topic&topic=${id}`} className="mb-2 block rounded-2xl bg-blue-700 py-4 text-center text-lg font-bold text-white shadow">▶ Тренировка · 10 вопросов</Link>
+      <Link to={`/academy/quiz?mode=topic&topic=${id}`} className="mb-2 block rounded-2xl bg-blue-700 py-3 text-center font-bold text-white">▶ Тренировка · 10 вопросов</Link>
       {chapter && <Link to={`/academy/books/${chapter}`} className="mb-4 block rounded-2xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">📖 Глава учебника по теме</Link>}
 
       <h2 className="mb-2 mt-4 text-lg font-bold">Сертификаты</h2>

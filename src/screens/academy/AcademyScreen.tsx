@@ -8,8 +8,9 @@ import {
 import { useAcademyData, useBank } from '../../lib/useAcademy'
 import { QUIZ_TOPICS } from '../../data/academy/topics'
 import { saveFile } from '../../lib/native'
+import Neiry from '../../components/Neiry'
+import Icon from '../../components/Icon'
 
-const tile = 'flex items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 
 export default function AcademyScreen() {
   const data = useAcademyData()
@@ -31,58 +32,82 @@ export default function AcademyScreen() {
     await saveFile(`academy-report-${today}.txt`, text, 'text/plain')
   }
 
+  const GROUPS: { title: string; items: [string, string, string, string][] }[] = [
+    { title: 'Практика', items: [
+      ['/academy/tour', 'flag', 'Пробный тур', 'Таймер, баллы из 400'],
+      ['/academy/code', 'code', 'Задачи с кодом', 'Python + тесты'],
+      ['/academy/arena', 'arena', 'Арена', 'Мини-Kaggle'],
+      ['/academy/notebook', 'notebook', 'Ноутбук', 'Ячейки как в Jupyter'],
+      ['/academy/logic', 'puzzle', 'Логика', 'Задача дня'],
+      ['/python', 'code', 'Песочница', 'Свой код на Python'],
+    ] },
+    { title: 'Теория', items: [
+      ['/academy/vsosh', 'trophy', 'Путеводитель', 'Этапы ВсОШ, разборы'],
+      ['/academy/books', 'book', 'Учебники', 'ML, Python, ЕГЭ'],
+      ['/academy/cards', 'cards', 'Карточки', 'Формулы и ударения'],
+      ['/academy/kaggle', 'data', 'Путь Kaggle', 'От Titanic к сабмитам'],
+    ] },
+    { title: 'ЕГЭ', items: [
+      ['/academy/ege-mock', 'timer', 'Экспресс-пробник', 'Первая часть на время'],
+      ['/academy/essay', 'pen', 'Сочинение', 'Черновик и проверка'],
+    ] },
+  ]
+  const TINT = ['bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300', 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300', 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300', 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300']
+  const card = 'rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
+
   return (
     <>
-      <section className="mb-4 rounded-3xl bg-gradient-to-br from-indigo-700 to-blue-600 p-5 text-white shadow-md">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-sm opacity-80">Уровень {pl.level}</p>
-            <p className="text-2xl font-extrabold">{playerTitle(pl.level)}</p>
+      <section className="mb-3 flex items-center gap-3 rounded-2xl bg-slate-900 p-3.5 text-white dark:ring-1 dark:ring-slate-800">
+        <Neiry mood={streak >= 3 ? 'fire' : 'happy'} size={52} />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="font-display text-[1.1rem] font-semibold">{playerTitle(pl.level)}</p>
+            <p className="text-sm font-bold text-neon">🔥 {streak}</p>
           </div>
-          <div className="text-right">
-            <p className="text-3xl font-extrabold">🔥 {streak}</p>
-            <p className="text-xs opacity-80">дней подряд</p>
+          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/15">
+            <div className="h-full rounded-full bg-neon" style={{ width: `${((xp - pl.from) / (pl.to - pl.from)) * 100}%` }} />
           </div>
+          <p className="mt-1 text-[11px] text-slate-400">Уровень {pl.level} · {xp} опыта · до следующего {pl.to - xp}</p>
         </div>
-        <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white/25">
-          <div className="h-full rounded-full bg-amber-300" style={{ width: `${((xp - pl.from) / (pl.to - pl.from)) * 100}%` }} />
-        </div>
-        <p className="mt-1 text-xs opacity-80">{xp} опыта · до уровня {pl.level + 1}: {pl.to - xp}</p>
       </section>
 
-      <section className="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-        <h2 className="mb-2 text-lg font-bold">Задание дня {daily.done ? '✅' : ''}</h2>
-        <ul className="space-y-1.5 text-[15px]">
-          <li>{daily.answers >= DAILY.answers ? '✅' : '⬜'} {DAILY.answers} вопросов: <b>{Math.min(daily.answers, DAILY.answers)}/{DAILY.answers}</b>{daily.answers ? ` (верно ${daily.correct})` : ''}</li>
-          <li>{daily.logic ? '✅' : '⬜'} <Link to="/academy/logic" className="underline">Задача дня на логику</Link></li>
-          <li>{daily.chapter ? '✅' : '⬜'} <Link to="/academy/books" className="underline">Одна глава учебника</Link> <span className="text-slate-500">(бонус)</span></li>
-        </ul>
-        <Link to="/academy/quiz?mode=warmup" className="mt-4 block rounded-2xl bg-blue-700 py-4 text-center text-lg font-bold text-white shadow">▶ Разминка · 10 вопросов</Link>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <Link to="/academy/quiz?mode=warmup&n=5" className="rounded-xl py-3 text-center font-semibold ring-1 ring-slate-300 dark:ring-slate-700">⚡ Блиц · 5</Link>
-          <Link to="/academy/quiz?mode=review" className={`rounded-xl py-3 text-center font-semibold ring-1 ${due ? 'bg-amber-50 text-amber-900 ring-amber-300 dark:bg-amber-950 dark:text-amber-200' : 'ring-slate-300 dark:ring-slate-700'}`}>🔁 Ошибки · {due}</Link>
+      <section className={`${card} mb-4 p-3.5`}>
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-[1rem] font-bold">Задание дня {daily.done && <span className="text-lime-600 dark:text-neon">✓</span>}</h2>
+          <span className="text-xs text-slate-500">верно {daily.correct} из {daily.answers}</span>
         </div>
-        <p className="mt-2 text-xs text-slate-500">Вопросы подбираются под твой уровень: больше из слабых тем, сложность чуть выше текущей. Ошибки возвращаются через 1, 2, 4, 8, 16 дней.</p>
+        <div className="mb-3 flex flex-wrap gap-1.5 text-xs font-semibold">
+          <span className={`rounded-full px-2.5 py-1 ${daily.answers >= DAILY.answers ? 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300' : 'bg-slate-100 dark:bg-slate-800'}`}>Вопросы {Math.min(daily.answers, DAILY.answers)}/{DAILY.answers}</span>
+          <Link to="/academy/logic" className={`rounded-full px-2.5 py-1 ${daily.logic ? 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300' : 'bg-slate-100 dark:bg-slate-800'}`}>Логика {daily.logic ? '✓' : '→'}</Link>
+          <Link to="/academy/books" className={`rounded-full px-2.5 py-1 ${daily.chapter ? 'bg-lime-100 text-lime-800 dark:bg-lime-950 dark:text-lime-300' : 'bg-slate-100 dark:bg-slate-800'}`}>Глава {daily.chapter ? '✓' : '· бонус'}</Link>
+        </div>
+        <Link to="/academy/quiz?mode=warmup" className="block rounded-xl bg-blue-700 py-3 text-center font-bold text-white">▶ Разминка · 10 вопросов</Link>
+        <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
+          <Link to="/academy/quiz?mode=warmup&n=5" className="flex items-center justify-center gap-1.5 rounded-xl py-2 font-semibold ring-1 ring-slate-200 dark:ring-slate-700"><Icon name="bolt" size={16} /> Блиц · 5</Link>
+          <Link to="/academy/quiz?mode=review" className={`flex items-center justify-center gap-1.5 rounded-xl py-2 font-semibold ring-1 ${due ? 'bg-amber-50 text-amber-900 ring-amber-300 dark:bg-amber-950 dark:text-amber-200 dark:ring-amber-800' : 'ring-slate-200 dark:ring-slate-700'}`}><Icon name="repeat" size={16} /> Ошибки · {due}</Link>
+        </div>
       </section>
 
-      <div className="mb-4 grid grid-cols-1 gap-2">
-        <Link to="/academy/tour" className={tile}><span className="text-3xl">🏁</span><span><b className="block">Пробный тур</b><span className="text-sm text-slate-600 dark:text-slate-400">Репетиция этапа с таймером: вопросы и код, баллы из 400</span></span></Link>
-        <Link to="/academy/vsosh" className={tile}><span className="text-3xl">🏆</span><span><b className="block">Путеводитель по ВсОШ ИИ</b><span className="text-sm text-slate-600 dark:text-slate-400">Все этапы и туры, типы задач, что знать, разборы</span></span></Link>
-        <Link to="/academy/books" className={tile}><span className="text-3xl">📖</span><span><b className="block">Учебники</b><span className="text-sm text-slate-600 dark:text-slate-400">ML и Python для олимпиады, ЕГЭ: математика, информатика, русский</span></span></Link>
-        <Link to="/academy/code" className={tile}><span className="text-3xl">💻</span><span><b className="block">Задачи с кодом</b><span className="text-sm text-slate-600 dark:text-slate-400">Пиши на Python прямо в телефоне, проверка на тестах</span></span></Link>
-        <Link to="/academy/logic" className={tile}><span className="text-3xl">🧩</span><span><b className="block">Логика и смекалка</b><span className="text-sm text-slate-600 dark:text-slate-400">Задача дня в духе «Что? Где? Когда?» и архив</span></span></Link>
-        <Link to="/academy/cards" className={tile}><span className="text-3xl">🃏</span><span><b className="block">Карточки</b><span className="text-sm text-slate-600 dark:text-slate-400">Формулы ML и ЕГЭ, API sklearn, Python, ударения — с повторением</span></span></Link>
-        <Link to="/academy/essay" className={tile}><span className="text-3xl">✍️</span><span><b className="block">Сочинение ЕГЭ</b><span className="text-sm text-slate-600 dark:text-slate-400">Пиши в приложении, проверка ИИ или отправка Claude</span></span></Link>
-        <Link to="/academy/ege-mock" className={tile}><span className="text-3xl">⏱️</span><span><b className="block">Экспресс-пробник ЕГЭ</b><span className="text-sm text-slate-600 dark:text-slate-400">Первая часть математики или информатики на время, итог по номерам</span></span></Link>
-        <Link to="/academy/arena" className={tile}><span className="text-3xl">🏟️</span><span><b className="block">Арена: мини-Kaggle</b><span className="text-sm text-slate-600 dark:text-slate-400">4 соревнования с данными, sklearn в телефоне, медали</span></span></Link>
-        <Link to="/academy/notebook" className={tile}><span className="text-3xl">📓</span><span><b className="block">Ноутбук</b><span className="text-sm text-slate-600 dark:text-slate-400">Ячейки как в Jupyter: переменные между ячейками, свои CSV</span></span></Link>
-        <Link to="/academy/kaggle" className={tile}><span className="text-3xl">📊</span><span><b className="block">Путь Kaggle</b><span className="text-sm text-slate-600 dark:text-slate-400">Соревнования по порядку: от Titanic до своих сабмитов</span></span></Link>
-      </div>
+      {GROUPS.map((g, gi) => (
+        <section key={g.title} className="mb-4">
+          <h2 className="mb-2 px-1 text-xs font-bold uppercase tracking-wider text-slate-500">{g.title}</h2>
+          <div className="grid grid-cols-2 gap-2">
+            {g.items.map(([to, icon, title, sub], i) => (
+              <Link key={to} to={to} className={`${card} flex items-center gap-2.5 p-2.5`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${TINT[(gi * 2 + i) % TINT.length]}`}><Icon name={icon} size={19} /></span>
+                <span className="min-w-0"><b className="block truncate text-[0.875rem] leading-tight">{title}</b><span className="block truncate text-[11px] text-slate-500">{sub}</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
 
-      <section className="mb-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-        <h2 className="mb-1 text-lg font-bold">Темы и сертификаты</h2>
-        <p className="mb-3 text-sm text-slate-500">{bank ? `${bank.length.toLocaleString('ru-RU')} задач с разборами: ${bank.filter((q) => !q.id.startsWith('gen-')).length} написаны вручную, остальные — тренажёры по шаблонам (числа меняются, ответ и разбор считает программа)` : 'Загружаю банк…'}</p>
-        <ul className="space-y-2">
+      <section className="mb-4">
+        <div className="mb-2 flex items-baseline justify-between px-1">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">Темы и сертификаты</h2>
+          <span className="text-[11px] text-slate-400">{bank ? `${bank.length.toLocaleString('ru-RU')} задач` : '…'}</span>
+        </div>
+        <ul className={`${card} divide-y divide-slate-100 dark:divide-slate-800`}>
           {QUIZ_TOPICS.map((t) => {
             const s = skills.get(t.id)
             const r = s?.rating ?? START_RATING
@@ -90,15 +115,15 @@ export default function AcademyScreen() {
             const certs = data.certs.filter((c) => c.topic === t.id).map((c) => c.level).sort()
             return (
               <li key={t.id}>
-                <Link to={`/academy/topic/${t.id}`} className="flex items-center gap-3 rounded-xl p-2 ring-1 ring-slate-200 dark:ring-slate-800">
-                  <span className="text-2xl">{t.icon}</span>
+                <Link to={`/academy/topic/${t.id}`} className="flex items-center gap-3 px-3 py-2.5">
+                  <span className="w-6 text-center text-lg">{t.icon}</span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
-                      <b className="truncate">{t.title}</b>
-                      <span className="shrink-0 text-xs text-slate-500">{s ? `${LEVEL_NAME[lvl]} · ${r}` : 'не начата'} {certs.map((c) => LEVEL_ICON[c]).join('')}</span>
+                      <span className="truncate text-[0.875rem] font-semibold">{t.title}</span>
+                      <span className="shrink-0 text-[11px] text-slate-500">{s ? `${LEVEL_NAME[lvl]} · ${r}` : 'не начата'} {certs.map((c) => LEVEL_ICON[c]).join('')}</span>
                     </span>
-                    <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-                      <span className={`block h-full rounded-full ${r < 1050 ? 'bg-red-500' : r < 1250 ? 'bg-amber-500' : 'bg-green-600'}`} style={{ width: `${Math.max(4, Math.min(100, ((r - 800) / 600) * 100))}%` }} />
+                    <span className="mt-1 block h-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                      <span className={`block h-full rounded-full ${r < 1050 ? 'bg-rose-400' : r < 1250 ? 'bg-amber-400' : 'bg-lime-500'}`} style={{ width: `${Math.max(4, Math.min(100, ((r - 800) / 600) * 100))}%` }} />
                     </span>
                   </span>
                 </Link>
@@ -108,12 +133,8 @@ export default function AcademyScreen() {
         </ul>
       </section>
 
-      <section className="mb-4 rounded-2xl bg-slate-100 p-4 dark:bg-slate-800/60">
-        <h2 className="mb-1 font-bold">Отчёт для разбора</h2>
-        <p className="mb-3 text-sm text-slate-600 dark:text-slate-400">Рейтинг по темам, частые ошибки, сертификаты. Отправь его мне — я учту слабые темы в плане и вариантах.</p>
-        <button type="button" onClick={exportReport} disabled={!bank} className="w-full rounded-xl bg-slate-800 py-3 font-semibold text-white disabled:opacity-40 dark:bg-slate-200 dark:text-slate-900">📤 Скопировать и сохранить отчёт</button>
-        {copied && <p className="mt-2 text-sm text-green-700 dark:text-green-400">{copied}</p>}
-      </section>
+      <button type="button" onClick={exportReport} disabled={!bank} className="mb-2 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-slate-600 ring-1 ring-slate-200 disabled:opacity-40 dark:text-slate-300 dark:ring-slate-800">📤 Отчёт для разбора с Claude</button>
+      {copied && <p className="mb-2 text-sm text-lime-700 dark:text-neon">{copied}</p>}
     </>
   )
 }

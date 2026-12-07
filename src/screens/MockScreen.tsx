@@ -168,7 +168,7 @@ export default function MockScreen() {
   const sessionTasks = active ? (active.taskIds.map((id) => tasks.find((t) => t.id === id)).filter(Boolean) as Task[]) : []
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Тренировочный тур</h1>
+      <h1 className="mb-4 text-[1.45rem]">Тренировочный тур</h1>
       {!active && <><Setup tasks={tasks} /><div className="mt-4"><History /></div></>}
       {active && isRunning(active) && <Running session={active} tasks={sessionTasks} />}
       {active && !isRunning(active) && <Results session={active} tasks={sessionTasks} />}

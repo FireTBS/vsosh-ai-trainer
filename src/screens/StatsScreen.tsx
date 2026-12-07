@@ -15,7 +15,7 @@ function Tile({ label, value, hint }: { label: string; value: string; hint?: str
   return (
     <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
       <p className="text-sm text-slate-600 dark:text-slate-400">{label}</p>
-      <p className="text-2xl font-bold">{value}</p>
+      <p className="text-[1.45rem]">{value}</p>
       {hint && <p className="text-xs text-slate-500">{hint}</p>}
     </div>
   )
@@ -44,7 +44,7 @@ export default function StatsScreen() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Статистика</h1>
+      <h1 className="mb-4 text-[1.45rem]">Статистика</h1>
 
       <Card title={`Готовность к этапу: ${ready.level}`}>
         <div className="mb-2 grid grid-cols-3 gap-1" aria-hidden="true">

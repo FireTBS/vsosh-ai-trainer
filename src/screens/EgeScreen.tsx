@@ -14,7 +14,7 @@ export default function EgeScreen() {
   const today = todayISO()
   return (
     <>
-      <h1 className="mb-1 text-2xl font-bold">ЕГЭ</h1>
+      <h1 className="mb-1 text-[1.45rem]">ЕГЭ</h1>
       <p className="mb-4 text-sm text-slate-600 dark:text-slate-400">Вноси пробники и отработку по номерам: приложение покажет слабые номера и что решать сегодня.</p>
       {EGE_IDS.map((id) => {
         const s = EGE[id]
@@ -23,10 +23,10 @@ export default function EgeScreen() {
         const days = daysUntil(today, goal?.examDate ?? null)
         const res = last ? testScore(id, primaryScore(id, last.scores)) : null
         return (
-          <Link key={id} to={`/ege/${id}`} className="mb-3 block rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+          <Link key={id} to={`/ege/${id}`} className="mb-3 block rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-lg font-semibold">{s.name}</span>
-              <span className="text-2xl font-bold text-blue-700 dark:text-blue-400">
+              <span className="text-[1.45rem] text-blue-700 dark:text-blue-400">
                 {res ? `${res.exact ? '' : '≈'}${res.score}` : '—'}
                 <span className="text-sm font-normal text-slate-500"> / {goal?.target ?? 100}</span>
               </span>

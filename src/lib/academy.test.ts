@@ -115,3 +115,16 @@ describe('контент', () => {
     }
   })
 })
+
+import { OPT_WHY } from '../data/academy/opt_why'
+describe('разборы вариантов', () => {
+  it('у каждого объяснения столько же пунктов, сколько вариантов, а у верного пусто', () => {
+    for (const [id, w] of Object.entries(OPT_WHY)) {
+      const q = HAND.find((x) => x.id === id)!
+      expect(q, id).toBeTruthy()
+      expect(w.length, id).toBe(q.opts!.length)
+      expect(w[q.ans as number], id).toBe('')
+      expect(w.filter((x) => x).length, id).toBe(q.opts!.length - 1)
+    }
+  })
+})

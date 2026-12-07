@@ -14,6 +14,8 @@ import { formatDuration, isRunning, remainingMs } from '../lib/session'
 import { ERROR_TYPES, dueCards } from '../lib/leitner'
 import { todayISO } from '../lib/dates'
 import { isBackupDue } from '../lib/backup'
+import Neiry from '../components/Neiry'
+import Icon from '../components/Icon'
 
 /** Сегодняшние повторения всегда первыми в плане дня (F7). */
 function Reviews() {
@@ -31,7 +33,7 @@ function Reviews() {
               <li key={c.id} className="truncate">• {c.lesson} <span className="text-sm text-slate-500">({ERROR_TYPES[c.errorType]})</span></li>
             ))}
           </ul>
-          <Link to="/errors" className="block w-full rounded-xl bg-blue-700 px-4 py-3 text-center font-semibold text-white">Повторить</Link>
+          <Link to="/errors" className="block w-full rounded-xl bg-blue-700 px-4 py-2.5 text-center font-semibold text-white">Повторить</Link>
         </>
       )}
     </Card>
@@ -43,7 +45,7 @@ function ActiveMockBanner() {
   const now = useNow(!!s && isRunning(s))
   if (!s) return null
   return (
-    <Link to="/mock" className="mb-4 block rounded-2xl bg-amber-100 p-4 font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-50">
+    <Link to="/mock" className="mb-3 block rounded-2xl bg-amber-100 px-4 py-3 text-sm font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-50">
       {isRunning(s) ? `⏱ Идёт тур, осталось ${formatDuration(remainingMs(s, now))}. Вернуться →` : 'Тур завершён: введи результаты →'}
     </Link>
   )
@@ -56,7 +58,7 @@ function BackupHint() {
   })
   if (!due) return null
   return (
-    <Link to="/settings" className="mb-4 block rounded-2xl bg-slate-200 p-4 dark:bg-slate-800">
+    <Link to="/settings" className="mb-3 block rounded-2xl bg-slate-100 px-4 py-3 text-sm dark:bg-slate-900">
       💾 Пора сделать резервную копию данных →
     </Link>
   )
@@ -82,8 +84,8 @@ function Countdown() {
   let big: string
   let small: string
   if (s.kind === 'upcoming') {
-    big = s.days === 0 ? 'Сегодня!' : `через ${pluralDays(s.days)}`
-    small = `${STAGE_NAMES[s.stage]}, ${formatStageDate(s.date)}`
+    big = s.days === 0 ? 'Сегодня!' : pluralDays(s.days)
+    small = `${STAGE_NAMES[s.stage]} · ${formatStageDate(s.date)}`
   } else if (s.kind === 'ongoing') {
     big = 'Идёт сейчас'
     small = `${STAGE_NAMES[s.stage]}, ${formatStageDate(s.date)}. Удачи!`
@@ -95,18 +97,23 @@ function Countdown() {
     small = 'Обнови даты в профиле, если начался новый сезон'
   }
 
+  const h = new Date().getHours()
+  const hello = h < 5 ? 'Ночь — время спать' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер'
+  const mood = h < 5 ? 'sleep' : s.kind === 'upcoming' && s.days <= 3 ? 'fire' : 'happy'
   return (
-    <section
-      aria-label="Обратный отсчёт"
-      className="mb-4 rounded-2xl bg-blue-700 p-5 text-white shadow-md dark:bg-blue-800"
-    >
-      <p className="text-sm opacity-90">Ближайший этап</p>
-      <p className="text-3xl font-bold">{big}</p>
-      <p className="mt-1">{small}</p>
-      <p className="mt-3 text-sm opacity-90">
-        Бюджет на олимпиаду: {effectiveOlympiadHours(profile)} ч в неделю.{' '}
-        <Link to="/profile" className="underline">Изменить даты и часы</Link>
-      </p>
+    <section aria-label="Обратный отсчёт" className="mb-3">
+      <div className="flex items-center gap-3">
+        <Neiry mood={mood} size={60} />
+        <div className="min-w-0 flex-1">
+          <p className="text-[0.8125rem] font-semibold text-slate-500 dark:text-slate-400">{hello}</p>
+          <h1 className="text-[1.45rem]">Что делаем сегодня</h1>
+        </div>
+      </div>
+      <Link to="/profile" className="mt-3 flex items-center gap-3 rounded-2xl bg-slate-900 px-4 py-3 text-white dark:bg-slate-900 dark:ring-1 dark:ring-slate-800">
+        <span className="font-display text-[1.6rem] font-semibold leading-none text-neon">{big}</span>
+        <span className="min-w-0 flex-1 text-[0.8125rem] leading-snug text-slate-300">{small}<span className="block text-slate-400">{effectiveOlympiadHours(profile)} ч в неделю на олимпиаду</span></span>
+        <Icon name="chevron" size={18} className="text-slate-500" />
+      </Link>
     </section>
   )
 }
@@ -114,9 +121,8 @@ function Countdown() {
 export default function TodayScreen() {
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Что делать сегодня</h1>
-      <ActiveMockBanner />
       <Countdown />
+      <ActiveMockBanner />
       <TimeCard />
       <AcademyTodayCard />
       <OlympTodayCard />

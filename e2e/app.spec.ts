@@ -6,12 +6,12 @@ test.beforeEach(async ({ page }) => {
 
 test('F1: отсчёт до этапа и изменение даты в профиле', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByLabel('Обратный отсчёт')).toContainText('через 6 дней')
+  await expect(page.getByLabel('Обратный отсчёт')).toContainText('6 дней')
   await page.goto('#/profile')
   await page.locator('#municipal-start').fill('2026-12-13')
   await page.locator('#municipal-end').fill('2026-12-13')
   await page.goto('#/')
-  await expect(page.getByLabel('Обратный отсчёт')).toContainText('через 10 дней')
+  await expect(page.getByLabel('Обратный отсчёт')).toContainText('10 дней')
 })
 
 test('F4: импорт 100 задач меньше чем за 2 секунды, фильтры', async ({ page, importTasks }) => {
@@ -74,7 +74,7 @@ test('PWA: после первого визита открывается без 
   await page.reload()
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByRole('heading', { name: 'Что делать сегодня' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Что делаем сегодня' })).toBeVisible()
 })
 
 test('F6: Python работает в воркере, бесконечный цикл останавливается', async ({ page }) => {
@@ -131,7 +131,7 @@ test('Академия: разминка с разбором, учебник, л
   const opt = page.locator('main button.min-h-12').first()
   if (await opt.count()) await opt.click()
   else { await page.getByLabel('Ответ').fill('1'); await page.getByRole('button', { name: 'OK' }).click() }
-  await expect(page.getByText('Разбор')).toBeVisible()
+  await expect(page.getByText(/^(Разбор|Решение по шагам)$/).first()).toBeVisible()
   await page.goto('/#/academy/books/vsosh/03-district')
   await expect(page.getByRole('heading', { name: 'Муниципальный и районный этап' })).toBeVisible()
   await page.getByRole('button', { name: /Прочитал/ }).click()
@@ -186,7 +186,7 @@ test('Экспресс-пробник ЕГЭ и интеграции', async ({ 
   await page.getByLabel('Ответ на задание 13').fill('62')
   await page.getByRole('button', { name: 'Сдать работу' }).click()
   await page.getByRole('button', { name: 'Да, сдать' }).click()
-  await expect(page.getByRole('heading', { name: / \/ 11$/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: / \/ 14$/ })).toBeVisible()
   await page.getByRole('link', { name: 'Статистика по номерам' }).click()
   await expect(page.getByRole('heading', { name: 'Информатика' })).toBeVisible()
 

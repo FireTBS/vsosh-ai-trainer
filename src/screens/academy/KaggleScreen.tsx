@@ -28,7 +28,7 @@ export default function KaggleScreen() {
   return (
     <>
       <Link to="/academy" className="text-sm text-blue-700 underline dark:text-blue-400">← Академия</Link>
-      <h1 className="mb-1 mt-1 text-2xl font-bold">📊 Путь Kaggle</h1>
+      <h1 className="mb-1 mt-1 text-[1.45rem]">📊 Путь Kaggle</h1>
       <p className="mb-2 text-slate-600 dark:text-slate-400">Восемь шагов от первого сабмита до тренировки ML-тура. Делается на компьютере, вечером или в выходные. Пройдено {done.size} из {STEPS.length}.</p>
       <p className="mb-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">Правило: сначала решай сам, чужие ноутбуки открывай только после своего сабмита. На олимпиаде подсказок не будет.</p>
       <ol className="space-y-3">

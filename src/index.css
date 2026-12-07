@@ -1,20 +1,54 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource/unbounded/cyrillic-600.css";
+@import "@fontsource/unbounded/latin-600.css";
 
 /* тёмная тема по классу .dark на <html> (выбирается в настройках или по системе) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Дизайн-система: см. DESIGN.md. blue-* — акцентный фиолетовый, slate-* — нейтральные тона, indigo-* — тоже акцент. */
+@theme {
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded", "Manrope Variable", system-ui, sans-serif;
+
+  --color-blue-50: #f3f1ff; --color-blue-100: #e8e4ff; --color-blue-200: #d3ccff; --color-blue-300: #b3a8ff;
+  --color-blue-400: #8f80ff; --color-blue-500: #7b6bf5; --color-blue-600: #6c5ce7; --color-blue-700: #5b4bd6;
+  --color-blue-800: #4a3cb0; --color-blue-900: #3d3290; --color-blue-950: #241c5c;
+  --color-indigo-50: #f3f1ff; --color-indigo-100: #e8e4ff; --color-indigo-600: #6c5ce7; --color-indigo-700: #5b4bd6; --color-indigo-800: #4a3cb0;
+
+  --color-slate-50: #f6f5f1; --color-slate-100: #eeede8; --color-slate-200: #e5e3dc; --color-slate-300: #cfccc3;
+  --color-slate-400: #9a9da8; --color-slate-500: #6b6f7b; --color-slate-600: #525663; --color-slate-700: #3a3e4a;
+  --color-slate-800: #232836; --color-slate-900: #141821; --color-slate-950: #0b0d12;
+
+  --color-accent: #6c5ce7;
+  --color-neon: #c6f432;
+  --color-neon-ink: #4d7c0f;
+  --color-coral: #f2545b;
+}
+
 :root {
-  font-size: 17px; /* крупный базовый текст для телефона */
+  font-size: 15px;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
 }
+
+h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.font-display { font-family: var(--font-display); }
+
+/* мягкое появление и моргание маскота */
+@keyframes neiry-blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(0.1) } }
+@keyframes neiry-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+.neiry-eye { transform-box: fill-box; transform-origin: center; animation: neiry-blink 4.5s infinite; }
+.neiry-bob { animation: neiry-bob 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .neiry-eye, .neiry-bob { animation: none; } }
 
 /* заметный фокус для управления с клавиатуры */
 :focus-visible {
-  outline: 3px solid #2563eb;
+  outline: 2px solid #6c5ce7;
   outline-offset: 2px;
 }
 
@@ -53,15 +87,15 @@ html.dark { color-scheme: dark; }
 .md { line-height: 1.6; overflow-wrap: anywhere; }
 .md > :first-child { margin-top: 0; }
 .md p { margin: 0 0 0.6em; }
-.md h1 { font-size: 1.5rem; font-weight: 800; margin: 0.8em 0 0.4em; }
+.md h1 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin: 0.8em 0 0.4em; }
 .md h2 { font-size: 1.25rem; font-weight: 700; margin: 1.1em 0 0.4em; }
 .md h3 { font-size: 1.08rem; font-weight: 700; margin: 1em 0 0.3em; }
 .md ul, .md ol { margin: 0 0 0.6em 1.3em; }
 .md ul { list-style: disc; }
 .md ol { list-style: decimal; }
 .md li { margin: 0.15em 0; }
-.md a { color: #1d4ed8; text-decoration: underline; }
-.dark .md a { color: #60a5fa; }
+.md a { color: #5b4bd6; text-decoration: underline; }
+.dark .md a { color: #a99dff; }
 .md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1f5f9; padding: 0.08em 0.3em; border-radius: 4px; }
 .dark .md code { background: #1e293b; }
 .md pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; overflow-x: auto; margin: 0.5em 0 0.8em; font-size: 13px; line-height: 1.45; }
@@ -71,7 +105,7 @@ html.dark { color-scheme: dark; }
 .dark .md th, .dark .md td { border-color: #334155; }
 .md th { background: #f1f5f9; }
 .dark .md th { background: #1e293b; }
-.md blockquote { border-left: 4px solid #3b82f6; background: #eff6ff; padding: 8px 12px; margin: 0.6em 0; border-radius: 0 8px 8px 0; }
-.dark .md blockquote { background: #172554; }
+.md blockquote { border-left: 3px solid #6c5ce7; background: #f3f1ff; padding: 8px 12px; margin: 0.6em 0; border-radius: 0 8px 8px 0; }
+.dark .md blockquote { background: #1c1938; }
 .md blockquote p:last-child { margin-bottom: 0; }
 .md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
