@@ -55,6 +55,10 @@ def check(q):
         S, r = nums(t)[:2]; kk = 1 + r / 100; X = int(a[0]); return abs((S * kk - X) * kk - X) < 1e-6
     if k == 'em-motion':
         t_, v, u = nums(t)[:3]; S = int(a[0]); return abs(S / (v - u) + S / (v + u) - t_) < 1e-9
+    if k == 'em-applied':
+        v = int(re.search(r'= (\d+)t', t).group(1)); h = int(re.search(r'не меньше (\d+)', t).group(1)); T = int(a[0]); return abs(math.sqrt(v * v - 20 * h) / 5 - T) < 1e-9
+    if k == 'em-work':
+        aa, b = nums(t)[:2]; return abs(aa * b / (aa + b) - float(a[0])) < 1e-9
     if k == 'em-pyth':
         bc, ac = nums(t)[:2]; ab = math.hypot(bc, ac)
         f = {'cos': ac / ab, 'sin': bc / ab, 'tg': bc / ac}[re.search(r'(cos|sin|tg)\}? A', t).group(1)]
