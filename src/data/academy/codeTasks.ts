@@ -1390,5 +1390,250 @@ export const CODE_TASKS: CodeTask[] = [
   ],
   "tol": 1e-06,
   "why": "Одна ошибка «настоящий $a$, предсказан $b$» — это одновременно FP для класса $b$ и FN для класса $a$. Поэтому хватает одного прохода и трёх массивов. Формула $\\frac{2TP}{2TP+FP+FN}$ равна гармоническому среднему precision и recall, но не требует отдельно делить на ноль в каждом из них. Macro-среднее даёт редким классам такой же вес, как частым, — поэтому его любят в задачах с дисбалансом."
+ },
+ {
+  "id": "spb25-gender",
+  "title": "Район СПб 2025, A: род слов",
+  "level": 1,
+  "topic": "py",
+  "statement": "*Задача районного этапа СПб 2025 (условие своими словами). Полный разбор — в путеводителе, глава «Разбор: район СПб 2025».*\n\nСлово из строчных латинских букв (длина от 2 до 40) женского рода, если оно:\n\n1. оканчивается на `a`;\n2. оканчивается на `d` или `z`, и перед этой буквой стоит гласная (`a`, `e`, `i`, `o`, `u`);\n3. оканчивается на `ion`.\n\nИначе слово мужского рода. Выведите `f` для женского рода и `m` для мужского.",
+  "starter": "# Читай ввод через input() или sys.stdin, печатай ответ через print()\n",
+  "solution": "w = input().strip()\nfem = w.endswith('a') or w.endswith('ion') or (w[-1] in 'dz' and w[-2] in 'aeiou')\nprint('f' if fem else 'm')\n",
+  "tests": [
+   {
+    "in": "gato\n",
+    "out": "m\n"
+   },
+   {
+    "in": "rata\n",
+    "out": "f\n"
+   },
+   {
+    "in": "nation\n",
+    "out": "f\n"
+   },
+   {
+    "in": "bad\n",
+    "out": "f\n"
+   },
+   {
+    "in": "bd\n",
+    "out": "m\n"
+   },
+   {
+    "in": "on\n",
+    "out": "m\n"
+   },
+   {
+    "in": "libertad\n",
+    "out": "f\n"
+   },
+   {
+    "in": "quiz\n",
+    "out": "f\n"
+   },
+   {
+    "in": "cfdufve\n",
+    "out": "m\n"
+   },
+   {
+    "in": "ssuvmgsion\n",
+    "out": "f\n"
+   },
+   {
+    "in": "pivon\n",
+    "out": "m\n"
+   },
+   {
+    "in": "gklszio\n",
+    "out": "m\n"
+   },
+   {
+    "in": "ofesiobzion\n",
+    "out": "f\n"
+   },
+   {
+    "in": "zbritibpz\n",
+    "out": "m\n"
+   }
+  ],
+  "tol": null,
+  "why": "Правило переводится в одно условие `if` с тремя частями через `or`. Ловушки: `strip()` от невидимых символов в конце строки и `nation` — женский род по третьему правилу, хотя оканчивается на `n`."
+ },
+ {
+  "id": "spb25-matrix",
+  "title": "Район СПб 2025, F: корень из матрицы",
+  "level": 2,
+  "topic": "math",
+  "statement": "*Задача районного этапа СПб 2025 (условие своими словами).*\n\nДана матрица $A = \\begin{pmatrix} a & b \\\\ 0 & c \\end{pmatrix}$, где $1 \\le a, c \\le 1000$, $|b| \\le 1000$. Найдите матрицу $X$, для которой $X \\cdot X = A$ (умножение «строка на столбец»).\n\nВ оригинале можно было вывести любую подходящую $X$. Здесь, чтобы проверка была однозначной, выведите ту, у которой $x_{21} = 0$, а $x_{11}$ и $x_{22}$ **положительные**.\n\n**Ввод.** Три числа $a$, $b$, $c$.\n\n**Вывод.** $x_{11}$, $x_{12}$, $x_{21}$, $x_{22}$ через пробел (точность $10^{-6}$).",
+  "starter": "# Читай ввод через input() или sys.stdin, печатай ответ через print()\n",
+  "solution": "from math import sqrt\na, b, c = map(float, input().split())\np, r = sqrt(a), sqrt(c)\nprint(f'{p:.12f} {b / (p + r):.12f} 0 {r:.12f}')\n",
+  "tests": [
+   {
+    "in": "1.0 0.0 1.0\n",
+    "out": "1.000000000000 0.000000000000 0 1.000000000000\n"
+   },
+   {
+    "in": "4 5 9\n",
+    "out": "2.000000000000 1.000000000000 0 3.000000000000\n"
+   },
+   {
+    "in": "1 -1000 1\n",
+    "out": "1.000000000000 -500.000000000000 0 1.000000000000\n"
+   },
+   {
+    "in": "1000 1000 1\n",
+    "out": "31.622776601684 30.653430031716 0 1.000000000000\n"
+   },
+   {
+    "in": "687.894 -890.272 377.607\n",
+    "out": "26.227733413317 -19.497919458381 0 19.432112597451\n"
+   },
+   {
+    "in": "367.767 34.511 93.7\n",
+    "out": "19.177252149357 1.195926350772 0 9.679876032264\n"
+   },
+   {
+    "in": "635.06 -493.984 606.151\n",
+    "out": "25.200396822272 -9.915269698657 0 24.620134037003\n"
+   },
+   {
+    "in": "806.899 -421.946 433.856\n",
+    "out": "28.405967682866 -8.570010663941 0 20.829210258673\n"
+   }
+  ],
+  "tol": 1e-06,
+  "why": "Ищем $X$ того же вида $\\begin{pmatrix} p & q \\\\ 0 & r \\end{pmatrix}$. Тогда $X^2 = \\begin{pmatrix} p^2 & q(p + r) \\\\ 0 & r^2 \\end{pmatrix}$, откуда $p = \\sqrt a$, $r = \\sqrt c$, $q = b / (p + r)$. Делить можно: $p + r \\ge 2$. Печатай не меньше 12 знаков."
+ },
+ {
+  "id": "spb25-speed",
+  "title": "Район СПб 2025, G: ограничение скорости",
+  "level": 2,
+  "topic": "algo",
+  "statement": "*Задача районного этапа СПб 2025 (условие своими словами).*\n\nЛимиты по умолчанию: в городе 60, вне города 90, на магистрали 110. Изначально машина в городе, временного знака нет. События:\n\n- `city` / `nocity` — въезд в город и выезд из него;\n- `highway` / `nohighway` — начало и конец магистрали. После конца магистрали действует та зона, где магистраль началась;\n- `limit x` — временный знак: максимум становится $x$ (может быть и больше лимита зоны);\n- `nolimit` — отмена временного знака;\n- `cross` — перекрёсток.\n\nВременный знак отменяют `nolimit`, перекрёсток и любая смена зоны. После отмены действует лимит зоны.\n\n**Ввод.** $n$ ($n \\le 1000$), затем $n$ событий. Последовательность корректна.\n\n**Вывод.** После каждого события — текущая максимальная скорость.",
+  "starter": "# Читай ввод через input() или sys.stdin, печатай ответ через print()\n",
+  "solution": "DEFAULT = {'city': 60, 'out': 90, 'highway': 110}\nzone, before_hw, limit = 'city', 'city', None\nout = []\nfor _ in range(int(input())):\n    ev = input().split()\n    if ev[0] == 'limit':\n        limit = int(ev[1])\n    else:\n        limit = None\n        if ev[0] == 'city': zone = 'city'\n        elif ev[0] == 'nocity': zone = 'out'\n        elif ev[0] == 'highway': before_hw, zone = zone, 'highway'\n        elif ev[0] == 'nohighway': zone = before_hw\n    out.append(limit if limit is not None else DEFAULT[zone])\nprint('\\n'.join(map(str, out)))\n",
+  "tests": [
+   {
+    "in": "9\ncross\nnocity\nlimit 30\nnolimit\nhighway\nlimit 130\nlimit 90\nnolimit\nnohighway\n",
+    "out": "60\n90\n30\n90\n110\n130\n90\n110\n90\n"
+   },
+   {
+    "in": "1\nnolimit\n",
+    "out": "60\n"
+   },
+   {
+    "in": "20\nnolimit\nlimit 78\nlimit 65\nnolimit\nlimit 50\ncross\nhighway\nnohighway\nnocity\ncross\nlimit 64\nlimit 90\nlimit 59\nnolimit\ncity\nnolimit\nhighway\ncross\nlimit 23\nnolimit\n",
+    "out": "60\n78\n65\n60\n50\n60\n110\n60\n90\n90\n64\n90\n59\n90\n60\n60\n110\n110\n23\n110\n"
+   },
+   {
+    "in": "200\nnocity\nhighway\ncross\nnohighway\nhighway\nnohighway\ncity\nhighway\nnohighway\nlimit 99\nhighway\nnolimit\nnohighway\nnocity\nlimit 121\nhighway\nlimit 95\ncross\nnohighway\ncity\nnocity\nnolimit\nhighway\nnolimit\nnohighway\ncross\ncity\nnocity\nnolimit\ncity\nnocity\nhighway\nnolimit\nnolimit\ncross\nnohighway\ncity\nnolimit\nnocity\ncross\nnolimit\nhighway\nnohighway\nnolimit\nhighway\ncross\nnolimit\nnohighway\nlimit 101\nhighway\nlimit 62\nlimit 72\nnolimit\nnohighway\nnolimit\nlimit 17\ncross\nhighway\nnohighway\nlimit 51\nlimit 96\nlimit 39\ncross\nlimit 101\nnolimit\ncross\ncity\nnocity\nhighway\nnolimit\nlimit 87\ncross\ncross\nnohighway\ncross\ncity\nnolimit\ncross\ncross\nlimit 62\nhighway\nlimit 13\nlimit 123\nlimit 54\ncross\nnohighway\nnolimit\nhighway\nnolimit\nnohighway\nnocity\nlimit 31\nnolimit\nhighway\nnohighway\ncross\nhighway\nnolimit\nnohighway\ncross\nhighway\ncross\nnohighway\nhighway\ncross\nlimit 56\nnolimit\nnolimit\nnolimit\nnolimit\nnolimit\nnohighway\ncross\nnolimit\nlimit 98\nlimit 111\nnolimit\nnolimit\ncity\nnocity\ncross\nlimit 13\ncross\nhighway\ncross\nnolimit\nlimit 94\nnohighway\nhighway\ncross\nnolimit\nnohighway\nhighway\nlimit 28\nnolimit\nlimit 112\nnohighway\nlimit 118\nhighway\nnohighway\nlimit 45\ncross\nlimit 124\ncross\nhighway\ncross\nlimit 27\ncross\nnohighway\nnolimit\nlimit 62\nlimit 9\ncity\nnocity\nnolimit\ncross\nlimit 103\nlimit 21\ncross\ncross\nnolimit\ncross\nhighway\nnolimit\nlimit 8\nnolimit\nnohighway\ncity\nnocity\nnolimit\nlimit 8\ncross\ncity\nlimit 82\nnocity\ncity\nnolimit\ncross\nhighway\nnohighway\nnolimit\nlimit 78\nnocity\ncity\nhighway\nlimit 77\nnolimit\ncross\nnohighway\nhighway\nnolimit\nnolimit\nnolimit\ncross\ncross\nnohighway\nnocity\nhighway\nlimit 35\nnolimit\n",
+    "out": "90\n110\n110\n90\n110\n90\n60\n110\n60\n99\n110\n110\n60\n90\n121\n110\n95\n110\n90\n60\n90\n90\n110\n110\n90\n90\n60\n90\n90\n60\n90\n110\n110\n110\n110\n90\n60\n60\n90\n90\n90\n110\n90\n90\n110\n110\n110\n90\n101\n110\n62\n72\n110\n90\n90\n17\n90\n110\n90\n51\n96\n39\n90\n101\n90\n90\n60\n90\n110\n110\n87\n110\n110\n90\n90\n60\n60\n60\n60\n62\n110\n13\n123\n54\n110\n60\n60\n110\n110\n60\n90\n31\n90\n110\n90\n90\n110\n110\n90\n90\n110\n110\n90\n110\n110\n56\n110\n110\n110\n110\n110\n90\n90\n90\n98\n111\n90\n90\n60\n90\n90\n13\n90\n110\n110\n110\n94\n90\n110\n110\n110\n90\n110\n28\n110\n112\n90\n118\n110\n90\n45\n90\n124\n90\n110\n110\n27\n110\n90\n90\n62\n9\n60\n90\n90\n90\n103\n21\n90\n90\n90\n90\n110\n110\n8\n110\n90\n60\n90\n90\n8\n90\n60\n82\n90\n60\n60\n60\n110\n60\n60\n78\n90\n60\n110\n77\n110\n110\n60\n110\n110\n110\n110\n110\n110\n60\n90\n110\n35\n110\n"
+   },
+   {
+    "in": "1000\ncross\nnocity\ncity\nnolimit\ncross\nlimit 107\ncross\nnolimit\ncross\nlimit 12\nnocity\ncity\ncross\ncross\nlimit 8\nnocity\nlimit 95\ncross\nnolimit\nhighway\ncross\nlimit 97\nnolimit\nlimit 14\nnohighway\ncross\nnolimit\nlimit 110\nhighway\ncross\nlimit 26\ncross\nnohighway\nnolimit\nhighway\nlimit 69\ncross\nnohighway\nlimit 34\nnolimit\nnolimit\ncross\ncross\nlimit 63\nnolimit\nhighway\nnohighway\nlimit 89\nnolimit\nhighway\nnolimit\ncross\ncross\nnolimit\nnolimit\nlimit 9\nlimit 94\nnohighway\nhighway\ncross\nnohighway\nlimit 43\nnolimit\ncity\ncross\nlimit 87\ncross\nhighway\ncross\nnolimit\nnohighway\nnocity\nhighway\nnohighway\nhighway\nnohighway\nhighway\nlimit 41\ncross\nnohighway\ncross\nnolimit\ncross\ncross\nlimit 63\nlimit 60\nhighway\ncross\nnohighway\nhighway\nnolimit\nlimit 8\ncross\ncross\ncross\ncross\nnolimit\nnohighway\ncity\nlimit 47\ncross\nnolimit\nnolimit\nhighway\nlimit 11\nnohighway\ncross\ncross\nlimit 13\nnolimit\nnocity\ncity\ncross\nnolimit\ncross\nnolimit\nnolimit\nnocity\nhighway\ncross\nlimit 54\nlimit 94\nnolimit\ncross\nnolimit\ncross\nnohighway\nnolimit\nnolimit\ncity\nlimit 98\ncross\nnolimit\ncross\nnolimit\ncross\nnolimit\ncross\ncross\nlimit 89\nnocity\nhighway\nnolimit\ncross\ncross\nnohighway\ncross\nlimit 86\nnolimit\ncross\nhighway\ncross\nnohighway\nhighway\ncross\ncross\nnolimit\nnohighway\ncross\nnolimit\ncity\nhighway\nlimit 14\nlimit 58\nnolimit\nnohighway\ncross\nnolimit\nnocity\ncity\nlimit 46\nnocity\ncross\ncity\nlimit 13\nlimit 105\nnocity\nnolimit\nhighway\ncross\ncross\nlimit 118\nlimit 106\nnohighway\nlimit 86\nhighway\nnohighway\nnolimit\ncity\ncross\nhighway\nnohighway\ncross\nlimit 48\nlimit 87\nhighway\ncross\nnohighway\ncross\nnolimit\nlimit 80\nlimit 106\nhighway\nnolimit\nnolimit\nnohighway\nlimit 43\nnolimit\nnocity\ncross\nnolimit\nhighway\nlimit 80\nnolimit\nnohighway\nnolimit\nhighway\nlimit 57\ncross\nnolimit\nnolimit\nnohighway\ncross\nnolimit\ncity\nlimit 13\nnocity\ncity\nlimit 115\ncross\nnocity\nhighway\ncross\ncross\nnolimit\nlimit 14\ncross\nnohighway\nhighway\nlimit 91\nnohighway\ncity\nnolimit\nhighway\ncross\ncross\nnohighway\nnocity\ncity\nnocity\nhighway\nnolimit\nnohighway\nlimit 40\nhighway\nnolimit\nlimit 5\ncross\nnolimit\ncross\ncross\ncross\nlimit 102\nnolimit\ncross\nnolimit\nnolimit\nnohighway\nlimit 88\ncity\nlimit 91\nhighway\nnolimit\nnolimit\ncross\nnohighway\nnocity\nlimit 5\nhighway\nnolimit\nnolimit\nnohighway\ncity\nnocity\ncross\nhighway\nnohighway\nhighway\ncross\ncross\nnohighway\nnolimit\ncity\nnocity\nnolimit\ncross\nnolimit\nnolimit\ncross\ncity\nnolimit\nhighway\nlimit 73\nlimit 76\nlimit 121\nnolimit\nnohighway\nnolimit\nnolimit\nhighway\nlimit 27\nnolimit\ncross\ncross\ncross\nnohighway\nhighway\nnohighway\nnolimit\ncross\nnocity\nlimit 60\nhighway\nnohighway\nlimit 58\ncross\nhighway\nnohighway\ncity\ncross\nlimit 10\nhighway\nlimit 106\nlimit 35\nnolimit\nnolimit\nnohighway\nnocity\ncross\nhighway\nlimit 124\nnohighway\nnolimit\ncity\nhighway\nnolimit\nnolimit\ncross\nnohighway\ncross\nnolimit\nnocity\ncity\nnocity\ncross\nhighway\nnolimit\nnolimit\nnohighway\nhighway\nlimit 87\nnolimit\nnohighway\nlimit 19\nnolimit\ncross\nlimit 51\ncross\ncity\nlimit 27\nnocity\ncity\nnocity\ncity\nnocity\nhighway\nnolimit\nnolimit\nlimit 57\nnolimit\nnohighway\ncross\ncity\nhighway\nlimit 89\nnolimit\nnohighway\nhighway\ncross\nnolimit\nlimit 18\nlimit 125\nlimit 19\ncross\ncross\nnohighway\nhighway\ncross\nnolimit\nnohighway\ncross\ncross\ncross\nhighway\nnohighway\nnocity\nnolimit\ncity\nnolimit\ncross\nnocity\ncross\ncross\ncity\nnolimit\nlimit 44\nlimit 103\nnocity\ncross\nlimit 46\ncross\nnolimit\nhighway\nnohighway\ncity\nhighway\nlimit 112\nlimit 57\nnohighway\nnocity\ncity\nnocity\ncity\nnolimit\nhighway\nnohighway\nnolimit\nnocity\ncity\nnolimit\nlimit 75\nlimit 78\nnolimit\nlimit 43\ncross\ncross\nnolimit\nhighway\nnohighway\nhighway\nnolimit\nlimit 27\nnolimit\nnohighway\nnolimit\nnolimit\nnocity\ncross\nnolimit\ncity\nnolimit\nlimit 61\nnolimit\nnolimit\ncross\nnolimit\nhighway\nnohighway\ncross\ncross\nlimit 92\nhighway\nnohighway\nnocity\nhighway\ncross\nnohighway\ncity\nhighway\nnohighway\nhighway\nlimit 27\ncross\nnolimit\ncross\ncross\nnohighway\nhighway\ncross\ncross\ncross\ncross\nnolimit\nlimit 69\ncross\nnohighway\nlimit 126\nhighway\nnohighway\nnolimit\ncross\nhighway\nnohighway\nlimit 127\nlimit 114\nhighway\nlimit 47\nlimit 48\ncross\nnolimit\ncross\nnolimit\nnolimit\ncross\ncross\nnohighway\ncross\nnolimit\ncross\nlimit 21\nnocity\ncross\ncross\ncross\ncity\ncross\nnocity\ncross\ncity\ncross\nlimit 43\nnocity\nlimit 6\nnolimit\ncity\nlimit 95\nlimit 39\nhighway\ncross\nnolimit\ncross\ncross\ncross\nnohighway\ncross\nhighway\ncross\ncross\nnohighway\nhighway\ncross\nnolimit\nlimit 43\nnohighway\nhighway\ncross\nlimit 83\nlimit 91\ncross\nnolimit\nnohighway\ncross\nnocity\nlimit 41\nnolimit\nlimit 70\nlimit 64\ncross\nlimit 69\ncity\ncross\ncross\nlimit 18\nnocity\ncity\ncross\ncross\nlimit 47\ncross\ncross\ncross\nlimit 119\ncross\ncross\nnocity\nhighway\nnohighway\ncity\nhighway\nlimit 26\ncross\nnolimit\ncross\nnolimit\nnohighway\ncross\nhighway\nnolimit\nnohighway\nhighway\nnolimit\nnohighway\nhighway\nnohighway\nnocity\nlimit 101\nhighway\ncross\nnolimit\nnolimit\nnohighway\ncross\ncity\ncross\nnocity\nlimit 31\nhighway\nlimit 75\nnolimit\ncross\nlimit 21\ncross\nlimit 121\ncross\nnolimit\nlimit 28\nlimit 26\nlimit 97\nnohighway\ncross\ncross\nlimit 59\ncity\nlimit 130\nnolimit\nnocity\ncity\nnocity\nnolimit\ncross\ncross\ncity\nnocity\nlimit 76\ncross\ncross\ncross\nnolimit\ncity\nnocity\ncity\nnolimit\ncross\nlimit 44\nnolimit\nhighway\nlimit 82\nnolimit\nnohighway\nhighway\nnolimit\ncross\nnohighway\nnolimit\nnocity\nlimit 23\nnolimit\ncross\ncity\nhighway\ncross\ncross\nnolimit\nnolimit\ncross\nnohighway\nnocity\ncity\ncross\nhighway\nnohighway\nhighway\nlimit 36\nnohighway\nnocity\ncross\nnolimit\nhighway\nnolimit\nlimit 90\nnolimit\nlimit 6\ncross\nlimit 111\nlimit 74\nnohighway\ncross\ncross\ncity\nnocity\nnolimit\nlimit 124\nnolimit\nhighway\nlimit 28\nnolimit\nlimit 12\ncross\ncross\nlimit 108\nlimit 59\nnohighway\nlimit 38\ncity\nnolimit\nnocity\nlimit 17\ncity\nhighway\nnohighway\nnocity\nnolimit\ncity\nnocity\ncity\nlimit 43\ncross\nlimit 34\nlimit 78\nnocity\nlimit 22\ncross\ncross\ncross\nnolimit\ncross\nnolimit\ncity\ncross\nnocity\ncity\nnolimit\nhighway\ncross\ncross\nlimit 87\ncross\nnohighway\nnolimit\ncross\ncross\nnolimit\nhighway\nnolimit\ncross\nnohighway\ncross\nlimit 81\nhighway\nnolimit\nnohighway\nlimit 68\nhighway\nlimit 123\nnolimit\ncross\nnolimit\nlimit 9\nnolimit\nlimit 54\nnolimit\ncross\nnohighway\nlimit 11\nnolimit\ncross\ncross\ncross\nlimit 32\ncross\nlimit 45\ncross\nnolimit\ncross\nnolimit\nlimit 39\nhighway\nnolimit\nnolimit\ncross\nnolimit\nlimit 76\nnohighway\nnolimit\nnocity\nhighway\ncross\nnolimit\nlimit 12\ncross\ncross\ncross\nlimit 81\nnolimit\ncross\nnohighway\ncross\ncity\nlimit 94\nnocity\ncross\nnolimit\nnolimit\nhighway\nnolimit\nnolimit\ncross\ncross\nnolimit\ncross\nlimit 117\nnolimit\nlimit 65\nlimit 40\nnolimit\ncross\nlimit 126\ncross\nlimit 102\nnohighway\nhighway\nnohighway\ncross\nlimit 12\nnolimit\nlimit 85\ncross\nhighway\nnolimit\nlimit 22\nlimit 19\nlimit 116\nnolimit\nnohighway\nnolimit\ncity\ncross\ncross\nnolimit\nnolimit\nhighway\ncross\ncross\ncross\nlimit 122\ncross\nnolimit\ncross\nlimit 21\ncross\nlimit 101\nnohighway\nnolimit\nnolimit\nnolimit\nnolimit\nlimit 55\nhighway\nnolimit\nlimit 54\nlimit 118\nlimit 121\nlimit 11\ncross\nnolimit\nlimit 117\nnolimit\ncross\ncross\ncross\nnolimit\nnohighway\nlimit 109\nhighway\nlimit 61\ncross\nnohighway\nhighway\nnohighway\nnocity\nlimit 95\ncity\nhighway\nlimit 21\nlimit 126\ncross\ncross\ncross\nlimit 39\nnohighway\ncross\nhighway\nnolimit\nnohighway\ncross\nlimit 15\ncross\nnocity\nlimit 87\ncross\nlimit 60\ncity\nnocity\nnolimit\ncity\nnolimit\nhighway\ncross\nnolimit\nnohighway\ncross\nnocity\nhighway\nlimit 45\nnolimit\nnohighway\nlimit 101\nnolimit\ncross\nhighway\ncross\ncross\nnolimit\nnohighway\nnolimit\ncity\nhighway\nnolimit\nnohighway\nlimit 15\nlimit 126\ncross\ncross\nlimit 15\nlimit 11\nnocity\nlimit 23\ncity\ncross\nnolimit\nlimit 59\nnocity\ncross\nlimit 127\ncross\ncross\ncity\ncross\nnolimit\nnocity\ncross\nlimit 61\ncross\ncity\nnolimit\ncross\nnolimit\nnolimit\nnocity\ncity\ncross\nlimit 108\ncross\nnocity\ncity\nhighway\ncross\ncross\nnohighway\nnocity\ncity\nnolimit\nlimit 101\ncross\nhighway\nlimit 74\ncross\nnolimit\nnohighway\ncross\nnocity\nlimit 117\ncross\nlimit 125\nlimit 46\nhighway\nnolimit\nnolimit\nlimit 81\nnohighway\n",
+    "out": "60\n90\n60\n60\n60\n107\n60\n60\n60\n12\n90\n60\n60\n60\n8\n90\n95\n90\n90\n110\n110\n97\n110\n14\n90\n90\n90\n110\n110\n110\n26\n110\n90\n90\n110\n69\n110\n90\n34\n90\n90\n90\n90\n63\n90\n110\n90\n89\n90\n110\n110\n110\n110\n110\n110\n9\n94\n90\n110\n110\n90\n43\n90\n60\n60\n87\n60\n110\n110\n110\n60\n90\n110\n90\n110\n90\n110\n41\n110\n90\n90\n90\n90\n90\n63\n60\n110\n110\n90\n110\n110\n8\n110\n110\n110\n110\n110\n90\n60\n47\n60\n60\n60\n110\n11\n60\n60\n60\n13\n60\n90\n60\n60\n60\n60\n60\n60\n90\n110\n110\n54\n94\n110\n110\n110\n110\n90\n90\n90\n60\n98\n60\n60\n60\n60\n60\n60\n60\n60\n89\n90\n110\n110\n110\n110\n90\n90\n86\n90\n90\n110\n110\n90\n110\n110\n110\n110\n90\n90\n90\n60\n110\n14\n58\n110\n60\n60\n60\n90\n60\n46\n90\n90\n60\n13\n105\n90\n90\n110\n110\n110\n118\n106\n90\n86\n110\n90\n90\n60\n60\n110\n60\n60\n48\n87\n110\n110\n60\n60\n60\n80\n106\n110\n110\n110\n60\n43\n60\n90\n90\n90\n110\n80\n110\n90\n90\n110\n57\n110\n110\n110\n90\n90\n90\n60\n13\n90\n60\n115\n60\n90\n110\n110\n110\n110\n14\n110\n90\n110\n91\n90\n60\n60\n110\n110\n110\n60\n90\n60\n90\n110\n110\n90\n40\n110\n110\n5\n110\n110\n110\n110\n110\n102\n110\n110\n110\n110\n90\n88\n60\n91\n110\n110\n110\n110\n60\n90\n5\n110\n110\n110\n90\n60\n90\n90\n110\n90\n110\n110\n110\n90\n90\n60\n90\n90\n90\n90\n90\n90\n60\n60\n110\n73\n76\n121\n110\n60\n60\n60\n110\n27\n110\n110\n110\n110\n60\n110\n60\n60\n60\n90\n60\n110\n90\n58\n90\n110\n90\n60\n60\n10\n110\n106\n35\n110\n110\n60\n90\n90\n110\n124\n90\n90\n60\n110\n110\n110\n110\n60\n60\n60\n90\n60\n90\n90\n110\n110\n110\n90\n110\n87\n110\n90\n19\n90\n90\n51\n90\n60\n27\n90\n60\n90\n60\n90\n110\n110\n110\n57\n110\n90\n90\n60\n110\n89\n110\n60\n110\n110\n110\n18\n125\n19\n110\n110\n60\n110\n110\n110\n60\n60\n60\n60\n110\n60\n90\n90\n60\n60\n60\n90\n90\n90\n60\n60\n44\n103\n90\n90\n46\n90\n90\n110\n90\n60\n110\n112\n57\n60\n90\n60\n90\n60\n60\n110\n60\n60\n90\n60\n60\n75\n78\n60\n43\n60\n60\n60\n110\n60\n110\n110\n27\n110\n60\n60\n60\n90\n90\n90\n60\n60\n61\n60\n60\n60\n60\n110\n60\n60\n60\n92\n110\n60\n90\n110\n110\n90\n60\n110\n60\n110\n27\n110\n110\n110\n110\n60\n110\n110\n110\n110\n110\n110\n69\n110\n60\n126\n110\n60\n60\n60\n110\n60\n127\n114\n110\n47\n48\n110\n110\n110\n110\n110\n110\n110\n60\n60\n60\n60\n21\n90\n90\n90\n90\n60\n60\n90\n90\n60\n60\n43\n90\n6\n90\n60\n95\n39\n110\n110\n110\n110\n110\n110\n60\n60\n110\n110\n110\n60\n110\n110\n110\n43\n60\n110\n110\n83\n91\n110\n110\n60\n60\n90\n41\n90\n70\n64\n90\n69\n60\n60\n60\n18\n90\n60\n60\n60\n47\n60\n60\n60\n119\n60\n60\n90\n110\n90\n60\n110\n26\n110\n110\n110\n110\n60\n60\n110\n110\n60\n110\n110\n60\n110\n60\n90\n101\n110\n110\n110\n110\n90\n90\n60\n60\n90\n31\n110\n75\n110\n110\n21\n110\n121\n110\n110\n28\n26\n97\n90\n90\n90\n59\n60\n130\n60\n90\n60\n90\n90\n90\n90\n60\n90\n76\n90\n90\n90\n90\n60\n90\n60\n60\n60\n44\n60\n110\n82\n110\n60\n110\n110\n110\n60\n60\n90\n23\n90\n90\n60\n110\n110\n110\n110\n110\n110\n60\n90\n60\n60\n110\n60\n110\n36\n60\n90\n90\n90\n110\n110\n90\n110\n6\n110\n111\n74\n90\n90\n90\n60\n90\n90\n124\n90\n110\n28\n110\n12\n110\n110\n108\n59\n90\n38\n60\n60\n90\n17\n60\n110\n60\n90\n90\n60\n90\n60\n43\n60\n34\n78\n90\n22\n90\n90\n90\n90\n90\n90\n60\n60\n90\n60\n60\n110\n110\n110\n87\n110\n60\n60\n60\n60\n60\n110\n110\n110\n60\n60\n81\n110\n110\n60\n68\n110\n123\n110\n110\n110\n9\n110\n54\n110\n110\n60\n11\n60\n60\n60\n60\n32\n60\n45\n60\n60\n60\n60\n39\n110\n110\n110\n110\n110\n76\n60\n60\n90\n110\n110\n110\n12\n110\n110\n110\n81\n110\n110\n90\n90\n60\n94\n90\n90\n90\n90\n110\n110\n110\n110\n110\n110\n110\n117\n110\n65\n40\n110\n110\n126\n110\n102\n90\n110\n90\n90\n12\n90\n85\n90\n110\n110\n22\n19\n116\n110\n90\n90\n60\n60\n60\n60\n60\n110\n110\n110\n110\n122\n110\n110\n110\n21\n110\n101\n60\n60\n60\n60\n60\n55\n110\n110\n54\n118\n121\n11\n110\n110\n117\n110\n110\n110\n110\n110\n60\n109\n110\n61\n110\n60\n110\n60\n90\n95\n60\n110\n21\n126\n110\n110\n110\n39\n60\n60\n110\n110\n60\n60\n15\n60\n90\n87\n90\n60\n60\n90\n90\n60\n60\n110\n110\n110\n60\n60\n90\n110\n45\n110\n90\n101\n90\n90\n110\n110\n110\n110\n90\n90\n60\n110\n110\n60\n15\n126\n60\n60\n15\n11\n90\n23\n60\n60\n60\n59\n90\n90\n127\n90\n90\n60\n60\n60\n90\n90\n61\n90\n60\n60\n60\n60\n60\n90\n60\n60\n108\n60\n90\n60\n110\n110\n110\n60\n90\n60\n60\n101\n60\n110\n74\n110\n110\n60\n60\n90\n117\n90\n125\n46\n110\n110\n110\n81\n90\n"
+   }
+  ],
+  "tol": null,
+  "why": "Моделирование с тремя переменными: текущая зона, зона до въезда на магистраль и временный знак. Любое событие, кроме `limit`, сбрасывает знак. Главная ошибка — забыть, откуда въехали на магистраль."
+ },
+ {
+  "id": "spb25-taxi",
+  "title": "Район СПб 2025, H: высокий спрос",
+  "level": 3,
+  "topic": "algo",
+  "statement": "*Задача районного этапа СПб 2025 (условие своими словами).*\n\nПассажир номер $i$ ($0 \\le i < n$) готов заплатить не больше $Ai + B$. Таксист номер $j$ ($0 \\le j < m$) поедет за цену не меньше $Cj + D$. Каждый таксист везёт не больше одного пассажира. Выберите целую цену $x > 0$, при которой поедет больше всего пассажиров. Если таких цен несколько, выведите **наибольшую**.\n\n**Ввод.** Числа $n, m, A, B, C, D$ по одному в строке, каждое от 1 до $10^9$. Гарантируется $A(n - 1) + B \\ge D$.\n\n**Вывод.** Одно число $x$.",
+  "starter": "# Читай ввод через input() или sys.stdin, печатай ответ через print()\n",
+  "solution": "n, m, A, B, C, D = (int(input()) for _ in range(6))\ndef riders(x):\n    if x <= B: return n\n    return max(0, n - (x - B + A - 1) // A)\ndef drivers(x):\n    if x < D: return 0\n    return min(m, (x - D) // C + 1)\ntop = A * (n - 1) + B\nlo, hi = 1, top\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if drivers(mid) <= riders(mid): lo = mid\n    else: hi = mid - 1\nbest = max(min(riders(lo), drivers(lo)), min(riders(lo + 1), drivers(lo + 1)))\nlo, hi = 1, top\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if riders(mid) >= best: lo = mid\n    else: hi = mid - 1\nprint(lo)\n",
+  "tests": [
+   {
+    "in": "3\n3\n30\n70\n15\n80\n",
+    "out": "100\n"
+   },
+   {
+    "in": "1\n1\n1\n5\n1\n5\n",
+    "out": "5\n"
+   },
+   {
+    "in": "55\n70\n51\n56\n16\n82\n",
+    "out": "770\n"
+   },
+   {
+    "in": "47\n94\n91\n91\n100\n86\n",
+    "out": "2366\n"
+   },
+   {
+    "in": "33\n91\n15\n60\n15\n20\n",
+    "out": "285\n"
+   },
+   {
+    "in": "23\n69\n97\n60\n39\n17\n",
+    "out": "642\n"
+   },
+   {
+    "in": "46634726\n840342007\n77574157\n385968785\n988391241\n236434746\n",
+    "out": "3354380474949621\n"
+   },
+   {
+    "in": "110842188\n555002244\n520110495\n287008418\n708578657\n214196341\n",
+    "out": "33246562640994848\n"
+   },
+   {
+    "in": "337551591\n666173007\n138426140\n865803784\n620425993\n646666169\n",
+    "out": "38202440010152184\n"
+   },
+   {
+    "in": "141474587\n106986054\n232475527\n675457688\n262023865\n432803678\n",
+    "out": "17427326768255252\n"
+   }
+  ],
+  "tol": null,
+  "why": "При цене $x$ пассажиров $R(x) = n - \\lceil (x - B)/A \\rceil$ (убывает), таксистов $T(x) = \\lfloor (x - D)/C \\rfloor + 1$ (растёт), едет $\\min$. Первый двоичный поиск находит последнюю цену, где таксистов не больше пассажиров: максимум достигается в ней или в следующей. Второй находит наибольшую цену, где пассажиров ещё хватает на этот максимум. Перебор всех цен тоже проходит, но только на маленьких тестах."
+ },
+ {
+  "id": "msk25-tree-order",
+  "title": "Москва 2025, муниц. 5: дерево непринятия решений",
+  "level": 2,
+  "topic": "trees",
+  "statement": "*Задача муниципального этапа Москвы 2025/26 (условие своими словами).*\n\nПолное бинарное дерево глубины 3. Внутренние вершины нумеруются по уровням слева направо: корень 1, его дети 2 и 3, затем 4, 5, 6, 7. В вершине $v$ записано $p_v$ процентов: с такой вероятностью идём влево (`0`), иначе вправо (`1`). Каждому листу соответствует строка из трёх символов `0`/`1`.\n\nВыведите все 8 строк по **неубыванию** вероятности, а при равных вероятностях — в лексикографическом порядке.\n\n**Ввод.** 7 целых чисел $p_1, \\dots, p_7$ от 0 до 100.",
+  "starter": "# Читай ввод через input() или sys.stdin, печатай ответ через print()\n",
+  "solution": "p = list(map(int, input().split()))\nres = []\nfor mask in range(8):\n    s = format(mask, '03b'); v = 1; pr = 1\n    for ch in s:\n        pr *= p[v - 1] if ch == '0' else 100 - p[v - 1]\n        v = 2 * v + (ch == '1')\n    res.append((pr, s))\nprint('\\n'.join(s for _, s in sorted(res)))\n",
+  "tests": [
+   {
+    "in": "40 90 20 90 100 70 0\n",
+    "out": "011\n110\n001\n101\n010\n100\n000\n111\n"
+   },
+   {
+    "in": "50 50 50 50 50 50 50\n",
+    "out": "000\n001\n010\n011\n100\n101\n110\n111\n"
+   },
+   {
+    "in": "0 0 0 0 0 0 0\n",
+    "out": "000\n001\n010\n011\n100\n101\n110\n111\n"
+   },
+   {
+    "in": "25 90 25 50 20 50 75\n",
+    "out": "010\n011\n100\n101\n000\n001\n111\n110\n"
+   },
+   {
+    "in": "50 100 100 50 50 25 20\n",
+    "out": "010\n011\n110\n111\n100\n000\n001\n101\n"
+   },
+   {
+    "in": "0 90 25 50 20 50 10\n",
+    "out": "000\n001\n010\n011\n110\n100\n101\n111\n"
+   },
+   {
+    "in": "20 90 50 25 50 0 25\n",
+    "out": "100\n010\n011\n000\n110\n001\n111\n101\n"
+   },
+   {
+    "in": "90 50 25 25 25 90 20\n",
+    "out": "101\n110\n100\n111\n000\n010\n001\n011\n"
+   }
+  ],
+  "tol": null,
+  "why": "Дети вершины $v$ — это $2v$ и $2v + 1$. Перебираем 8 строк, идём от корня и умножаем проценты. Считать нужно в **целых** (произведение процентов), иначе равные вероятности в `float` могут оказаться чуть разными, и порядок при равенстве сломается."
  }
 ]
