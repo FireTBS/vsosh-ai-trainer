@@ -1,6 +1,7 @@
 // Генераторы задач: каждая задача строится по номеру (seed), ответ и подробный разбор считаются кодом.
 // Так в Академии тысячи разных задач, и в каждой ответ точно верный.
 import type { Level, Question } from '../../lib/academy'
+import { EGE_GENERATORS } from './gen_ege.ts'
 
 /** Детерминированный генератор случайных чисел (mulberry32) */
 export function rng(seed: number) {
@@ -40,6 +41,8 @@ interface Gen {
   topic: string
   level: Level
   make: (r: R) => Omit<Question, 'id' | 'topic' | 'level'>
+  /** условие одинаковое, различаются варианты ответа */
+  byOpts?: boolean
 }
 
 // ── Метрики классификации ─────────────────────────────────────────────────────
@@ -633,7 +636,7 @@ const CODE: Gen[] = [
   },
 ]
 
-export const GENERATORS: Gen[] = [...METRICS, ...OPT, ...TREES, ...KNN, ...SHAPES, ...PROB, ...LINALG, ...CODE]
+export const GENERATORS: Gen[] = [...METRICS, ...OPT, ...TREES, ...KNN, ...SHAPES, ...PROB, ...LINALG, ...CODE, ...EGE_GENERATORS]
 
 /** Сколько вариантов каждого генератора попадает в банк (id стабильны: gen-<kind>-<n>) */
 export const PER_GENERATOR = 120
@@ -657,7 +660,7 @@ export function generated(perGen = PER_GENERATOR): Question[] {
       const r = rng(i * 7919 + g.kind.length * 104729 + g.kind.charCodeAt(0) * 31 + g.kind.charCodeAt(g.kind.length - 1))
       const raw = g.make(r)
       const body = { ...raw, q: tidy(raw.q), why: tidy(raw.why) }
-      const key = body.q + '\u0001' + (body.code ?? '')
+      const key = body.q + '\u0001' + (body.code ?? '') + (g.byOpts ? JSON.stringify([...(body.opts ?? [])].sort()) : '')
       if (seen.has(key)) continue
       seen.add(key)
       n++
