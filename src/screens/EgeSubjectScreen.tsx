@@ -49,6 +49,13 @@ export default function EgeSubjectScreen() {
         </Link>
       )}
 
+      {id !== 'rus' && (
+        <Link to={`/academy/ege-mock?s=${id}`} className="mb-4 block rounded-2xl bg-emerald-700 p-4 text-white shadow-md">
+          <span className="block text-lg font-bold">⏱️ Экспресс-пробник</span>
+          <span className="block text-sm opacity-90">Первая часть на время, каждый раз новые числа, результат попадёт в точность по номерам.</span>
+        </Link>
+      )}
+
       {task > 0 && <PracticeForm subject={id} task={task} onDone={() => setTask(0)} />}
 
       <Card title="Цель и экзамен">

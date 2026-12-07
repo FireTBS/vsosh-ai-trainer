@@ -55,6 +55,60 @@ def check(q):
         S, r = nums(t)[:2]; kk = 1 + r / 100; X = int(a[0]); return abs((S * kk - X) * kk - X) < 1e-6
     if k == 'em-motion':
         t_, v, u = nums(t)[:3]; S = int(a[0]); return abs(S / (v - u) + S / (v + u) - t_) < 1e-9
+    if k == 'em-applied':
+        v = int(re.search(r'= (\d+)t', t).group(1)); h = int(re.search(r'не меньше (\d+)', t).group(1)); T = int(a[0]); return abs(math.sqrt(v * v - 20 * h) / 5 - T) < 1e-9
+    if k == 'em-work':
+        aa, b = nums(t)[:2]; return abs(aa * b / (aa + b) - float(a[0])) < 1e-9
+    if k == 'em-inscribed':
+        if 'Центральный' in t: return nums(t)[0] / 2 == int(a[0])
+        return 90 - nums(t)[0] == int(a[0])
+    if k == 'em-trig':
+        k_ = int(re.search(r'\$(\d+)\\sin', t).group(1))
+        m_ = re.search(r'cos\\alpha = (-?)\\frac\{(\d+)\}\{(\d+)\}', t); ca = Fraction(int(m_.group(2)), int(m_.group(3))) * (-1 if m_.group(1) else 1)
+        iv = re.search(r'alpha \\in \((.*?)\)\$', t).group(1)
+        lo = {'0': 0, '\\frac{\\pi}{2}': 1, '\\pi': 2, '\\frac{3\\pi}{2}': 3}[iv.split(';')[0].strip()]
+        mid = (lo + 0.5) * math.pi / 2
+        if (math.cos(mid) > 0) != (ca > 0): return False
+        sa = math.copysign(math.sqrt(1 - float(ca) ** 2), math.sin(mid))
+        return abs(k_ * sa - float(a[0])) < 1e-9
+    if k == 'em-line':
+        x1, y1, x2, y2 = [int(v) for v in re.findall(r'-?\d+', re.search(r'точки (.*?)\. ', t).group(1))]
+        kk = Fraction(y2 - y1, x2 - x1); b = y1 - kk * x1
+        if 'Найдите $k$' in t: v = kk
+        elif 'Найдите $b$' in t: v = b
+        else: v = kk * int(re.search(r'f\((-?\d+)\)\$\.$', t).group(1)) + b
+        return v == int(a[0])
+    if k == 'em-cylinder':
+        R, h = nums(t)[:2]; return Fraction(R * R * h, 3 if 'конуса' in t else 1) == Fraction(a[0])
+    if k == 'em-pair':
+        n, m = nums(t)[:2]; from math import comb; return abs(comb(m, 2) / comb(n, 2) - float(a[0])) < 1e-12
+    if k == 'ei-mask':
+        parts = [int(x) for x in re.search(r'(\d+\.\d+\.\d+\.\d+)', t).group(1).split('.')]
+        zeros = sum(8 - bin(x).count('1') for x in parts); return 2 ** zeros - 2 == int(a[0])
+    if k == 'ei-fano':
+        import heapq
+        given = re.findall(r'— ([01]+)', t); kk = int(re.search(r'остальных (\d+)', t).group(1))
+        # свободные узлы дерева: перебор префиксов до длины 4, не конфликтующих с данными кодами
+        def ok(p): return all(not p.startswith(g) and not g.startswith(p) for g in given)
+        free = [p for L in range(1, 5) for p in (format(i, f'0{L}b') for i in range(2 ** L))]
+        free = [p for p in free if ok(p) and (len(p) == 1 or not ok(p[:-1]))]
+        assert len(free) == 1, free
+        h = [1] * kk; heapq.heapify(h); cost = 0
+        while len(h) > 1:
+            x = heapq.heappop(h) + heapq.heappop(h); cost += x; heapq.heappush(h, x)
+        return kk * len(free[0]) + cost == int(a[0])
+    if k == 'ei-game':
+        add = int(re.search(r'добавить в кучу (\d+)', t).group(1)); mul = int(re.search(r'в (\d+) раза', t).group(1)); S = int(re.search(r'не менее (\d+) камн', t).group(1))
+        from functools import lru_cache
+        @lru_cache(None)
+        def win(x, d):  # игрок на ходу выигрывает не более чем за d своих ходов
+            if d == 0: return False
+            ms = [x + add, x * mul]
+            return any(y >= S for y in ms) or any(all(win(z, d - 1) for z in (y + add, y * mul)) and not any(z >= S for z in (y + add, y * mul)) for y in ms)
+        def L1(x):
+            ms = [x + add, x * mul]
+            return not win(x, 1) and all(y < S and win(y, 1) for y in ms)
+        return min(x for x in range(1, S) if L1(x)) == int(a[0])
     if k == 'em-pyth':
         bc, ac = nums(t)[:2]; ab = math.hypot(bc, ac)
         f = {'cos': ac / ab, 'sin': bc / ab, 'tg': bc / ac}[re.search(r'(cos|sin|tg)\}? A', t).group(1)]

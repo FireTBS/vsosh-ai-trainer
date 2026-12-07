@@ -15,7 +15,8 @@ import { Q_MATH } from './q_math'
 import { Q_ALGO } from './q_algo'
 import { Q_BUGS } from './q_bugs'
 import { Q_DEEP } from './q_deep'
+import { Q_DEEP2 } from './q_deep2'
 import { generated } from './gen'
 
-export const HAND: Question[] = [...Q_PY, ...Q_NP, ...Q_PD, ...Q_ML, ...Q_VAL, ...Q_PREP, ...Q_LIN, ...Q_TREES, ...Q_UNSUP, ...Q_DL, ...Q_NLP, ...Q_MATH, ...Q_ALGO, ...Q_BUGS, ...Q_DEEP]
+export const HAND: Question[] = [...Q_PY, ...Q_NP, ...Q_PD, ...Q_ML, ...Q_VAL, ...Q_PREP, ...Q_LIN, ...Q_TREES, ...Q_UNSUP, ...Q_DL, ...Q_NLP, ...Q_MATH, ...Q_ALGO, ...Q_BUGS, ...Q_DEEP, ...Q_DEEP2]
 export const ALL_QUESTIONS: Question[] = [...HAND, ...generated()]
