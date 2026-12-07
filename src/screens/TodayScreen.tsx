@@ -23,10 +23,8 @@ function Reviews() {
   if (!cards) return null
   const due = dueCards(cards, todayISO())
   return (
-    <Card title={due.length ? `1. Повторения: ${due.length}` : '1. Повторения'}>
-      {due.length === 0 ? (
-        <p className="text-slate-600 dark:text-slate-400">На сегодня повторений нет.</p>
-      ) : (
+    due.length === 0 ? null : (
+    <Card title={`🔁 Повторения: ${due.length}`}>
         <>
           <ul className="mb-3 space-y-1">
             {due.slice(0, 3).map((c) => (
@@ -35,8 +33,8 @@ function Reviews() {
           </ul>
           <Link to="/errors" className="block w-full rounded-xl bg-blue-700 px-4 py-2.5 text-center font-semibold text-white">Повторить</Link>
         </>
-      )}
     </Card>
+    )
   )
 }
 
@@ -69,10 +67,11 @@ function StartHint() {
     (await db.topics.filter((t) => t.level > 0).count()) > 0 || (await db.sessions.where('type').equals('diagnostic').count()) > 0)
   if (started !== false) return null
   return (
-    <Card title="С чего начать">
-      <p>Пройди входную диагностику или хотя бы оцени себя по блокам: от этого зависят слабые темы и план.</p>
-      <Link to="/diagnostic" className="mt-3 block w-full rounded-xl bg-blue-700 px-4 py-3 text-center font-semibold text-white">Перейти к диагностике</Link>
-    </Card>
+    <Link to="/diagnostic" className="mb-3 flex items-center gap-3 rounded-2xl bg-white p-3.5 ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-lg dark:bg-amber-950">🧭</span>
+      <span className="min-w-0 flex-1"><b className="block">Входная диагностика</b><span className="block text-xs text-slate-500">10 минут, и план подберёт твои слабые темы</span></span>
+      <Icon name="chevron" size={16} className="shrink-0 text-slate-400" />
+    </Link>
   )
 }
 

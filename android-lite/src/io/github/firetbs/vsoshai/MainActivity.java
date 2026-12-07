@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        int bg = night ? Color.parseColor("#020617") : Color.parseColor("#F8FAFC");
+        int bg = night ? Color.parseColor("#0B0D12") : Color.parseColor("#F6F5F1");
         web = new WebView(this);
         web.setBackgroundColor(bg);
         // Android 15+ рисует приложение под системными панелями: отступаем на их высоту (и на клавиатуру)
@@ -61,7 +61,8 @@ public class MainActivity extends Activity {
                 } else {
                     v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
                 }
-                return in;
+                // отступы уже даны контейнером: WebView не должен получать их ещё раз через env(safe-area-inset-*)
+                return Build.VERSION.SDK_INT >= 30 ? WindowInsets.CONSUMED : in.consumeSystemWindowInsets();
             }
         });
         setContentView(root);

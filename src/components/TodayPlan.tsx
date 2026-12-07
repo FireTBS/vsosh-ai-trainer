@@ -44,22 +44,22 @@ export default function TodayPlan() {
 
   if (items.length === 1 && items[0].type === 'rest') {
     return (
-      <Card title="2. План на сегодня">
+      <Card title="План задач">
         <p>Сегодня день отдыха. Отдых тоже часть подготовки 🙂</p>
       </Card>
     )
   }
 
   return (
-    <Card title={`2. План на сегодня · ${total} мин`}>
+    <Card title={`📋 План задач · ${total} мин`}>
       {visible.length === 0 && <p className="text-slate-600 dark:text-slate-400">Только повторения. Остального времени сегодня нет.</p>}
-      <ol className="space-y-2">
+      <ol className="divide-y divide-slate-100 dark:divide-slate-800">
         {visible.map((i) => {
           const done = isDone(i)
           const task = i.refId ? tasks.get(i.refId) : undefined
           const topic = i.topicId ? topics.get(i.topicId) : undefined
           return (
-            <li key={i.id} className={`rounded-xl border border-slate-200 p-3 dark:border-slate-700 ${done || i.status === 'skipped' ? 'opacity-60' : ''}`}>
+            <li key={i.id} className={`py-2.5 first:pt-0 ${done || i.status === 'skipped' ? 'opacity-60' : ''}`}>
               {i.type === 'mock' && (
                 <p><Link to="/mock" className="font-semibold text-blue-700 underline dark:text-blue-400">Тренировочный тур</Link> · {i.plannedMinutes} мин {done && '✓'}</p>
               )}
@@ -90,11 +90,11 @@ export default function TodayPlan() {
         })}
       </ol>
       <button type="button" disabled={!next} onClick={start}
-        className="mt-3 w-full rounded-xl bg-blue-700 px-4 py-3 font-semibold text-white disabled:opacity-40">
+        className="mt-2 w-full rounded-xl bg-blue-700 px-4 py-2.5 font-semibold text-white disabled:opacity-40">
         {next ? 'Начать' : 'На сегодня всё 🎉'}
       </button>
-      <button type="button" className="mt-2 w-full text-sm text-slate-600 underline dark:text-slate-400" onClick={() => ensureTodayPlan(db, today, true)}>
-        Пересобрать план (если поменялись задачи или время)
+      <button type="button" className="mt-2 w-full text-xs text-slate-500" onClick={() => ensureTodayPlan(db, today, true)}>
+        ↻ Пересобрать план
       </button>
     </Card>
   )

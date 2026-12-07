@@ -7,6 +7,7 @@ import { markActivity } from './db/actions'
 import { db } from './db/db'
 import { applyTheme, startPwa } from './lib/pwa'
 
+if ((window as unknown as { VsoshAndroid?: unknown }).VsoshAndroid) document.documentElement.classList.add('in-apk')
 applyTheme('system')
 ensureSeeded()
   .then(async () => {

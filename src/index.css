@@ -109,3 +109,7 @@ html.dark { color-scheme: dark; }
 .dark .md blockquote { background: #1c1938; }
 .md blockquote p:last-child { margin-bottom: 0; }
 .md .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+/* Нижний отступ под жест-панель. В APK его уже даёт нативный контейнер, поэтому там 0 (класс ставит main.tsx). */
+:root { --sab: env(safe-area-inset-bottom, 0px); }
+:root.in-apk { --sab: 0px; }

@@ -97,7 +97,7 @@ export default function App() {
         </main>
         <nav
           aria-label="Основная навигация"
-          className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200/80 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/90"
+          className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200/80 bg-white/90 pb-[var(--sab)] backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/90"
         >
           <ul className="mx-auto flex max-w-2xl justify-around px-1">
             {NAV.map((n) => (

@@ -11,6 +11,16 @@ import { isRunning } from '../lib/session'
 import type { StageKey } from '../db/types'
 import Neiry from '../components/Neiry'
 
+import { QUIZ_TOPICS } from '../data/academy/topics'
+
+const PREP = [
+  { to: '/academy/tour', icon: '🏁', label: 'Пробный тур' },
+  { to: '/academy/code', icon: '💻', label: 'Задачи с кодом' },
+  { to: '/academy/quiz?mode=review', icon: '🔁', label: 'Мои ошибки' },
+  { to: '/academy/books/vsosh/07-cheatsheet', icon: '📌', label: 'Шпаргалка' },
+  { to: '/academy/books/vsosh/06-past-solutions', icon: '🧾', label: 'Разборы прошлых лет' },
+  { to: '/academy/glossary', icon: '📖', label: 'Словарь' },
+]
 const box = 'rounded-2xl bg-white ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800'
 
 const KIND_ICON: Record<SprintDay['kind'], string> = { stage: '🏁', light: '🌙', review: '🔍', tour: '⏱️', topic: '📘' }
@@ -93,6 +103,25 @@ export default function OlympScreen() {
         </div>
       </section>
 
+      <section className={`${box} mb-3 p-3.5`}>
+        <h2 className="mb-2 text-[1rem] font-bold">Тренировка к этапу</h2>
+        <Link to="/academy/quiz?pool=vsosh" className="mb-2 flex items-center justify-center gap-2 rounded-xl bg-blue-700 py-3 font-bold text-white">▶ Разминка ВсОШ · 10 вопросов</Link>
+        <div className="grid grid-cols-3 gap-2">
+          {PREP.map((p) => (
+            <Link key={p.to} to={p.to} className="rounded-xl bg-slate-50 px-1 py-2.5 text-center ring-1 ring-slate-200 dark:bg-slate-800/60 dark:ring-slate-800">
+              <span className="block text-xl">{p.icon}</span>
+              <span className="block text-[11px] font-semibold leading-tight">{p.label}</span>
+            </Link>
+          ))}
+        </div>
+        <p className="mb-1.5 mt-3 text-xs font-bold uppercase tracking-wider text-slate-500">Квиз по теме</p>
+        <div className="flex flex-wrap gap-1.5">
+          {QUIZ_TOPICS.filter((t) => t.group !== 'ege').map((t) => (
+            <Link key={t.id} to={`/academy/quiz?mode=topic&topic=${t.id}`} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold dark:bg-slate-800">{t.icon} {t.title}</Link>
+          ))}
+        </div>
+      </section>
+
       {plan.length > 0 && (
         <section className={`${box} mb-3 p-3.5`}>
           <h2 className="mb-2 text-[1rem] font-bold">Спринт до этапа: {plan.length} {plan.length === 1 ? 'день' : 'дн.'}</h2>
@@ -115,16 +144,6 @@ export default function OlympScreen() {
         </section>
       )}
 
-      <Card title="Туры из архива">
-                <ul className="space-y-2">{fmt.presets.map((id) => <PresetRow key={id} p={PRESETS[id]} />)}</ul>
-        <details className="mt-3 text-sm">
-          <summary className="cursor-pointer">Другие туры</summary>
-          <ul className="mt-2 space-y-2">
-            {Object.values(PRESETS).filter((p) => !fmt.presets.includes(p.id)).map((p) => <PresetRow key={p.id} p={p} />)}
-          </ul>
-        </details>
-      </Card>
-
       <Card title="Слабые темы для этого этапа">
         <ul className="space-y-1">
           {weak.map((t) => (
@@ -138,6 +157,18 @@ export default function OlympScreen() {
       </Card>
 
       <section className={`${box} divide-y divide-slate-100 dark:divide-slate-800`}>
+        <details className="p-3.5">
+          <summary className="cursor-pointer font-semibold">⏱️ Туры из архива</summary>
+          <div className="mt-2">
+            <ul className="space-y-2">{fmt.presets.map((id) => <PresetRow key={id} p={PRESETS[id]} />)}</ul>
+            <details className="mt-3 text-sm">
+              <summary className="cursor-pointer">Другие туры</summary>
+              <ul className="mt-2 space-y-2">
+                {Object.values(PRESETS).filter((p) => !fmt.presets.includes(p.id)).map((p) => <PresetRow key={p.id} p={p} />)}
+              </ul>
+            </details>
+          </div>
+        </details>
         <details className="p-3.5">
           <summary className="cursor-pointer font-semibold">📋 Формат этапа</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{fmt.facts.map((f) => <li key={f}>{f}</li>)}</ul>

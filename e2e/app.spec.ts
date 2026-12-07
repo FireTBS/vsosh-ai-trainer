@@ -37,7 +37,7 @@ test('F5: таймер тура переживает перезагрузку', 
 test('F7+F8: план дня, ошибка в дневник, повторение завтра первым', async ({ page, importTasks }) => {
   await importTasks()
   await page.goto('#/')
-  await expect(page.getByRole('heading', { name: /План на сегодня ·/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /План задач ·/ })).toBeVisible()
   await page.getByRole('button', { name: 'Не решил' }).first().click()
   await page.goto('#/errors')
   await page.getByRole('button', { name: 'Не знал теорию' }).first().click()
@@ -48,10 +48,10 @@ test('F7+F8: план дня, ошибка в дневник, повторени
   await page.clock.setSystemTime(new Date('2026-12-04T10:00:00'))
   await page.goto('#/')
   await page.reload()
-  await expect(page.getByRole('heading', { name: '1. Повторения: 1' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: /^2\. План/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '🔁 Повторения: 1' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /План задач/ })).toBeVisible()
   const headings = await page.getByRole('heading', { level: 2 }).allTextContents()
-  expect(headings.findIndex((h) => h.startsWith('1. Повторения: 1'))).toBeLessThan(headings.findIndex((h) => h.startsWith('2. План')))
+  expect(headings.findIndex((h) => h.includes('Повторения: 1'))).toBeLessThan(headings.findIndex((h) => h.includes('План задач')))
 })
 
 test('F11: экспорт и импорт не теряют данные', async ({ page, importTasks, browser }) => {
@@ -109,7 +109,7 @@ test('ЕГЭ: пробник по номерам даёт тестовый ба�
   await expect(page.getByText(/Итого: 19 первичных → 75 тестовых/)).toBeVisible()
   await page.getByRole('button', { name: 'Сохранить' }).click()
   await page.goto('#/')
-  await expect(page.getByText('3. ЕГЭ сегодня', { exact: false })).toBeVisible()
+  await expect(page.getByText('ЕГЭ сегодня', { exact: false })).toBeVisible()
   await expect(page.getByText(/№26\. Сортировка/)).toBeVisible()
 })
 
@@ -118,6 +118,8 @@ test('ВсОШ: спринт до района и тур из архива в о
   await expect(page.getByText('Спринт к ВсОШ · сегодня')).toBeVisible()
   await page.goto('#/vsosh')
   await expect(page.getByText(/Спринт до этапа: 7/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /Разминка ВсОШ/ })).toBeVisible()
+  await page.getByText('⏱️ Туры из архива').click()
   await page.getByRole('button', { name: 'Начать' }).first().click()
   await expect(page).toHaveURL(/#\/mock/)
   await expect(page.getByText('Род слов', { exact: false }).first()).toBeVisible()

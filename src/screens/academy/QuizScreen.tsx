@@ -30,6 +30,7 @@ export default function QuizScreen() {
   const mode = (params.get('mode') ?? 'warmup') as Mode
   const topic = params.get('topic') ?? undefined
   const level = (Number(params.get('level')) || 1) as Level
+  const pool = params.get('pool')
   const size = Number(params.get('n')) || (mode === 'exam' ? EXAM_SIZE : 10)
   const [qs, setQs] = useState<Question[] | null>(null)
   const [i, setI] = useState(0)
@@ -51,7 +52,7 @@ export default function QuizScreen() {
         if (mode === 'review') {
           const byId = new Map(bank.map((q) => [q.id, q]))
           list = cards.filter((c) => c.due <= today && byId.has(c.qid)).sort((a, b) => a.box - b.box).slice(0, size).map((c) => byId.get(c.qid)!)
-        } else list = pickQuestions({ questions: bank, answers, cards, today, n: size, topic })
+        } else list = pickQuestions({ questions: pool === 'vsosh' ? bank.filter((q) => !q.topic.startsWith('ege-')) : bank, answers, cards, today, n: size, topic })
       }
       if (live) setQs(list)
       // учёба в Академии — это олимпиадное время
@@ -59,7 +60,7 @@ export default function QuizScreen() {
       if (!running) await startTimer('olymp')
     })()
     return () => { live = false }
-  }, [mode, topic, level, size, round])
+  }, [mode, topic, level, size, round, pool])
 
   if (!qs) return <p className="py-10 text-center text-slate-500">Подбираю вопросы…</p>
   if (!qs.length) {
@@ -72,7 +73,7 @@ export default function QuizScreen() {
   }
   if (i >= qs.length) return <Summary mode={mode} topic={topic} level={level} qs={qs} results={results} onAgain={() => { setQs(null); setI(0); setResults([]); setRound((r) => r + 1) }} />
 
-  const title = mode === 'exam' ? `Экзамен: ${QUIZ_TOPICS.find((t) => t.id === topic)?.title} · ${LEVEL_NAME[level]}` : mode === 'review' ? 'Повторение ошибок' : mode === 'topic' ? QUIZ_TOPICS.find((t) => t.id === topic)?.title ?? 'Тема' : 'Разминка'
+  const title = mode === 'exam' ? `Экзамен: ${QUIZ_TOPICS.find((t) => t.id === topic)?.title} · ${LEVEL_NAME[level]}` : mode === 'review' ? 'Повторение ошибок' : mode === 'topic' ? QUIZ_TOPICS.find((t) => t.id === topic)?.title ?? 'Тема' : pool === 'vsosh' ? 'Разминка ВсОШ' : 'Разминка'
   return (
     <>
       <div className="mb-3 flex items-center justify-between gap-2">
