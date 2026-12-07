@@ -18,7 +18,7 @@ describe('экспресс-пробник ЕГЭ', () => {
     const m = { subject: 'math' as const, startedAt: 0, minutes: 90, items, answers }
     const r = scoreMock(m, bank)
     expect(r.got).toBe(r.max)
-    expect(r.max).toBe(13)
+    expect(r.max).toBe(14)
     expect(scoreMock({ ...m, answers: {} }, bank).got).toBe(0)
   })
 })

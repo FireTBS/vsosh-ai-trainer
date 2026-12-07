@@ -51,7 +51,7 @@ function Setup({ bank }: { bank: Question[] }) {
           ))}
         </div>
         <p className="mt-3 text-sm">Номера: <b>{nums.join(', ')}</b> · {MOCK_MINUTES[s]} мин</p>
-        <p className="mt-1 text-xs text-slate-500">{s === 'math' ? 'Задания 11 (графики), 13–15 и 17–19 с развёрнутым решением сюда не входят: их проверяю я по фото решения. Задача 16 здесь только с ответом.' : 'Задачи на программирование (17, 24–27) решай в разделе «Задачи с кодом», остальные номера — в банке ЕГЭ.'}</p>
+        <p className="mt-1 text-xs text-slate-500">{s === 'math' ? 'Задания 13–15 и 17–19 с развёрнутым решением сюда не входят: их проверяю я по фото решения. Задача 16 здесь только с ответом.' : 'Задачи на программирование (17, 24–27) решай в разделе «Задачи с кодом», остальные номера — в банке ЕГЭ.'}</p>
         <button type="button" onClick={() => setMock({ subject: s, startedAt: Date.now(), minutes: MOCK_MINUTES[s], items: buildMock(bank, s), answers: {} })}
           className="mt-4 w-full rounded-2xl bg-blue-700 py-4 text-lg font-bold text-white shadow">▶ Начать</button>
       </section>
