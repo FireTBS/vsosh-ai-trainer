@@ -34,6 +34,7 @@ const CardsScreen = lazy(() => import('./screens/academy/CardsScreen'))
 const ArenaScreen = lazy(() => import('./screens/academy/ArenaScreen'))
 const NotebookScreen = lazy(() => import('./screens/academy/NotebookScreen'))
 const EgeMockScreen = lazy(() => import('./screens/academy/EgeMockScreen'))
+const IntegrationsScreen = lazy(() => import('./screens/IntegrationsScreen'))
 const KaggleScreen = lazy(() => import('./screens/academy/KaggleScreen'))
 const VsoshGuide = () => <BookScreen id="vsosh" />
 const lazyEl = (el: ReactNode) => <Suspense fallback={<p className="py-10 text-center text-slate-500">Загрузка…</p>}>{el}</Suspense>
@@ -88,6 +89,7 @@ export default function App() {
             <Route path="/academy/arena/:id" element={lazyEl(<ArenaScreen />)} />
             <Route path="/academy/notebook" element={lazyEl(<NotebookScreen />)} />
             <Route path="/academy/ege-mock" element={lazyEl(<EgeMockScreen />)} />
+            <Route path="/integrations" element={lazyEl(<IntegrationsScreen />)} />
             <Route path="/academy/kaggle" element={lazyEl(<KaggleScreen />)} />
           </Routes>
         </main>

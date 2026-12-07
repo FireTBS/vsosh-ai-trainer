@@ -9,6 +9,7 @@ const ITEMS = [
   { to: '/python', icon: '🐍', title: 'Песочница Python', text: 'numpy, pandas, scikit-learn прямо в браузере' },
   { to: '/diagnostic', icon: '🧭', title: 'Входная диагностика', text: 'Стартовые уровни по темам' },
   { to: '/profile', icon: '👤', title: 'Профиль и календарь', text: 'Даты этапов, часы, дни отдыха' },
+  { to: '/integrations', icon: '🔌', title: 'Интеграции', text: 'Codeforces, таблица для Google Таблиц, портфолио для GitHub' },
   { to: '/settings', icon: '⚙️', title: 'Настройки и экспорт', text: 'Напоминания, резервная копия, тема, установка' },
 ]
 
